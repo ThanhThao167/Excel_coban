@@ -1,1434 +1,559 @@
-// t: yêu cầu · o: ô cần làm · g: các bước gợi ý · k: khung công thức · b/b0: vùng điều kiện · kq: kết quả để đối chiếu
+// Mỗi bài: pv = ảnh chụp bảng dữ liệu; tasks: t yêu cầu · o ô cần làm · g các bước gợi ý · k khung công thức · b/b0 vùng điều kiện · kq kết quả đối chiếu · sh sheet thứ mấy
+const MUC = {"1": {"ten": "Làm quen", "mo": "Công thức, hàm cơ bản, định dạng, biểu đồ đơn giản"}, "2": {"ten": "Luyện hàm", "mo": "IF lồng nhau, AND, OR, ngày tháng, chuỗi, thống kê, Table"}, "3": {"ten": "Dò tìm và trích lọc", "mo": "VLOOKUP, sắp xếp, Advanced Filter"}, "4": {"ten": "Tổng hợp nâng cao", "mo": "HLOOKUP, SUMIFS, dò gần đúng, công thức nhiều bước"}};
 const BAI = [
- {
-  "n": 1,
-  "ten": "Kết quả thi tin học",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Đối tượng: Dựa vào ký tự cuối của SBD và tra trong Bảng 1.",
-    "o": "E4:E14",
-    "g": [
-     "Lấy kí tự cuối của SBD bằng <b>RIGHT</b>(<code>B4</code>, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A17:B21</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>E4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E14</code>."
-    ],
-    "k": "=VLOOKUP(RIGHT(…, 1), …, 2, 0)",
-    "kq": "E4 = <b>Học sinh</b> · E5 = <b>Sinh viên</b> · E6 = <b>Công nhân</b>"
-   },
-   {
-    "t": "ĐTB: là trung bình 3 môn thi làm tròn đến 0.5 (VD: 7.25 → 7.5; 6.2 → 6.0)",
-    "o": "I4:I14",
-    "g": [
-     "Tính trung bình 3 môn bằng <b>AVERAGE</b>.",
-     "Mẹo làm tròn đến 0.5: nhân 2, làm tròn đến số nguyên bằng <b>ROUND</b>(…, 0), rồi chia lại cho 2.",
-     "Thử với 7.25: nhân 2 được 14.5, làm tròn thành 15, chia 2 được 7.5.",
-     "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I14</code>."
-    ],
-    "k": "=ROUND(AVERAGE(…)*2, …)/2",
-    "kq": "I4 = <b>9.0</b> · I5 = <b>8.0</b> · I6 = <b>8.5</b>"
-   },
-   {
-    "t": "Xếp hạng: theo ĐTB từ cao xuống thấp",
-    "o": "J4:J14",
-    "g": [
-     "Dùng hàm <b>RANK</b>(điểm cần xếp, vùng điểm của cả lớp, 0). Số 0 nghĩa là điểm cao xếp hạng 1.",
-     "Vùng điểm <code>I4:I14</code> phải cố định bằng <kbd>F4</kbd>, nếu không các hạng phía dưới sẽ sai.",
-     "Nhập công thức cho ô <code>J4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J14</code>."
-    ],
-    "k": "=RANK(I4, …, 0)",
-    "kq": "J4 = <b>1</b> · J5 = <b>4</b> · J6 = <b>2</b>"
-   },
-   {
-    "t": "Kết quả: Nếu ĐTB&gt;=5 thì Đậu, ngược lại Rớt.",
-    "o": "K4:K14",
-    "g": [
-     "Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).",
-     "Điều kiện so sánh ô <code>I4</code> với 5. Chữ kết quả phải đặt trong dấu nháy kép.",
-     "Nhập công thức cho ô <code>K4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K14</code>."
-    ],
-    "k": "=IF(I4 >= …, \"…\", \"…\")",
-    "kq": "K4 = <b>Đậu</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "E17",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>K4:K14</code>."
-    ],
-    "k": "=COUNTIF(…, \"…\")",
-    "kq": "E17 = <b>11</b>"
-   },
-   {
-    "t": "Trích danh sách thí sinh đậu sinh trước năm 1995.",
-    "o": "từ ô A32",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>M3:N4</code>, như mẫu dưới đây.",
-     "Hai điều kiện phải thỏa <b>cùng lúc</b> (sinh trước 1995 <b>và</b> đậu) nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A3:K14</code> · <i>Criteria range</i>: <code>M3:N4</code> · <i>Copy to</i>: <code>A32</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "NĂM SINH",
-      "Kết quả"
-     ],
-     [
-      "&lt;1995",
-      "Đậu"
-     ]
-    ],
-    "b0": "M3:N4",
-    "kq": "trích được <b>8</b> dòng, có STT: <b>2, 3, 4, 5, 7, 8, 9, 11</b>"
-   }
-  ]
- },
- {
-  "n": 2,
-  "ten": "Bảng kê hàng nhập 06/2007",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Tên hàng: Dựa vào Mã hàng và tra trong bảng 1",
-    "o": "F4:F13",
-    "g": [
-     "Giá trị cần dò là cả mã hàng ở ô <code>B4</code>, không phải cắt chuỗi.",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:C24</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>F4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F13</code>."
-    ],
-    "k": "=VLOOKUP(B4, …, …, 0)",
-    "kq": "F4 = <b>Sữa bột</b> · F5 = <b>Thức ăn heo thịt</b> · F6 = <b>Hạt nhựa</b>"
-   },
-   {
-    "t": "Loại hàng: Nếu 2 kí tự đầu là TP thì loại hàng \"Thực phẩm\", là NS thì loại hàng là \"Nông sản\" còn VT thì loại hàng là \"Vật tư\".",
-    "o": "G4:G13",
-    "g": [
-     "Dùng hàm <b>LEFT</b>(chuỗi, 2) để lấy 2 kí tự đầu của mã hàng.",
-     "Có 3 trường hợp nên lồng 2 hàm <b>IF</b>: xét TP trước, sai thì xét tiếp NS, còn lại là Vật tư.",
-     "Chữ trong công thức phải đặt trong dấu nháy kép, ví dụ \"TP\".",
-     "Nhập công thức cho ô <code>G4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G13</code>."
-    ],
-    "k": "=IF(LEFT(…,2)=\"TP\", \"…\", IF(LEFT(…,2)=\"NS\", \"…\", \"…\"))",
-    "kq": "G4 = <b>Thực phẩm</b> · G5 = <b>Nông sản</b> · G6 = <b>Vật tư</b>"
-   },
-   {
-    "t": "Đơn giá: Dựa vào mã hàng và dò trong bảng 1",
-    "o": "H4:H13",
-    "g": [
-     "Làm giống yêu cầu Tên hàng, cũng dò mã hàng trong Bảng 1.",
-     "Chỉ khác số thứ tự cột lấy ra: đếm xem Đơn giá là cột thứ mấy trong Bảng 1.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>H4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H13</code>."
-    ],
-    "k": "=VLOOKUP(B4, $A$18:$C$24, …, 0)",
-    "kq": "H4 = <b>45</b> · H5 = <b>220</b> · H6 = <b>159</b>"
-   },
-   {
-    "t": "Thành tiền: Số lượng * Đơn giá và có giảm giá 10% nếu số lượng &gt;=100",
-    "o": "I4:I13",
-    "g": [
-     "Dùng <b>IF</b> xét số lượng có từ 100 trở lên không.",
-     "Giảm 10% nghĩa là chỉ còn trả 90%: lấy số lượng * đơn giá * 90%.",
-     "Không được giảm thì chỉ lấy số lượng * đơn giá.",
-     "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."
-    ],
-    "k": "=IF(D4 >= …, D4*H4*…, …)",
-    "kq": "I4 = <b>4,860</b> · I5 = <b>21,120</b> · I6 = <b>21,465</b>"
-   },
-   {
-    "t": "Sắp xếp danh sách theo số lượng từ nhỏ đến lớn, nếu trùng sắp theo mã hàng.",
-    "o": "A3:I13",
-    "g": [
-     "Chọn vùng <code>A3:I13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>Số Lượng</b>, Order: <b>Smallest to Largest</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Mã hàng</b>, Order: <b>A to Z</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>5, 9, 8, 7, 6, 2, 1, 10, 3, 4</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu - Bảng 2.",
-    "o": "H17, H18",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Ô thứ nhất: Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>G4:G13</code>.",
-     "Ô thứ hai: Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Loại hàng, cộng ở cột Số lượng <code>D4:D13</code>."
-    ],
-    "k": "=COUNTIF(…, \"Nông sản\")\n=SUMIF(…, \"Nông sản\", …)",
-    "kq": "H17 = <b>3</b> · H18 = <b>256</b>"
-   },
-   {
-    "t": "Trích ra danh sách các mặt hàng Thực phẩm và số lượng &gt;= 100.",
-    "o": "từ ô A37",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>K3:L4</code>, như mẫu dưới đây.",
-     "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A3:I13</code> · <i>Criteria range</i>: <code>K3:L4</code> · <i>Copy to</i>: <code>A37</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "Loại hàng",
-      "Số Lượng"
-     ],
-     [
-      "Thực phẩm",
-      "&gt;=100"
-     ]
-    ],
-    "b0": "K3:L4",
-    "kq": "trích được <b>2</b> dòng, có STT: <b>1, 10</b>"
-   }
-  ]
- },
- {
-  "n": 3,
-  "ten": "Danh sách sách thư viện (1)",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Nhà XB: Dựa vào kí tự cuối của mã sách và tra bảng 1 để điền vào.",
-    "o": "C3:C14",
-    "g": [
-     "Lấy kí tự cuối của mã sách bằng <b>RIGHT</b>(<code>B3</code>, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A17:B21</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Cột mã trong Bảng 1 là <b>số</b>, còn RIGHT trả về <b>chữ</b>. Bọc thêm hàm <b>VALUE</b>( ) để đổi sang số, nếu quên sẽ báo #N/A.",
-     "Nhập công thức cho ô <code>C3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C14</code>."
-    ],
-    "k": "=VLOOKUP(VALUE(RIGHT(…,1)), …, 2, 0)",
-    "kq": "C3 = <b>Khoa học Kỹ thuật</b> · C4 = <b>Giáo Dục</b> · C7 = <b>Văn Học</b>"
-   },
-   {
-    "t": "Năm XB: là 4 kí tự 3, 4, 5 và 6 của mã sách để ghi ra và chuyển sang kiểu số.",
-    "o": "D3:D14",
-    "g": [
-     "Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự). Năm bắt đầu từ kí tự thứ 3 và dài 4 kí tự.",
-     "MID trả về chữ. Bọc thêm <b>VALUE</b>( ) để thành số, nhờ vậy các yêu cầu sau mới so sánh và sắp xếp năm đúng.",
-     "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D14</code>."
-    ],
-    "k": "=VALUE(MID(…, …, …))",
-    "kq": "D3 = <b>2007</b> · D4 = <b>1999</b> · D5 = <b>1998</b>"
-   },
-   {
-    "t": "Đề nghị: nếu năm XB từ 2005 trở về sau và số lượng nhỏ hơn 10 thì đề nghị ghi \"mua thêm\", còn lại bỏ trống.",
-    "o": "G3:G14",
-    "g": [
-     "Hai điều kiện phải đúng <b>cùng lúc</b> nên gộp bằng hàm <b>AND</b>(điều kiện 1, điều kiện 2), đặt trong <b>IF</b>.",
-     "Bỏ trống thì ghi hai dấu nháy kép liền nhau: \"\".",
-     "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G14</code>."
-    ],
-    "k": "=IF(AND(D3 >= …, F3 < …), \"…\", \"\")",
-    "kq": "G3 = <b>(trống)</b> · G7 = <b>mua thêm</b>"
-   },
-   {
-    "t": "Sắp xếp theo nhà XB, nếu trùng thì sắp theo số lượng giảm dần.",
-    "o": "A2:G14",
-    "g": [
-     "Chọn vùng <code>A2:G14</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>Nhà XB</b>, Order: <b>A to Z</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>SỐ LƯỢNG</b>, Order: <b>Largest to Smallest</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>3, 4, 2, 1, 7, 6, 12, 8, 10, 9, 5, 11</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "F18",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Năm XB <code>D3:D14</code>, cộng ở cột Số lượng <code>F3:F14</code>.",
-     "Điều kiện là năm ghi sẵn ở ô <code>E18</code>.",
-     "Nếu ra 0: cột Năm XB đang là chữ, kiểm tra lại hàm VALUE ở yêu cầu 2."
-    ],
-    "k": "=SUMIF(…, E18, …)",
-    "kq": "F18 = <b>83</b>"
-   },
-   {
-    "t": "Trích ra danh sách các sách thuộc nhà XB Giáo dục hoặc Văn học.",
-    "o": "từ ô A35",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>I2:I4</code>, như mẫu dưới đây.",
-     "Chỉ cần thỏa <b>một trong hai</b> (hay/hoặc) nên ghi trên <b>hai dòng khác nhau</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A2:G14</code> · <i>Criteria range</i>: <code>I2:I4</code> · <i>Copy to</i>: <code>A35</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "Nhà XB"
-     ],
-     [
-      "Giáo Dục"
-     ],
-     [
-      "Văn Học"
-     ]
-    ],
-    "b0": "I2:I4",
-    "kq": "trích được <b>5</b> dòng, có STT: <b>3, 4, 2, 5, 11</b>"
-   }
-  ]
- },
- {
-  "n": 4,
-  "ten": "Bảng điểm thực tập (1)",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Ngành học: dựa vào kí tự thứ 3 của mã số SV theo bảng 1.",
-    "o": "E3:E9",
-    "g": [
-     "Lấy kí tự thứ 3 của mã số SV bằng <b>MID</b>(<code>D3</code>, 3, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A14:B18</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E9</code>."
-    ],
-    "k": "=VLOOKUP(MID(…, 3, 1), …, 2, 0)",
-    "kq": "E3 = <b>anh văn</b> · E4 = <b>vật lý</b> · E5 = <b>hoá</b>"
-   },
-   {
-    "t": "Điểm CC: theo số buổi có mặt: 5 buổi: 1đ; 3,4 buổi: 0.5đ, còn lại: 0đ.",
-    "o": "G3:G9",
-    "g": [
-     "Có 3 mức điểm nên lồng 2 hàm <b>IF</b>: xét 5 buổi trước, rồi xét 3 hoặc 4 buổi, còn lại là 0.",
-     "3 <b>hoặc</b> 4 buổi thì dùng hàm <b>OR</b>.",
-     "Điểm là số nên không đặt trong dấu nháy kép.",
-     "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G9</code>."
-    ],
-    "k": "=IF(F3=5, …, IF(OR(F3=…, F3=…), …, …))",
-    "kq": "G3 = <b>1</b> · G5 = <b>0.5</b> · G8 = <b>0</b>"
-   },
-   {
-    "t": "Điểm TC = Điểm thi + Điểm CC",
-    "o": "I3:I9",
-    "g": [
-     "Chỉ cần cộng hai ô: Điểm CC và Điểm thi trên cùng dòng.",
-     "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I9</code>."
-    ],
-    "k": "=G3 + …",
-    "kq": "I3 = <b>8</b> · I4 = <b>6</b> · I5 = <b>5.5</b>"
-   },
-   {
-    "t": "Kết quả: nếu điểm TC lớn hơn hay bằng 5 ghi ĐẬU, ngược lại ghi RỚT.",
-    "o": "J3:J9",
-    "g": [
-     "Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).",
-     "Điều kiện so sánh ô <code>I3</code> với 5. Chữ kết quả phải đặt trong dấu nháy kép.",
-     "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J9</code>."
-    ],
-    "k": "=IF(I3 >= …, \"…\", \"…\")",
-    "kq": "J3 = <b>ĐẬU</b> · J7 = <b>RỚT</b>"
-   },
-   {
-    "t": "Sắp xếp theo điểm TC, nếu trùng thì sắp theo mã số SV giảm dần.",
-    "o": "A2:J9",
-    "g": [
-     "Chọn vùng <code>A2:J9</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>ĐIỂM TC</b>, Order: <b>Smallest to Largest</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>MÃ SỐ SV</b>, Order: <b>Z to A</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>6, 5, 7, 3, 2, 4, 1</b>"
-   },
-   {
-    "t": "Trích danh sách sinh viên ngành Anh văn hay Toán - Tin có kết quả đậu.",
-    "o": "từ ô A31",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>L2:M4</code>, như mẫu dưới đây.",
-     "Hai ngành là <b>hoặc</b> nên ghi 2 dòng; mỗi dòng đều phải kèm điều kiện ĐẬU (<b>và</b>). Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Giá trị điều kiện nên <b>sao chép từ Bảng 1</b>, đừng tự gõ: trong bảng có chỗ dư khoảng trắng hoặc đặt dấu khác cách em gõ.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A2:J9</code> · <i>Criteria range</i>: <code>L2:M4</code> · <i>Copy to</i>: <code>A31</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "NGÀNH HỌC",
-      "KẾT QUẢ"
-     ],
-     [
-      "anh văn",
-      "ĐẬU"
-     ],
-     [
-      "toán  - tin",
-      "ĐẬU"
-     ]
-    ],
-    "b0": "L2:M4",
-    "kq": "trích được <b>1</b> dòng, có STT: <b>1</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "E15, E16",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>J3:J9</code>.",
-     "Hai ô chỉ khác nhau ở điều kiện: một ô đếm \"ĐẬU\", một ô đếm \"RỚT\"."
-    ],
-    "k": "=COUNTIF(…, \"ĐẬU\")",
-    "kq": "E15 = <b>5</b> · E16 = <b>2</b>"
-   }
-  ]
- },
- {
-  "n": 5,
-  "ten": "Kết quả thi tin học có điểm KK",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Đối tượng: Dựa vào ký tự cuối của SBD và tra trong bảng 1.",
-    "o": "E4:E14",
-    "g": [
-     "Lấy kí tự cuối của SBD bằng <b>RIGHT</b>(<code>B4</code>, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A17:B21</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>E4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E14</code>."
-    ],
-    "k": "=VLOOKUP(RIGHT(…, 1), …, 2, 0)",
-    "kq": "E4 = <b>Học sinh</b> · E5 = <b>Sinh viên</b> · E6 = <b>Công nhân</b>"
-   },
-   {
-    "t": "Điểm KK: Nếu là công nhân hay viên chức thì được 0.5",
-    "o": "I4:I14",
-    "g": [
-     "Công nhân <b>hay</b> viên chức: gộp 2 điều kiện bằng hàm <b>OR</b>, đặt trong <b>IF</b>.",
-     "So sánh ô <code>E4</code> (Đối tượng) với từng chữ, nhớ đặt chữ trong dấu nháy kép.",
-     "Các đối tượng khác được 0 điểm.",
-     "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I14</code>."
-    ],
-    "k": "=IF(OR(E4=\"…\", E4=\"…\"), …, 0)",
-    "kq": "I4 = <b>0.0</b> · I6 = <b>0.5</b>"
-   },
-   {
-    "t": "Điểm tổng: là tổng 3 môn thi với điểm KK",
-    "o": "J4:J14",
-    "g": [
-     "Ba cột điểm và cột Điểm KK nằm liền nhau, dùng <b>SUM</b> cho cả vùng <code>F4:I4</code>.",
-     "Nhập công thức cho ô <code>J4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J14</code>."
-    ],
-    "k": "=SUM(…:…)",
-    "kq": "J4 = <b>27.0</b> · J5 = <b>24.0</b> · J6 = <b>26.5</b>"
-   },
-   {
-    "t": "Kết quả: Nếu Điểm tổng&gt;=15 thì Đậu, ngược lại Rớt.",
-    "o": "K4:K14",
-    "g": [
-     "Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).",
-     "Điều kiện so sánh ô <code>J4</code> với 15. Chữ kết quả phải đặt trong dấu nháy kép.",
-     "Nhập công thức cho ô <code>K4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K14</code>."
-    ],
-    "k": "=IF(J4 >= …, \"…\", \"…\")",
-    "kq": "K4 = <b>Đậu</b> · K8 = <b>Rớt</b>"
-   },
-   {
-    "t": "Trích danh sách thí sinh đậu sinh trước 1995.",
-    "o": "từ ô A34",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>M3:N4</code>, như mẫu dưới đây.",
-     "Hai điều kiện phải thỏa <b>cùng lúc</b> (sinh trước 1995 <b>và</b> đậu) nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A3:K14</code> · <i>Criteria range</i>: <code>M3:N4</code> · <i>Copy to</i>: <code>A34</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "NĂM SINH",
-      "Kết quả"
-     ],
-     [
-      "&lt;1995",
-      "Đậu"
-     ]
-    ],
-    "b0": "M3:N4",
-    "kq": "trích được <b>7</b> dòng, có STT: <b>2, 3, 4, 7, 8, 9, 11</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "E17",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>J4:J14</code>.",
-     "Điều kiện có phép so sánh thì đặt cả phép so sánh và số trong dấu nháy kép."
-    ],
-    "k": "=COUNTIF(…, \">=…\")",
-    "kq": "E17 = <b>6</b>"
-   }
-  ]
- },
- {
-  "n": 6,
-  "ten": "Kết quả tuyển sinh 2007 (1)",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Khu vực: Dựa vào kí tự thứ 5 và 6 của SBD cho biết khu vực.",
-    "o": "D3:D13",
-    "g": [
-     "Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự) để lấy 2 kí tự từ vị trí thứ 5 của SBD.",
-     "Giữ nguyên kết quả dạng chữ (01, 02, 03), <b>không</b> dùng VALUE, vì mã khu vực trong Bảng 2 cũng là chữ.",
-     "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."
-    ],
-    "k": "=MID(…, 5, …)",
-    "kq": "D3 = <b>01</b> · D4 = <b>02</b> · D5 = <b>03</b>"
-   },
-   {
-    "t": "Ngành thi: Dựa vào kí tự cuối của SBD và tra trong bảng 1.",
-    "o": "E3:E13",
-    "g": [
-     "Lấy kí tự cuối của SBD bằng <b>RIGHT</b>(<code>C3</code>, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A19:B21</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."
-    ],
-    "k": "=VLOOKUP(RIGHT(…, 1), …, 2, 0)",
-    "kq": "E3 = <b>Vật lý</b> · E4 = <b>hoá học</b> · E5 = <b>Toán</b>"
-   },
-   {
-    "t": "Tổng điểm: Điểm thi 3 môn + Điểm khu vực tra trong bảng 2.",
-    "o": "I3:I13",
-    "g": [
-     "Công thức gồm 2 phần cộng lại: tổng 3 môn bằng <b>SUM</b>, và điểm ưu tiên lấy bằng <b>VLOOKUP</b>.",
-     "Với VLOOKUP: dò ô <code>D3</code> (khu vực vừa làm ở yêu cầu 1) trong Bảng 2 <code>D19:E21</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."
-    ],
-    "k": "=SUM(…) + VLOOKUP(D3, …, 2, 0)",
-    "kq": "I3 = <b>20.5</b> · I4 = <b>21</b> · I5 = <b>19.5</b>"
-   },
-   {
-    "t": "Kết quả: Nếu Tổng điểm &gt;= 20 thì ghi ĐẬU, ngược lại RỚT.",
-    "o": "J3:J13",
-    "g": [
-     "Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).",
-     "Điều kiện so sánh ô <code>I3</code> với 20. Chữ kết quả phải đặt trong dấu nháy kép.",
-     "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J13</code>."
-    ],
-    "k": "=IF(I3 >= …, \"…\", \"…\")",
-    "kq": "J3 = <b>ĐẬU</b> · J5 = <b>RỚT</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "H18",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>D3:D13</code>.",
-     "Điều kiện là mã khu vực \"01\", đặt trong dấu nháy kép."
-    ],
-    "k": "=COUNTIF(…, \"…\")",
-    "kq": "H18 = <b>3</b>"
-   },
-   {
-    "t": "Sắp xếp theo khu vực, trùng khu vực thì sắp theo tổng điểm giảm dần",
-    "o": "A2:J13",
-    "g": [
-     "Chọn vùng <code>A2:J13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>Khu vực</b>, Order: <b>A to Z</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Tổng điểm</b>, Order: <b>Largest to Smallest</b>. Bấm OK.",
-     "Nếu Excel hỏi <i>Sort Warning</i> về số lưu dạng chữ, giữ lựa chọn mặc định rồi OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>1, 4, 11, 5, 9, 2, 7, 10, 6, 3, 8</b>"
-   },
-   {
-    "t": "Trích danh sách sinh viên ngành Toán có kết quả đậu.",
-    "o": "từ ô A35",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>L2:M3</code>, như mẫu dưới đây.",
-     "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A2:J13</code> · <i>Criteria range</i>: <code>L2:M3</code> · <i>Copy to</i>: <code>A35</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "Ngành thi",
-      "Kết quả"
-     ],
-     [
-      "Toán",
-      "ĐẬU"
-     ]
-    ],
-    "b0": "L2:M3",
-    "kq": "trích được <b>3</b> dòng, có STT: <b>5, 9, 7</b>"
-   }
-  ]
- },
- {
-  "n": 7,
-  "ten": "Bảng điểm thực tập Vật lý",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Ngành học: dựa vào kí tự thứ 3 của mã số SV theo bảng 1.",
-    "o": "E3:E9",
-    "g": [
-     "Lấy kí tự thứ 3 của mã số SV bằng <b>MID</b>(<code>D3</code>, 3, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A14:B18</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E9</code>."
-    ],
-    "k": "=VLOOKUP(MID(…, 3, 1), …, 2, 0)",
-    "kq": "E3 = <b>anh văn</b> · E4 = <b>vật lý</b> · E5 = <b>hoá</b>"
-   },
-   {
-    "t": "Điểm CC: theo số buổi có mặt: 3 buổi: 1đ; 2 buổi: 0.5đ, còn lại: 0đ.",
-    "o": "G3:G9",
-    "g": [
-     "Có 3 mức điểm nên lồng 2 hàm <b>IF</b>.",
-     "Trong bảng có sinh viên đi 4, 5 buổi. Hiểu đề là <b>từ 3 buổi trở lên</b> được 1 điểm, nên dùng >= thay vì dấu =.",
-     "Điểm là số nên không đặt trong dấu nháy kép.",
-     "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G9</code>."
-    ],
-    "k": "=IF(F3 >= 3, …, IF(F3 = …, …, …))",
-    "kq": "G3 = <b>1</b> · G8 = <b>0.5</b> · G9 = <b>0</b>"
-   },
-   {
-    "t": "Điểm TC = Điểm thi + Điểm CC",
-    "o": "I3:I9",
-    "g": [
-     "Chỉ cần cộng hai ô: Điểm CC và Điểm thi trên cùng dòng.",
-     "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I9</code>."
-    ],
-    "k": "=G3 + …",
-    "kq": "I3 = <b>8</b> · I4 = <b>6</b> · I7 = <b>5</b>"
-   },
-   {
-    "t": "Kết quả: nếu điểm TC lớn hơn hay bằng 5 ghi ĐẬU, ngược lại ghi RỚT.",
-    "o": "J3:J9",
-    "g": [
-     "Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).",
-     "Điều kiện so sánh ô <code>I3</code> với 5. Chữ kết quả phải đặt trong dấu nháy kép.",
-     "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J9</code>."
-    ],
-    "k": "=IF(I3 >= …, \"…\", \"…\")",
-    "kq": "J3 = <b>ĐẬU</b> · J8 = <b>RỚT</b>"
-   },
-   {
-    "t": "Sắp xếp theo điểm TC, nếu trùng thì sắp theo mã số SV giảm dần.",
-    "o": "A2:J9",
-    "g": [
-     "Chọn vùng <code>A2:J9</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>ĐIỂM TC</b>, Order: <b>Smallest to Largest</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>MÃ SỐ SV</b>, Order: <b>Z to A</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>6, 7, 5, 2, 3, 4, 1</b>"
-   },
-   {
-    "t": "Trích danh sách sinh viên ngành Vật lý hay Hóa có kết quả đậu.",
-    "o": "từ ô A30",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>L2:M4</code>, như mẫu dưới đây.",
-     "Hai ngành là <b>hoặc</b> nên ghi 2 dòng; mỗi dòng đều phải kèm điều kiện ĐẬU (<b>và</b>). Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Giá trị điều kiện nên <b>sao chép từ Bảng 1</b>, đừng tự gõ: trong bảng có chỗ dư khoảng trắng hoặc đặt dấu khác cách em gõ.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A2:J9</code> · <i>Criteria range</i>: <code>L2:M4</code> · <i>Copy to</i>: <code>A30</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "NGÀNH HỌC",
-      "KẾT QUẢ"
-     ],
-     [
-      "vật lý",
-      "ĐẬU"
-     ],
-     [
-      "hoá",
-      "ĐẬU"
-     ]
-    ],
-    "b0": "L2:M4",
-    "kq": "trích được <b>2</b> dòng, có STT: <b>2, 3</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "E15, E16",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>J3:J9</code>.",
-     "Hai ô chỉ khác nhau ở điều kiện: một ô đếm \"ĐẬU\", một ô đếm \"RỚT\"."
-    ],
-    "k": "=COUNTIF(…, \"ĐẬU\")",
-    "kq": "E15 = <b>6</b> · E16 = <b>1</b>"
-   }
-  ]
- },
- {
-  "n": 8,
-  "ten": "Danh sách sách thư viện (2)",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "NXB: dựa vào kí tự cuối của mã sách và tra bảng 1 để điền vào.",
-    "o": "C3:C14",
-    "g": [
-     "Lấy kí tự cuối của mã sách bằng <b>RIGHT</b>(<code>B3</code>, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:B22</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Cột mã trong Bảng 1 là <b>số</b>, còn RIGHT trả về <b>chữ</b>. Bọc thêm hàm <b>VALUE</b>( ) để đổi sang số, nếu quên sẽ báo #N/A.",
-     "Nhập công thức cho ô <code>C3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C14</code>."
-    ],
-    "k": "=VLOOKUP(VALUE(RIGHT(…,1)), …, 2, 0)",
-    "kq": "C3 = <b>Giáo Dục</b> · C6 = <b>Kỹ Thuật</b> · C9 = <b>Văn Hoá</b>"
-   },
-   {
-    "t": "Năm XB: là 4 kí tự 3, 4, 5 và 6 của mã sách.",
-    "o": "D3:D14",
-    "g": [
-     "Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự). Năm bắt đầu từ kí tự thứ 3 và dài 4 kí tự.",
-     "MID trả về chữ. Bọc thêm <b>VALUE</b>( ) để thành số, nhờ vậy các yêu cầu sau mới so sánh và sắp xếp năm đúng.",
-     "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D14</code>."
-    ],
-    "k": "=VALUE(MID(…, …, …))",
-    "kq": "D3 = <b>1999</b> · D4 = <b>1998</b> · D5 = <b>2002</b>"
-   },
-   {
-    "t": "Thể loại: nếu là nhà xuất bản Giáo dục hay Khoa học Kỹ thuật thì ghi \"Học tập\", còn lại \"Khác\".",
-    "o": "G3:G14",
-    "g": [
-     "Nhà xuất bản này <b>hay</b> nhà xuất bản kia: gộp 2 điều kiện bằng hàm <b>OR</b>, đặt trong <b>IF</b>.",
-     "So sánh ô <code>C3</code> với tên nhà xuất bản, ghi đúng như trong Bảng 1.",
-     "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G14</code>."
-    ],
-    "k": "=IF(OR(C3=\"…\", C3=\"…\"), \"…\", \"…\")",
-    "kq": "G3 = <b>Học tập</b> · G6 = <b>Khác</b>"
-   },
-   {
-    "t": "Sắp xếp theo nhà XB, nếu trùng thì sắp theo năm XB giảm dần.",
-    "o": "A2:G14",
-    "g": [
-     "Chọn vùng <code>A2:G14</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>NXB</b>, Order: <b>A to Z</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Năm XB</b>, Order: <b>Largest to Smallest</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>3, 1, 2, 8, 9, 10, 5, 6, 4, 7, 11, 12</b>"
-   },
-   {
-    "t": "Trích ra danh sách các sách của nhà xuất bản Giáo dục hay Khoa học Kỹ thuật.",
-    "o": "từ ô A34",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>I2:I4</code>, như mẫu dưới đây.",
-     "Chỉ cần thỏa <b>một trong hai</b> (hay/hoặc) nên ghi trên <b>hai dòng khác nhau</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A2:G14</code> · <i>Criteria range</i>: <code>I2:I4</code> · <i>Copy to</i>: <code>A34</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "NXB"
-     ],
-     [
-      "Giáo Dục"
-     ],
-     [
-      "Khoa học Kỹ thuật"
-     ]
-    ],
-    "b0": "I2:I4",
-    "kq": "trích được <b>6</b> dòng, có STT: <b>3, 1, 2, 8, 9, 10</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "F19, F20",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột NXB <code>C3:C14</code>, cộng ở cột Số lượng <code>F3:F14</code>.",
-     "Cố định 2 vùng bằng <kbd>F4</kbd> để kéo công thức xuống dòng dưới."
-    ],
-    "k": "=SUMIF(…, E19, …)",
-    "kq": "F19 = <b>14</b> · F20 = <b>147</b>"
-   }
-  ]
- },
- {
-  "n": 9,
-  "ten": "Bảng kê hàng nhập 06/2008 (1)",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Xuất xứ: nếu kí tự cuối của mã hàng là A thì ghi Asean còn lại bỏ trắng.",
-    "o": "D4:D13",
-    "g": [
-     "Lấy kí tự cuối của mã hàng bằng <b>RIGHT</b>(…, 1), rồi so sánh với \"A\" trong hàm <b>IF</b>.",
-     "Bỏ trắng thì ghi hai dấu nháy kép liền nhau: \"\".",
-     "Nhập công thức cho ô <code>D4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."
-    ],
-    "k": "=IF(RIGHT(…, 1)=\"…\", \"…\", \"\")",
-    "kq": "D4 = <b>Asean</b> · D7 = <b>(trống)</b>"
-   },
-   {
-    "t": "Tên hàng: Dựa vào mã hàng và dò trong bảng 1",
-    "o": "E4:E13",
-    "g": [
-     "Mã hàng ở cột B có 6 kí tự, còn mã trong Bảng 1 chỉ có 5. Lấy 5 kí tự đầu bằng <b>LEFT</b>(<code>B4</code>, 5).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:B24</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>E4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."
-    ],
-    "k": "=VLOOKUP(LEFT(…, 5), …, 2, 0)",
-    "kq": "E4 = <b>Sữa bột</b> · E5 = <b>Thức ăn heo thịt</b> · E6 = <b>Hạt nhựa</b>"
-   },
-   {
-    "t": "Đơn vị tính: Nếu mã hàng bắt đầu bằng TP hay NS thì đơn vị tính ghi \"thùng\" còn lại ghi \"tấn\"",
-    "o": "F4:F13",
-    "g": [
-     "Lấy 2 kí tự đầu của mã hàng bằng <b>LEFT</b>(…, 2).",
-     "TP <b>hay</b> NS đều ghi \"thùng\" nên gộp 2 điều kiện bằng hàm <b>OR</b>(điều kiện 1, điều kiện 2), đặt trong <b>IF</b>.",
-     "Nhập công thức cho ô <code>F4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F13</code>."
-    ],
-    "k": "=IF(OR(LEFT(…,2)=\"TP\", LEFT(…,2)=\"NS\"), \"…\", \"…\")",
-    "kq": "F4 = <b>thùng</b> · F6 = <b>tấn</b>"
-   },
-   {
-    "t": "Thành tiền VNĐ: Số lượng * Đơn giá * Tỉ giá USD/VNĐ",
-    "o": "I4:I13",
-    "g": [
-     "Nhân 3 ô: số lượng, đơn giá và tỉ giá.",
-     "Tỉ giá chỉ nằm ở một ô <code>C2</code>. Bấm vào ô đó rồi nhấn <kbd>F4</kbd> để thành địa chỉ tuyệt đối trước khi kéo công thức.",
-     "Nếu ô hiện ##### thì cột đang hẹp, hãy kéo rộng cột.",
-     "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."
-    ],
-    "k": "=G4 * … * $C$2",
-    "kq": "I4 = <b>4,738,500,000</b> · I5 = <b>7,107,750,000</b> · I6 = <b>871,533,000</b>"
-   },
-   {
-    "t": "Sắp xếp theo xuất xứ, nếu cùng xuất xứ sắp theo ngày nhập hàng.",
-    "o": "A3:I13",
-    "g": [
-     "Chọn vùng <code>A3:I13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>Xuất xứ</b>, Order: <b>A to Z</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Ngày nhập</b>, Order: <b>Oldest to Newest</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>4, 6, 9, 10, 1, 2, 3, 5, 7, 8</b>"
-   },
-   {
-    "t": "Trích ra các hóa đơn có xuất xứ Asean và có số lượng lớn hơn hay bằng 100.",
-    "o": "từ ô A38",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>K3:L4</code>, như mẫu dưới đây.",
-     "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A3:I13</code> · <i>Criteria range</i>: <code>K3:L4</code> · <i>Copy to</i>: <code>A38</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "Xuất xứ",
-      "Số lượng"
-     ],
-     [
-      "Asean",
-      "&gt;=100"
-     ]
-    ],
-    "b0": "K3:L4",
-    "kq": "trích được <b>5</b> dòng, có STT: <b>1, 2, 3, 5, 7</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "F17, F18",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Ô thứ nhất: Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>D4:D13</code>.",
-     "Ô thứ hai: Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Xuất xứ, cộng ở cột Thành tiền <code>I4:I13</code>."
-    ],
-    "k": "=COUNTIF(…, \"Asean\")\n=SUMIF(…, \"Asean\", …)",
-    "kq": "F17 = <b>6</b> · F18 = <b>26,811,486,000</b>"
-   }
-  ]
- },
- {
-  "n": 10,
-  "ten": "Bảng điểm thực tập (2)",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Ngành học: dựa vào kí tự đầu của mã số SV theo bảng 1.",
-    "o": "E3:E9",
-    "g": [
-     "Lấy kí tự đầu của mã số SV bằng <b>LEFT</b>(<code>D3</code>, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A14:B18</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E9</code>."
-    ],
-    "k": "=VLOOKUP(LEFT(…, 1), …, 2, 0)",
-    "kq": "E3 = <b>anh văn</b> · E4 = <b>hoá học</b> · E5 = <b>vật lý</b>"
-   },
-   {
-    "t": "Điểm CC: theo số buổi có mặt: 3 buổi: 1đ, 2 buổi: 0.5đ, còn lại: 0đ.",
-    "o": "I3:I9",
-    "g": [
-     "Mỗi buổi có mặt được đánh dấu x. Đếm số ô có dữ liệu trong <code>F3:H3</code> bằng hàm <b>COUNTA</b>.",
-     "COUNTA đếm ô có chữ; hàm COUNT chỉ đếm ô có số nên sẽ ra 0.",
-     "Có 3 mức điểm nên lồng 2 hàm <b>IF</b>: xét 3 buổi, rồi 2 buổi, còn lại là 0.",
-     "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I9</code>."
-    ],
-    "k": "=IF(COUNTA(…)=3, …, IF(COUNTA(…)=2, …, …))",
-    "kq": "I3 = <b>1</b> · I4 = <b>0.5</b> · I8 = <b>0</b>"
-   },
-   {
-    "t": "Điểm TC = Điểm thi + Điểm CC",
-    "o": "K3:K9",
-    "g": [
-     "Chỉ cần cộng hai ô: Điểm CC và Điểm thi trên cùng dòng.",
-     "Nhập công thức cho ô <code>K3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K9</code>."
-    ],
-    "k": "=I3 + …",
-    "kq": "K3 = <b>8</b> · K4 = <b>5.5</b> · K7 = <b>5</b>"
-   },
-   {
-    "t": "Kết quả: nếu điểm TC lớn hơn hay bằng 5 ghi ĐẬU, ngược lại ghi RỚT.",
-    "o": "L3:L9",
-    "g": [
-     "Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).",
-     "Điều kiện so sánh ô <code>K3</code> với 5. Chữ kết quả phải đặt trong dấu nháy kép.",
-     "Nhập công thức cho ô <code>L3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>L9</code>."
-    ],
-    "k": "=IF(K3 >= …, \"…\", \"…\")",
-    "kq": "L3 = <b>ĐẬU</b> · L8 = <b>RỚT</b>"
-   },
-   {
-    "t": "Sắp xếp theo điểm TC, nếu trùng thì sắp theo mã số SV giảm dần.",
-    "o": "A2:L9",
-    "g": [
-     "Chọn vùng <code>A2:L9</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>ĐIỂM TC</b>, Order: <b>Smallest to Largest</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>MÃ SỐ SV</b>, Order: <b>Z to A</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>6, 5, 7, 3, 2, 4, 1</b>"
-   },
-   {
-    "t": "Trích danh sách sinh viên ngành Anh văn hay Toán - Tin có kết quả đậu.",
-    "o": "từ ô A32",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>N2:O4</code>, như mẫu dưới đây.",
-     "Hai ngành là <b>hoặc</b> nên ghi 2 dòng; mỗi dòng đều phải kèm điều kiện ĐẬU (<b>và</b>). Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Giá trị điều kiện nên <b>sao chép từ Bảng 1</b>, đừng tự gõ: trong bảng có chỗ dư khoảng trắng hoặc đặt dấu khác cách em gõ.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A2:L9</code> · <i>Criteria range</i>: <code>N2:O4</code> · <i>Copy to</i>: <code>A32</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "NGÀNH HỌC",
-      "KẾT QUẢ"
-     ],
-     [
-      "anh văn",
-      "ĐẬU"
-     ],
-     [
-      "toán-tin",
-      "ĐẬU"
-     ]
-    ],
-    "b0": "N2:O4",
-    "kq": "trích được <b>2</b> dòng, có STT: <b>5, 1</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "E13, E14",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Dùng hàm <b>MAX</b> (lớn nhất) và <b>MIN</b> (nhỏ nhất) trên cột Điểm TC <code>K3:K9</code>."
-    ],
-    "k": "=MAX(…)\n=MIN(…)",
-    "kq": "E13 = <b>8</b> · E14 = <b>3</b>"
-   }
-  ]
- },
- {
-  "n": 11,
-  "ten": "Danh sách sách thư viện (3)",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Nhà xuất bản: dựa vào kí tự cuối của mã sách và tra bảng 1 để điền vào.",
-    "o": "C3:C14",
-    "g": [
-     "Lấy kí tự cuối của mã sách bằng <b>RIGHT</b>(<code>B3</code>, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A17:B21</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Cột mã trong Bảng 1 là <b>số</b>, còn RIGHT trả về <b>chữ</b>. Bọc thêm hàm <b>VALUE</b>( ) để đổi sang số, nếu quên sẽ báo #N/A.",
-     "Nhập công thức cho ô <code>C3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C14</code>."
-    ],
-    "k": "=VLOOKUP(VALUE(RIGHT(…,1)), …, 2, 0)",
-    "kq": "C3 = <b>Khoa học Kỹ thuật</b> · C4 = <b>Giáo Dục</b> · C7 = <b>Văn Học</b>"
-   },
-   {
-    "t": "Năm XB: là 4 kí tự 3, 4, 5 và 6 của mã sách.",
-    "o": "D3:D14",
-    "g": [
-     "Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự). Năm bắt đầu từ kí tự thứ 3 và dài 4 kí tự.",
-     "MID trả về chữ. Bọc thêm <b>VALUE</b>( ) để thành số, nhờ vậy các yêu cầu sau mới so sánh và sắp xếp năm đúng.",
-     "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D14</code>."
-    ],
-    "k": "=VALUE(MID(…, …, …))",
-    "kq": "D3 = <b>2007</b> · D4 = <b>1999</b> · D5 = <b>1998</b>"
-   },
-   {
-    "t": "Đề nghị: nếu năm XB từ 2005 trở về sau thì đề nghị ghi \"mua thêm\", còn lại bỏ trống.",
-    "o": "G3:G14",
-    "g": [
-     "Chỉ có một điều kiện về năm: dùng một hàm <b>IF</b>. \"Từ 2005 trở về sau\" là >= 2005.",
-     "Bỏ trống thì ghi hai dấu nháy kép liền nhau: \"\".",
-     "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G14</code>."
-    ],
-    "k": "=IF(D3 >= …, \"…\", \"\")",
-    "kq": "G3 = <b>mua thêm</b> · G4 = <b>(trống)</b>"
-   },
-   {
-    "t": "Loại sách: dựa vào 2 kí tự đầu của mã sách, nếu là BT thì loại là \"Bài tập\"; là TK là \"Tham khảo\" còn lại ghi \"Loại khác\".",
-    "o": "H3:H14",
-    "g": [
-     "Lấy 2 kí tự đầu của mã sách bằng <b>LEFT</b>(…, 2).",
-     "Có 3 trường hợp nên lồng 2 hàm <b>IF</b>: xét BT, rồi TK, còn lại là Loại khác.",
-     "Nhập công thức cho ô <code>H3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H14</code>."
-    ],
-    "k": "=IF(LEFT(…,2)=\"BT\", \"…\", IF(LEFT(…,2)=\"TK\", \"…\", \"…\"))",
-    "kq": "H3 = <b>Loại khác</b> · H4 = <b>Bài tập</b> · H10 = <b>Tham khảo</b>"
-   },
-   {
-    "t": "Sắp xếp theo nhà XB, nếu trùng thì sắp theo năm XB giảm dần.",
-    "o": "A2:H14",
-    "g": [
-     "Chọn vùng <code>A2:H14</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>Nhà Xuất bản</b>, Order: <b>A to Z</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Năm XB</b>, Order: <b>Largest to Smallest</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>4, 2, 3, 1, 7, 6, 8, 10, 12, 9, 11, 5</b>"
-   },
-   {
-    "t": "Trích ra danh sách các sách loại Bài tập và số lượng &gt;=5.",
-    "o": "từ ô A36",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>J2:K3</code>, như mẫu dưới đây.",
-     "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A2:H14</code> · <i>Criteria range</i>: <code>J2:K3</code> · <i>Copy to</i>: <code>A36</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "Loại sách",
-      "SỐ LƯỢNG"
-     ],
-     [
-      "Bài tập",
-      "&gt;=5"
-     ]
-    ],
-    "b0": "J2:K3",
-    "kq": "trích được <b>2</b> dòng, có STT: <b>4, 3</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "F18, F19",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Loại sách <code>H3:H14</code>, cộng ở cột Số lượng <code>F3:F14</code>.",
-     "Cố định 2 vùng bằng <kbd>F4</kbd> để kéo công thức xuống dòng dưới."
-    ],
-    "k": "=SUMIF(…, E18, …)",
-    "kq": "F18 = <b>14</b> · F19 = <b>80</b>"
-   }
-  ]
- },
- {
-  "n": 12,
-  "ten": "Kết quả tuyển sinh 2007 (2)",
-  "luuy": "Lưu ý: Đối tượng chính là Khu vực",
-  "tasks": [
-   {
-    "t": "Khu vực: Dựa vào kí tự thứ 5 và 6 của SBD cho biết khu vực.",
-    "o": "D3:D13",
-    "g": [
-     "Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự) để lấy 2 kí tự từ vị trí thứ 5 của SBD.",
-     "Giữ nguyên kết quả dạng chữ (01, 02, 03), <b>không</b> dùng VALUE, vì mã khu vực trong Bảng 2 cũng là chữ.",
-     "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."
-    ],
-    "k": "=MID(…, 5, …)",
-    "kq": "D3 = <b>01</b> · D4 = <b>02</b> · D5 = <b>03</b>"
-   },
-   {
-    "t": "Ngành thi: Dựa vào kí tự cuối của SBD và tra trong bảng 1.",
-    "o": "E3:E13",
-    "g": [
-     "Lấy kí tự cuối của SBD bằng <b>RIGHT</b>(<code>C3</code>, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:B20</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."
-    ],
-    "k": "=VLOOKUP(RIGHT(…, 1), …, 2, 0)",
-    "kq": "E3 = <b>Vật lý</b> · E4 = <b>hoá học</b> · E5 = <b>Toán</b>"
-   },
-   {
-    "t": "Tổng điểm: Điểm thi 3 môn + Điểm ưu tiên tra trong bảng 2.",
-    "o": "I3:I13",
-    "g": [
-     "Công thức gồm 2 phần cộng lại: tổng 3 môn bằng <b>SUM</b>, và điểm ưu tiên lấy bằng <b>VLOOKUP</b>.",
-     "Với VLOOKUP: dò ô <code>D3</code> (khu vực vừa làm ở yêu cầu 1) trong Bảng 2 <code>D18:E20</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."
-    ],
-    "k": "=SUM(…) + VLOOKUP(D3, …, 2, 0)",
-    "kq": "I3 = <b>20.5</b> · I4 = <b>13</b> · I5 = <b>19.5</b>"
-   },
-   {
-    "t": "Kết quả: Nếu Tổng điểm chia 3 làm tròn 1 số lẻ &gt;=5 thì ghi ĐẬU, ngược lại RỚT.",
-    "o": "J3:J13",
-    "g": [
-     "Làm từ trong ra ngoài: lấy tổng điểm chia 3, rồi làm tròn 1 số lẻ bằng <b>ROUND</b>(số, 1).",
-     "Đem kết quả đã làm tròn so sánh với 5 trong hàm <b>IF</b>.",
-     "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J13</code>."
-    ],
-    "k": "=IF(ROUND(…/3, 1) >= …, \"…\", \"…\")",
-    "kq": "J3 = <b>ĐẬU</b> · J4 = <b>RỚT</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "C23, C24",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>J3:J13</code>.",
-     "Hai ô chỉ khác nhau ở điều kiện: một ô đếm \"ĐẬU\", một ô đếm \"RỚT\"."
-    ],
-    "k": "=COUNTIF(…, \"ĐẬU\")",
-    "kq": "C23 = <b>10</b> · C24 = <b>1</b>"
-   },
-   {
-    "t": "Sắp xếp theo khu vực, trùng khu vực thì sắp theo tổng điểm giảm dần",
-    "o": "A2:J13",
-    "g": [
-     "Chọn vùng <code>A2:J13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>Khu vực</b>, Order: <b>A to Z</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Tổng điểm</b>, Order: <b>Largest to Smallest</b>. Bấm OK.",
-     "Nếu Excel hỏi <i>Sort Warning</i> về số lưu dạng chữ, giữ lựa chọn mặc định rồi OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>1, 4, 11, 5, 9, 7, 2, 10, 6, 3, 8</b>"
-   },
-   {
-    "t": "Trích danh sách sinh viên ngành Toán có kết quả đậu.",
-    "o": "từ ô A37",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>L2:M3</code>, như mẫu dưới đây.",
-     "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A2:J13</code> · <i>Criteria range</i>: <code>L2:M3</code> · <i>Copy to</i>: <code>A37</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "Ngành thi",
-      "Kết quả"
-     ],
-     [
-      "Toán",
-      "ĐẬU"
-     ]
-    ],
-    "b0": "L2:M3",
-    "kq": "trích được <b>4</b> dòng, có STT: <b>5, 9, 7, 3</b>"
-   }
-  ]
- },
- {
-  "n": 13,
-  "ten": "Bảng kê hàng nhập 06/2008 (2)",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Loại hàng: Nếu 2 kí tự đầu là TP thì loại hàng \"Thực phẩm\", là NS thì loại hàng là \"Nông sản\" còn VT thì loại hàng là \"Vật tư\".",
-    "o": "D4:D13",
-    "g": [
-     "Dùng hàm <b>LEFT</b>(chuỗi, 2) để lấy 2 kí tự đầu của mã hàng.",
-     "Có 3 trường hợp nên lồng 2 hàm <b>IF</b>: xét TP trước, sai thì xét tiếp NS, còn lại là Vật tư.",
-     "Chữ trong công thức phải đặt trong dấu nháy kép, ví dụ \"TP\".",
-     "Nhập công thức cho ô <code>D4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."
-    ],
-    "k": "=IF(LEFT(…,2)=\"TP\", \"…\", IF(LEFT(…,2)=\"NS\", \"…\", \"…\"))",
-    "kq": "D4 = <b>Thực phẩm</b> · D5 = <b>Nông sản</b> · D6 = <b>Vật tư</b>"
-   },
-   {
-    "t": "Tên hàng: Dựa vào mã hàng và dò trong bảng 1",
-    "o": "E4:E13",
-    "g": [
-     "Giá trị cần dò là cả mã hàng ở ô <code>B4</code>, không phải cắt chuỗi.",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:C24</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>E4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."
-    ],
-    "k": "=VLOOKUP(B4, …, …, 0)",
-    "kq": "E4 = <b>Sữa bột</b> · E5 = <b>Thức ăn heo thịt</b> · E6 = <b>Hạt nhựa</b>"
-   },
-   {
-    "t": "Đơn vị tính: Nếu mã hàng bắt đầu bằng TP hay NS thì đơn vị tính ghi \"thùng\" còn lại ghi \"tấn\"",
-    "o": "F4:F13",
-    "g": [
-     "Lấy 2 kí tự đầu của mã hàng bằng <b>LEFT</b>(…, 2).",
-     "TP <b>hay</b> NS đều ghi \"thùng\" nên gộp 2 điều kiện bằng hàm <b>OR</b>(điều kiện 1, điều kiện 2), đặt trong <b>IF</b>.",
-     "Nhập công thức cho ô <code>F4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F13</code>."
-    ],
-    "k": "=IF(OR(LEFT(…,2)=\"TP\", LEFT(…,2)=\"NS\"), \"…\", \"…\")",
-    "kq": "F4 = <b>thùng</b> · F6 = <b>tấn</b>"
-   },
-   {
-    "t": "Đơn giá dựa vào mã hàng và tra trong bảng 1",
-    "o": "H4:H13",
-    "g": [
-     "Làm giống yêu cầu Tên hàng, cũng dò mã hàng trong Bảng 1.",
-     "Chỉ khác số thứ tự cột lấy ra: đếm xem Đơn giá là cột thứ mấy trong Bảng 1.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>H4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H13</code>."
-    ],
-    "k": "=VLOOKUP(B4, $A$18:$C$24, …, 0)",
-    "kq": "H4 = <b>450</b> · H5 = <b>260</b> · H6 = <b>220</b>"
-   },
-   {
-    "t": "Thành tiền VNĐ: Số lượng * Đơn giá * Tỉ giá USD/VNĐ",
-    "o": "I4:I13",
-    "g": [
-     "Nhân 3 ô: số lượng, đơn giá và tỉ giá.",
-     "Tỉ giá chỉ nằm ở một ô <code>C2</code>. Bấm vào ô đó rồi nhấn <kbd>F4</kbd> để thành địa chỉ tuyệt đối trước khi kéo công thức.",
-     "Nếu ô hiện ##### thì cột đang hẹp, hãy kéo rộng cột.",
-     "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."
-    ],
-    "k": "=G4 * … * $C$2",
-    "kq": "I4 = <b>78,975,000</b> · I5 = <b>684,450,000</b> · I6 = <b>38,610,000</b>"
-   },
-   {
-    "t": "Sắp xếp danh sách theo số lượng từ nhỏ đến lớn, nếu trùng sắp theo mã hàng.",
-    "o": "A3:I13",
-    "g": [
-     "Chọn vùng <code>A3:I13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>Số lượng</b>, Order: <b>Smallest to Largest</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Mã hàng</b>, Order: <b>A to Z</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>1, 3, 8, 9, 6, 10, 4, 2, 7, 5</b>"
-   },
-   {
-    "t": "Trích danh sách các mặt hàng là \"Nông sản\" hay \"Thực phẩm\"",
-    "o": "từ ô A38",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>K3:K5</code>, như mẫu dưới đây.",
-     "Chỉ cần thỏa <b>một trong hai</b> (hay/hoặc) nên ghi trên <b>hai dòng khác nhau</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A3:I13</code> · <i>Criteria range</i>: <code>K3:K5</code> · <i>Copy to</i>: <code>A38</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "Loại hàng"
-     ],
-     [
-      "Nông sản"
-     ],
-     [
-      "Thực phẩm"
-     ]
-    ],
-    "b0": "K3:K5",
-    "kq": "trích được <b>7</b> dòng, có STT: <b>1, 9, 6, 10, 2, 7, 5</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "F17, F18",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Ô thứ nhất: Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>D4:D13</code>.",
-     "Ô thứ hai: Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Loại hàng, cộng ở cột Thành tiền <code>I4:I13</code>."
-    ],
-    "k": "=COUNTIF(…, \"Thực phẩm\")\n=SUMIF(…, \"Thực phẩm\", …)",
-    "kq": "F17 = <b>4</b> · F18 = <b>1,461,037,500</b>"
-   }
-  ]
- },
- {
-  "n": 14,
-  "ten": "Danh sách sách thư viện (4)",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "NXB: dựa vào kí tự cuối của mã sách và tra bảng 1 để điền vào.",
-    "o": "C3:C14",
-    "g": [
-     "Lấy kí tự cuối của mã sách bằng <b>RIGHT</b>(<code>B3</code>, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A17:B21</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Cột mã trong Bảng 1 là <b>số</b>, còn RIGHT trả về <b>chữ</b>. Bọc thêm hàm <b>VALUE</b>( ) để đổi sang số, nếu quên sẽ báo #N/A.",
-     "Nhập công thức cho ô <code>C3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C14</code>."
-    ],
-    "k": "=VLOOKUP(VALUE(RIGHT(…,1)), …, 2, 0)",
-    "kq": "C3 = <b>Giáo Dục</b> · C6 = <b>Kỹ Thuật</b> · C9 = <b>Văn Hoá</b>"
-   },
-   {
-    "t": "Năm XB: là 4 kí tự 3, 4, 5 và 6 của mã sách.",
-    "o": "D3:D14",
-    "g": [
-     "Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự). Năm bắt đầu từ kí tự thứ 3 và dài 4 kí tự.",
-     "MID trả về chữ. Bọc thêm <b>VALUE</b>( ) để thành số, nhờ vậy các yêu cầu sau mới so sánh và sắp xếp năm đúng.",
-     "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D14</code>."
-    ],
-    "k": "=VALUE(MID(…, …, …))",
-    "kq": "D3 = <b>1999</b> · D4 = <b>1998</b> · D5 = <b>2002</b>"
-   },
-   {
-    "t": "Đề nghị: nếu Năm XB từ 2005 trở về sau và số lượng nhỏ hơn hay bằng 5 thì đề nghị ghi \"mua thêm\", còn lại bỏ trống.",
-    "o": "G3:G14",
-    "g": [
-     "Hai điều kiện phải đúng <b>cùng lúc</b> nên gộp bằng hàm <b>AND</b>, đặt trong <b>IF</b>.",
-     "\"Nhỏ hơn hay bằng\" gõ là &lt;=. Bỏ trống thì ghi \"\".",
-     "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G14</code>."
-    ],
-    "k": "=IF(AND(D3 >= …, F3 <= …), \"…\", \"\")",
-    "kq": "G3 = <b>(trống)</b> · G13 = <b>mua thêm</b>"
-   },
-   {
-    "t": "Sắp xếp theo NXB, nếu trùng thì sắp theo Năm XB giảm dần.",
-    "o": "A2:G14",
-    "g": [
-     "Chọn vùng <code>A2:G14</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>NXB</b>, Order: <b>A to Z</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Năm XB</b>, Order: <b>Largest to Smallest</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>3, 1, 2, 8, 9, 10, 5, 6, 4, 7, 11, 12</b>"
-   },
-   {
-    "t": "Trích ra danh sách các sách của nhà xuất bản Giáo dục hay Văn học.",
-    "o": "từ ô A34",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>I2:I4</code>, như mẫu dưới đây.",
-     "Chỉ cần thỏa <b>một trong hai</b> (hay/hoặc) nên ghi trên <b>hai dòng khác nhau</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A2:G14</code> · <i>Criteria range</i>: <code>I2:I4</code> · <i>Copy to</i>: <code>A34</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "NXB"
-     ],
-     [
-      "Giáo Dục"
-     ],
-     [
-      "Văn Học"
-     ]
-    ],
-    "b0": "I2:I4",
-    "kq": "trích được <b>5</b> dòng, có STT: <b>3, 1, 2, 11, 12</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "F18, F19",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột NXB <code>C3:C14</code>, cộng ở cột Số lượng <code>F3:F14</code>.",
-     "Cố định 2 vùng bằng <kbd>F4</kbd> để kéo công thức xuống dòng dưới."
-    ],
-    "k": "=SUMIF(…, E18, …)",
-    "kq": "F18 = <b>14</b> · F19 = <b>147</b>"
-   }
-  ]
- },
- {
-  "n": 15,
-  "ten": "Kết quả tuyển sinh 2007 (3)",
-  "luuy": "",
-  "tasks": [
-   {
-    "t": "Nhóm: Dựa vào kí tự thứ 5 và 6 của SBD cho biết nhóm, nếu là 01 thì nhóm A còn lại nhóm B.",
-    "o": "D3:D13",
-    "g": [
-     "Lấy kí tự thứ 5 và 6 của SBD bằng <b>MID</b>(…, 5, 2).",
-     "So sánh với \"01\" trong hàm <b>IF</b>. MID trả về chữ nên \"01\" phải có dấu nháy kép.",
-     "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."
-    ],
-    "k": "=IF(MID(…, 5, 2)=\"…\", \"…\", \"…\")",
-    "kq": "D3 = <b>A</b> · D4 = <b>B</b>"
-   },
-   {
-    "t": "Ngành thi: Dựa vào kí tự cuối của SBD và tra trong bảng 1.",
-    "o": "E3:E13",
-    "g": [
-     "Lấy kí tự cuối của SBD bằng <b>RIGHT</b>(<code>C3</code>, 1).",
-     "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:B20</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."
-    ],
-    "k": "=VLOOKUP(RIGHT(…, 1), …, 2, 0)",
-    "kq": "E3 = <b>Vật lý</b> · E4 = <b>hoá học</b> · E5 = <b>Toán</b>"
-   },
-   {
-    "t": "Tổng điểm: Điểm thi 3 môn + Điểm ưu tiên nhóm tra trong bảng 2.",
-    "o": "I3:I13",
-    "g": [
-     "Công thức gồm 2 phần cộng lại: tổng 3 môn bằng <b>SUM</b>, và điểm ưu tiên lấy bằng <b>VLOOKUP</b>.",
-     "Với VLOOKUP: dò ô <code>D3</code> (nhóm vừa làm ở yêu cầu 1) trong Bảng 2 <code>D18:E19</code>, lấy cột thứ 2.",
-     "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.",
-     "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."
-    ],
-    "k": "=SUM(…) + VLOOKUP(D3, …, 2, 0)",
-    "kq": "I3 = <b>20</b> · I4 = <b>21</b> · I5 = <b>19</b>"
-   },
-   {
-    "t": "Kết quả: Nếu Tổng điểm chia 3 làm tròn 1 số lẻ &gt;=5 thì ghi ĐẬU, ngược lại RỚT.",
-    "o": "J3:J13",
-    "g": [
-     "Làm từ trong ra ngoài: lấy tổng điểm chia 3, rồi làm tròn 1 số lẻ bằng <b>ROUND</b>(số, 1).",
-     "Đem kết quả đã làm tròn so sánh với 5 trong hàm <b>IF</b>.",
-     "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J13</code>."
-    ],
-    "k": "=IF(ROUND(…/3, 1) >= …, \"…\", \"…\")",
-    "kq": "J3 = <b>ĐẬU</b> · J11 = <b>RỚT</b>"
-   },
-   {
-    "t": "Lập bảng Thống kê như mẫu.",
-    "o": "C23, C24",
-    "g": [
-     "Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.",
-     "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>J3:J13</code>.",
-     "Hai ô chỉ khác nhau ở điều kiện: một ô đếm \"ĐẬU\", một ô đếm \"RỚT\"."
-    ],
-    "k": "=COUNTIF(…, \"ĐẬU\")",
-    "kq": "C23 = <b>10</b> · C24 = <b>1</b>"
-   },
-   {
-    "t": "Sắp xếp theo nhóm, trùng nhóm thì sắp theo tổng điểm giảm dần",
-    "o": "A2:J13",
-    "g": [
-     "Chọn vùng <code>A2:J13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ bên dưới.",
-     "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.",
-     "Dòng <i>Sort by</i>: chọn <b>Nhóm</b>, Order: <b>A to Z</b>.",
-     "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Tổng điểm</b>, Order: <b>Largest to Smallest</b>. Bấm OK."
-    ],
-    "kq": "Cột STT từ trên xuống: <b>1, 4, 11, 10, 5, 6, 2, 7, 3, 8, 9</b>"
-   },
-   {
-    "t": "Trích danh sách sinh viên ngành Toán có kết quả đậu.",
-    "o": "từ ô A37",
-    "g": [
-     "Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>L2:M3</code>, như mẫu dưới đây.",
-     "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.",
-     "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.",
-     "<i>List range</i>: <code>A2:J13</code> · <i>Criteria range</i>: <code>L2:M3</code> · <i>Copy to</i>: <code>A37</code> (ngay dưới dòng tiêu đề danh sách cần trích)."
-    ],
-    "b": [
-     [
-      "Ngành thi",
-      "Kết quả"
-     ],
-     [
-      "Toán",
-      "ĐẬU"
-     ]
-    ],
-    "b0": "L2:M3",
-    "kq": "trích được <b>3</b> dòng, có STT: <b>5, 7, 3</b>"
-   }
-  ]
- }
+{"n": 1,
+ "ten": "Bảng điểm Văn – Toán",
+ "muc": 1,
+ "ghichu": "",
+ "tags": ["AVERAGE", "MAX", "MIN", "Định dạng số", "Định dạng ô"],
+ "pv": [[{"ten": "Bài 01", "g": [["Stt", "Họ và tên", "Ngày sinh", "Văn", "Toán", "Tổng điểm"], ["1", "Lê Văn Duy", "25-12-1981", "5.5", "5.5"], ["2", "Nguyễn Cẩm Thanh", "02-05-1982", "8", "7"], ["3", "Trần Thị Ngọc Duyên", "04-05-1983", "7", "8.5"], ["4", "Nguyễn Thành Dương", "07-08-1984", "9", "9"], ["5", "Phạm Thị Thùy Trang", "18-10-1985", "10", "7"], ["6", "Lý Thị Minh Thúy", "11-06-1986", "8.5", "9"], ["7", "Nguyễn Văn Đạt", "18-08-1987", "6", "5"], ["8", "Nguyễn Thị Đào", "22-12-1988", "9", "7"], ["9", "Ngô Minh Tâm", "24-03-1989", "5.5", "6"], ["10", "Nguyễn Minh Đăng", "30-05-1990", "7.5", "8"]]}]],
+ "tasks": [
+  {"t": "<b>Tổng điểm</b> = Văn + Toán.", "g": ["Công thức luôn bắt đầu bằng dấu <b>=</b>.", "Bấm chuột vào ô điểm thay vì gõ số, để khi điểm đổi thì tổng tự đổi theo.", "Nhập công thức cho ô <code>F2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F11</code>."], "o": "F2:F11", "k": "=D2 + …", "kq": "F2 = <b>11</b> · F3 = <b>15</b> · F4 = <b>15.5</b>"},
+  {"t": "Thêm cột <b>Trung bình</b> vào sau cột Tổng điểm, tính điểm trung bình hai môn bằng hàm AVERAGE.", "g": ["Gõ tiêu đề <b>Trung bình</b> vào ô <code>G1</code>.", "Hàm <b>AVERAGE</b>(vùng) tính trung bình cộng các số trong vùng. Vùng ở đây gồm 2 ô điểm, không lấy ô Tổng điểm.", "Nhập công thức cho ô <code>G2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G11</code>."], "o": "G2:G11", "k": "=AVERAGE(…:…)", "kq": "G2 = <b>5.5</b> · G3 = <b>7.5</b> · G4 = <b>7.75</b>"},
+  {"t": "Dòng 12: tính điểm <b>cao nhất</b> của từng môn. Dòng 13: tính điểm <b>thấp nhất</b>.", "g": ["Gõ chữ <b>Cao nhất</b> vào <code>C12</code>, <b>Thấp nhất</b> vào <code>C13</code>.", "Dùng hàm <b>MAX</b> và <b>MIN</b> trên cột điểm từ dòng 2 đến dòng 11.", "Làm xong ở cột D, chọn <code>D12:D13</code> rồi kéo nút điền sang phải cho cột E."], "o": "D12:E12, D13:E13", "k": "=MAX(D2:…)\n=MIN(D2:…)", "kq": "D12 = <b>10</b> · D13 = <b>5.5</b>"},
+  {"t": "Định dạng điểm trong vùng D2:G13 luôn có <b>một số lẻ</b> (ví dụ 7 → 7.0).", "g": ["Chọn vùng <code>D2:G13</code>, nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>, thẻ <b>Number</b>, chọn <b>Number</b>.", "Đặt <b>Decimal places</b> là 1.", "Có thể làm nhanh bằng nút <b>Increase Decimal</b> trên thẻ Home."], "o": "D2:G13", "kq": "D3 hiện <b>8.0</b>, F2 hiện <b>11.0</b>"},
+  {"t": "Trang trí bảng: tiêu đề cột <b>in đậm, căn giữa, có màu nền</b>; kẻ khung toàn bảng; cột rộng vừa nội dung.", "g": ["Chọn tiêu đề <code>A1:G1</code>: trên thẻ <b>Home</b> bấm <b>B</b>, <b>Center</b> và chọn màu ở <b>Fill Color</b>.", "Chọn <code>A1:G11</code>, bấm mũi tên cạnh nút <b>Borders</b>, chọn <b>All Borders</b>.", "Chọn các cột A đến G rồi nhấp đúp vào đường ranh giữa hai tên cột để cột tự vừa nội dung."], "o": "A1:G11", "kq": "bảng có khung, tiêu đề nổi bật, không cột nào bị che chữ"}
+ ]},
+{"n": 2,
+ "ten": "Chi tiết nhập kho",
+ "muc": 1,
+ "ghichu": "",
+ "tags": ["SUM", "Định dạng số", "Chèn dòng"],
+ "pv": [[{"ten": "Bài 02", "g": [["STT", "VẬT TƯ", "ĐƠN VỊ TÍNH", "SỐ LƯỢNG", "ĐƠN GIÁ", "THÀNH TIỀN"], ["1", "Xi măng", "Bao", "20", "50000"], ["2", "Cát", "Xe", "2", "250000"], ["3", "Gạch ống", "Viên", "3000", "800"], ["4", "Sắt xây dựng", "Kg", "50", "2500"], ["5", "Đá", "Khối", "10", "130000"], ["6", "Cửa", "Cái", "4", "300000"]]}]],
+ "tasks": [
+  {"t": "<b>Thành tiền</b> = Số lượng * Đơn giá.", "g": ["Phép nhân trong Excel dùng dấu <b>*</b>.", "Nhập công thức cho ô <code>F2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F7</code>."], "o": "F2:F7", "k": "=D2 * …", "kq": "F2 = <b>1,000,000</b> · F3 = <b>500,000</b> · F4 = <b>2,400,000</b>"},
+  {"t": "Dòng 8: gõ chữ <b>TỔNG</b> và tính tổng cột Thành tiền.", "g": ["Gõ <b>TỔNG</b> vào ô <code>A8</code>.", "Dùng hàm <b>SUM</b>(vùng), hoặc bấm nút <b>AutoSum (Σ)</b> trên thẻ Home rồi kiểm tra lại vùng Excel đề nghị."], "o": "F8", "k": "=SUM(…:…)", "kq": "F8 = <b>6,525,000</b>"},
+  {"t": "Định dạng cột Đơn giá và Thành tiền có <b>dấu phân cách hàng nghìn</b>, không có số lẻ.", "g": ["Chọn vùng <code>E2:F8</code>, nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>, thẻ <b>Number</b>.", "Chọn <b>Number</b>, đặt Decimal places là 0 và tích <b>Use 1000 Separator (,)</b>.", "Nếu ô hiện ##### thì kéo rộng cột."], "o": "E2:F8", "kq": "E2 hiện <b>50,000</b>, F4 hiện <b>2,400,000</b>"},
+  {"t": "Chèn một dòng lên đầu bảng, gõ tiêu đề <b>CHI TIẾT NHẬP KHO</b> và căn giữa tiêu đề theo chiều rộng bảng.", "g": ["Nhấp chuột phải vào số dòng <b>1</b>, chọn <b>Insert</b>.", "Gõ tiêu đề vào ô <code>A1</code>, chọn <code>A1:F1</code> rồi bấm <b>Merge &amp; Center</b> trên thẻ Home.", "Tăng cỡ chữ và in đậm cho tiêu đề."], "o": "A1:F1", "kq": "bảng dời xuống 1 dòng, công thức tổng ở F9 tự đổi thành <code>=SUM(F3:F8)</code> và giá trị không đổi"}
+ ]},
+{"n": 3,
+ "ten": "Biểu thức số học, quan hệ và logic",
+ "muc": 1,
+ "ghichu": "",
+ "tags": ["INT", "MOD", "AND", "OR", "NOT"],
+ "pv": [[{"ten": "Bài 03", "g": [["BIỂU THỨC SỐ HỌC"], ["A", "B", "A+B", "A-B", "A*B", "A/B", "INT(A/B)", "MOD(A,B)", "A² + B²", "(2*A+B)/2", "(A-1)/(B-1)"], ["5", "10"], ["25.35", "12.5"], ["-14", "7"], ["-12.2", "-6"], ["27", "9"], [], ["BIỂU THỨC QUAN HỆ"], ["A", "B", "A > B", "A < B", "A = B", "A >= B", "A <= B"], ["5", "10"], ["25.35", "12.5"], ["-14", "7"], ["-12.2", "-6"], ["27", "9"], [], ["BIỂU THỨC LOGIC"], ["A", "B", "A AND B", "A OR B", "NOT A"], ["TRUE", "TRUE"], ["TRUE", "FALSE"], ["FALSE", "TRUE"], ["FALSE", "FALSE"]]}]],
+ "tasks": [
+  {"t": "Bảng 1: tính <b>A+B, A-B, A*B, A/B</b>.", "g": ["Các phép toán: cộng <b>+</b>, trừ <b>-</b>, nhân <b>*</b>, chia <b>/</b>.", "Nhập 4 công thức ở dòng 3, chọn <code>C3:F3</code> rồi kéo nút điền xuống dòng 7."], "o": "C3:C7, D3:D7, E3:E7, F3:F7", "k": "=A3 + B3\n=A3 - …", "kq": "C3 = <b>15</b> · D3 = <b>-5</b> · E3 = <b>50</b> · F3 = <b>0.5</b>"},
+  {"t": "Bảng 1: tính <b>phần nguyên</b> INT(A/B) và <b>phần dư</b> MOD(A,B).", "g": ["<b>INT</b>(số) lấy số nguyên lớn nhất không vượt quá số đó. Với số âm: INT(-2.5) là -3.", "<b>MOD</b>(số bị chia, số chia) lấy phần dư."], "o": "G3:G7, H3:H7", "k": "=INT(…/…)\n=MOD(…, …)", "kq": "G3 = <b>0</b> · H3 = <b>5</b>"},
+  {"t": "Bảng 1: tính <b>A² + B²</b>, <b>(2*A+B)/2</b> và <b>(A-1)/(B-1)</b>.", "g": ["Lũy thừa dùng dấu <b>^</b>, ví dụ A3^2.", "Đặt ngoặc tròn quanh tử và mẫu. Thiếu ngoặc, Excel sẽ nhân chia trước cộng trừ và ra kết quả sai."], "o": "I3:I7, J3:J7, K3:K7", "k": "=A3^2 + …\n=(2*A3 + …)/2\n=(…)/(…)", "kq": "I3 = <b>125</b> · J3 = <b>10</b> · K3 = <b>0.44</b>"},
+  {"t": "Bảng 2: viết các <b>biểu thức quan hệ</b> so sánh A và B.", "g": ["Biểu thức so sánh cho kết quả <b>TRUE</b> (đúng) hoặc <b>FALSE</b> (sai).", "Lớn hơn hoặc bằng gõ là &gt;=, nhỏ hơn hoặc bằng gõ là &lt;=.", "Với so sánh bằng, dấu = đầu tiên mở công thức, dấu = thứ hai mới là so sánh."], "o": "C11:C15, D11:D15, E11:E15, F11:F15, G11:G15", "k": "=A11 > B11\n=A11 = …", "kq": "C11 = <b>FALSE</b> · D11 = <b>TRUE</b> · E11 = <b>FALSE</b> · F11 = <b>FALSE</b> · G11 = <b>TRUE</b>"},
+  {"t": "Bảng 3: tính <b>A AND B</b>, <b>A OR B</b>, <b>NOT A</b>.", "g": ["<b>AND</b> chỉ đúng khi tất cả đều đúng. <b>OR</b> đúng khi có ít nhất một cái đúng. <b>NOT</b> đảo ngược giá trị.", "AND, OR, NOT là hàm: các giá trị đặt trong ngoặc, cách nhau bằng dấu phẩy."], "o": "C19:C22, D19:D22, E19:E22", "k": "=AND(…, …)\n=OR(…, …)\n=NOT(…)", "kq": "C19 = <b>TRUE</b> · D19 = <b>TRUE</b> · E19 = <b>FALSE</b>"}
+ ]},
+{"n": 4,
+ "ten": "Bảng kê hàng bán lẻ",
+ "muc": 1,
+ "ghichu": "",
+ "tags": ["SUM"],
+ "pv": [[{"ten": "Bài 04", "g": [[["BẢNG KÊ HÀNG BÁN LẺ", 10], 0, 0, 0, 0, 0, 0, 0, 0, 0], ["MÃ HÀNG", "TÊN HÀNG", "Đ.VỊ TÍNH", "GIÁ NSX", "GIÁ BÁN LẺ", "SỐ LƯỢNG", "THÀNH TIỀN\n(GIÁ NSX)", "THUẾ 10%", "THÀNH TIỀN\n(GIÁ BÁN LẺ)", "TIỀN LÃI \n(TRƯỚC THUẾ)"], ["SU", "SỮA ÔNG THỌ", "LON", "22,000", "22,500", "26"], ["BS", "BIA SÀI GÒN", "LON", "14,000", "14,500", "34"], ["DA", "DẦU TƯỜNG AN", "CHAI", "35,000", "37,500", "14"], ["BN", "BỘT NGỌT", "GÓI", "12,000", "13,000", "19"], ["MI", "MÌ ĂN LIỀN", "GÓI", "3,500", "3,600", "28"], ["DU", "ĐƯỜNG BIÊN HÒA", "GÓI", "10,000", "11,000", "12"], [["TỔNG", 5], 0, 0, 0, 0]]}]],
+ "tasks": [
+  {"t": "<b>Thành tiền (giá NSX)</b> = Số lượng * Giá NSX.", "g": ["Nhân ô Số lượng với ô Giá NSX trên cùng dòng.", "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G8</code>."], "o": "G3:G8", "k": "=F3 * …", "kq": "G3 = <b>572,000</b> · G4 = <b>476,000</b> · G5 = <b>490,000</b>"},
+  {"t": "<b>Thuế</b> = Thành tiền (giá NSX) * 10%.", "g": ["Có thể gõ thẳng <b>10%</b> trong công thức.", "Nhập công thức cho ô <code>H3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H8</code>."], "o": "H3:H8", "k": "=G3 * …", "kq": "H3 = <b>57,200</b> · H4 = <b>47,600</b> · H5 = <b>49,000</b>"},
+  {"t": "<b>Thành tiền (giá bán lẻ)</b> = Số lượng * Giá bán lẻ + Thuế.", "g": ["Excel nhân trước, cộng sau, nên không cần thêm ngoặc.", "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I8</code>."], "o": "I3:I8", "k": "=F3*… + …", "kq": "I3 = <b>642,200</b> · I4 = <b>540,600</b> · I5 = <b>574,000</b>"},
+  {"t": "<b>Tiền lãi</b> = Thành tiền (giá bán lẻ) - Thành tiền (giá NSX).", "g": ["Lấy hai cột thành tiền vừa tính trừ cho nhau.", "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J8</code>."], "o": "J3:J8", "k": "=I3 - …", "kq": "J3 = <b>70,200</b> · J4 = <b>64,600</b> · J5 = <b>84,000</b>"},
+  {"t": "Tính dòng <b>TỔNG</b> cho các cột từ Số lượng đến Tiền lãi.", "g": ["Tính tổng ở ô <code>F9</code> bằng hàm <b>SUM</b>.", "Kéo nút điền sang <b>phải</b> đến <code>J9</code>, Excel tự đổi tên cột."], "o": "F9:J9", "k": "=SUM(F3:…)", "kq": "F9 = <b>133</b> · G9 = <b>1,984,000</b> · H9 = <b>198,400</b> · I9 = <b>2,281,200</b> · J9 = <b>297,200</b>"}
+ ]},
+{"n": 5,
+ "ten": "Kết quả tuyển sinh",
+ "muc": 1,
+ "ghichu": "",
+ "tags": ["Chèn cột", "AVERAGE", "IF", "MAX", "COUNTIF"],
+ "pv": [[{"ten": "Bài 05", "g": [["KẾT QUẢ TUYỂN SINH"], [], ["STT", "HỌ VÀ LÓT", "TÊN", "NGÀY SINH", "VĂN", "TOÁN"], ["1", "Lê", "Duy", "02/10/1982", "5.5", "7"], ["2", "Nguyễn Thanh", "Duy", "25/11/1981", "7", "5"], ["3", "Trần Thị Ngọc", "Duyên", "04/05/1982", "10", "8"], ["4", "Nguyễn Thanh", "Dương", "02/08/1983", "4", "3"], ["5", "Trương Thị Thùy", "Dương", "07/08/1981", "9", "10"], ["6", "Nguyễn Minh", "Đạo", "18/10/1982", "8.5", "6"], ["7", "Lý Thị", "Đào", "20/06/1980", "3.5", "2.5"], ["8", "Ngô Minh", "Đạt", "10/11/1982", "3", "5"], ["9", "Nguyễn Tấn", "Đạt", "25/03/1982", "6", "8"], ["10", "Nguyễn Minh", "Đăng", "24/03/1981", "5.5", "7.5"]]}], [{"ten": "Bài 05", "g": [["KẾT QUẢ TUYỂN SINH"], [], ["STT", "HỌ VÀ LÓT", "TÊN", "NGÀY SINH", "VĂN", "TOÁN", "ĐTB", "KẾT QUẢ"], ["1", "Lê", "Duy", "02/10/1982", "5.5", "7"], ["2", "Nguyễn Thanh", "Duy", "25/11/1981", "7", "5"], ["3", "Trần Thị Ngọc", "Duyên", "04/05/1982", "10", "8"], ["4", "Nguyễn Thanh", "Dương", "02/08/1983", "4", "3"], ["5", "Trương Thị Thùy", "Dương", "07/08/1981", "9", "10"], ["6", "Nguyễn Minh", "Đạo", "18/10/1982", "8.5", "6"], ["7", "Lý Thị", "Đào", "20/06/1980", "3.5", "2.5"], ["8", "Ngô Minh", "Đạt", "10/11/1982", "3", "5"], ["9", "Nguyễn Tấn", "Đạt", "25/03/1982", "6", "8"], ["10", "Nguyễn Minh", "Đăng", "24/03/1981", "5.5", "7.5"]]}]],
+ "tasks": [
+  {"t": "Thêm cột <b>KẾT QUẢ</b> sau cột TOÁN, rồi chèn thêm cột <b>ĐTB</b> vào giữa TOÁN và KẾT QUẢ.", "g": ["Gõ <b>KẾT QUẢ</b> vào ô <code>G3</code>.", "Nhấp chuột phải vào tên cột <b>G</b>, chọn <b>Insert</b>. Cột KẾT QUẢ dời sang cột H.", "Gõ <b>ĐTB</b> vào ô <code>G3</code> vừa trống.", "Dùng <b>Format Painter</b> (Home) để chép định dạng từ cột TOÁN sang hai cột mới."], "o": "G3:H3", "kq": "G3 là <b>ĐTB</b>, H3 là <b>KẾT QUẢ</b>", "pv": 1},
+  {"t": "<b>ĐTB</b>: điểm trung bình hai môn Văn và Toán.", "g": ["Dùng hàm <b>AVERAGE</b> cho 2 ô điểm nằm cạnh nhau.", "Nhập công thức cho ô <code>G4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G13</code>."], "o": "G4:G13", "k": "=AVERAGE(…:…)", "kq": "G4 = <b>6.25</b> · G5 = <b>6</b> · G6 = <b>9</b>", "pv": 1},
+  {"t": "<b>KẾT QUẢ</b>: nếu ĐTB &gt;= 5 thì ghi \"ĐẬU\", ngược lại ghi \"RỚT\".", "g": ["Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).", "Điều kiện so sánh ô <code>G4</code> với 5. Chữ kết quả phải đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>H4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H13</code>."], "o": "H4:H13", "k": "=IF(G4 >= …, \"…\", \"…\")", "kq": "H4 = <b>ĐẬU</b> · H7 = <b>RỚT</b>", "pv": 1},
+  {"t": "Thống kê: ô G14 tính <b>ĐTB cao nhất</b>, ô H14 đếm <b>số thí sinh đậu</b>.", "g": ["Cao nhất: hàm <b>MAX</b>.", "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>H4:H13</code>."], "o": "G14, H14", "k": "=MAX(…)\n=COUNTIF(…, \"…\")", "kq": "G14 = <b>9.5</b> · H14 = <b>7</b>", "pv": 1}
+ ]},
+{"n": 6,
+ "ten": "Các hàm xử lí chuỗi",
+ "muc": 1,
+ "ghichu": "",
+ "tags": ["UPPER", "LOWER", "PROPER", "LEFT", "RIGHT", "MID", "Flash Fill", "LEN"],
+ "pv": [[{"ten": "Bài 06", "g": [[["CÁC HÀM XỬ LÍ DỮ LIỆU KIỂU CHUỖI", 9], 0, 0, 0, 0, 0, 0, 0, 0], [], ["Họ tên", "Rút trích TÊN", "Chuỗi thường -->HOA", "Chuỗi HOA --> thường", "Kí Tự Hoa Đầu Từ", "Lấy 5 ký tự đầu", "Lấy 5 ký tự cuối", "Lấy 5 ký tự giữa từ ký tự thứ 2 bên trái", "Độ dài tên"], ["trần minh đức"], ["nguyễn tấn điền"], ["nguyễn thị hoàng điệp"], ["võ thị hồng điệp"], ["đinh thị ngọc điệp"], ["nguyễn thị được"], ["nguyễn thị thu giang"], ["nguyễn thị thu hà"], ["nguyễn lê trường hạ"], ["trần văn hai"]]}]],
+ "tasks": [
+  {"t": "Cột C: đổi họ tên thành <b>CHỮ HOA</b>.", "g": ["Dùng hàm <b>UPPER</b>(chuỗi).", "Nhập công thức cho ô <code>C4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C13</code>."], "o": "C4:C13", "k": "=UPPER(…)", "kq": "C4 = <b>TRẦN MINH ĐỨC</b> · C5 = <b>NGUYỄN TẤN ĐIỀN</b> · C6 = <b>NGUYỄN THỊ HOÀNG ĐIỆP</b>"},
+  {"t": "Cột D: đổi chuỗi chữ hoa ở cột C trở lại <b>chữ thường</b>.", "g": ["Dùng hàm <b>LOWER</b>(chuỗi).", "Nhập công thức cho ô <code>D4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."], "o": "D4:D13", "k": "=LOWER(…)", "kq": "D4 = <b>trần minh đức</b> · D5 = <b>nguyễn tấn điền</b> · D6 = <b>nguyễn thị hoàng điệp</b>"},
+  {"t": "Cột E: viết <b>Hoa Đầu Mỗi Từ</b>.", "g": ["Dùng hàm <b>PROPER</b>(chuỗi).", "Nhập công thức cho ô <code>E4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."], "o": "E4:E13", "k": "=PROPER(…)", "kq": "E4 = <b>Trần Minh Đức</b> · E5 = <b>Nguyễn Tấn Điền</b> · E6 = <b>Nguyễn Thị Hoàng Điệp</b>"},
+  {"t": "Cột F: lấy <b>5 kí tự đầu</b>. Cột G: lấy <b>5 kí tự cuối</b>.", "g": ["<b>LEFT</b>(chuỗi, n) lấy n kí tự bên trái, <b>RIGHT</b>(chuỗi, n) lấy n kí tự bên phải.", "Khoảng trắng cũng được tính là một kí tự."], "o": "F4:F13, G4:G13", "k": "=LEFT(A4, …)\n=RIGHT(…, …)", "kq": "F4 = <b>trần</b> · G4 = <b>h đức</b>"},
+  {"t": "Cột H: lấy <b>5 kí tự, bắt đầu từ kí tự thứ 2</b>.", "g": ["Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự cần lấy).", "Nhập công thức cho ô <code>H4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H13</code>."], "o": "H4:H13", "k": "=MID(A4, …, …)", "kq": "H4 = <b>rần m</b> · H5 = <b>guyễn</b> · H7 = <b>õ thị</b>"},
+  {"t": "Cột B: tách riêng <b>TÊN</b> (từ cuối cùng của họ tên).", "g": ["Gõ tay tên đầu tiên vào ô <code>B4</code> rồi nhấn Enter.", "Đứng ở ô <code>B5</code>, nhấn <kbd>Ctrl</kbd>+<kbd>E</kbd> (<b>Flash Fill</b>, thẻ Data). Excel đoán quy luật và điền hết cột.", "Nếu có tên sai, gõ thêm một ví dụ đúng rồi nhấn lại Ctrl+E.", "Các hàm mới như TEXTAFTER không có trong Excel 2019."], "o": "B4:B13", "kq": "B4 = <b>đức</b> · B5 = <b>điền</b> · B10 = <b>giang</b>"},
+  {"t": "Cột I: đếm <b>số kí tự của TÊN</b> ở cột B.", "g": ["Dùng hàm <b>LEN</b>(chuỗi) để đếm số kí tự.", "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."], "o": "I4:I13", "k": "=LEN(…)", "kq": "I4 = <b>3</b> · I5 = <b>4</b> · I10 = <b>5</b>"}
+ ]},
+{"n": 7,
+ "ten": "Mật độ dân số Việt Nam",
+ "muc": 1,
+ "ghichu": "",
+ "tags": ["Định dạng số", "Biểu đồ"],
+ "pv": [[{"ten": "Bài 07", "g": [["", "", "", "", "", "Diện tích", "310060", "KM2"], ["Tt", "Năm", "Dân số", "Mật độ DS"], ["1", "2000", "80285563"], ["2", "2005", "84203817"], ["3", "2010", "88357775"], ["4", "2015", "93447601"], ["5", "2016", "94444200"], ["6", "2017", "95414640"]]}]],
+ "tasks": [
+  {"t": "<b>Mật độ DS</b> = Dân số / Diện tích (người/km²). Diện tích ghi ở ô G1.", "g": ["Diện tích chỉ nằm ở một ô <code>G1</code>. Bấm vào ô đó rồi nhấn <kbd>F4</kbd> để thành <b>địa chỉ tuyệt đối</b> $G$1.", "Nếu quên F4, các dòng dưới sẽ báo #DIV/0! vì chia cho ô trống.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D8</code>."], "o": "D3:D8", "k": "=C3 / …", "kq": "D3 = <b>258.94</b> · D4 = <b>271.57</b> · D5 = <b>284.97</b>"},
+  {"t": "Định dạng Dân số có <b>dấu phân cách hàng nghìn</b>, Mật độ <b>không có số lẻ</b>.", "g": ["Chọn vùng <code>C3:D8</code>, nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>, thẻ <b>Number</b>.", "Chọn <b>Number</b>, đặt Decimal places là 0 và tích <b>Use 1000 Separator (,)</b>.", "Nếu ô hiện ##### thì kéo rộng cột."], "o": "C3:D8", "kq": "C3 hiện <b>80,285,563</b>, D3 hiện <b>259</b>"},
+  {"t": "Vẽ <b>biểu đồ đường</b> (Line with Markers) thể hiện dân số qua các năm, đặt dưới bảng.", "g": ["Chọn <code>C2:C8</code>, vào <b>Insert → Insert Line Chart → Line with Markers</b>.", "Trục ngang đang hiện 1, 2, 3… Nhấp phải vào biểu đồ, chọn <b>Select Data</b>.", "Ở khung <i>Horizontal Axis Labels</i> bấm <b>Edit</b>, quét chọn <code>B3:B8</code> rồi OK.", "Kéo biểu đồ xuống dưới bảng dữ liệu."], "o": "C2:C8", "kq": "đường đi lên từ trái sang phải, trục ngang hiện 2000, 2005, …, 2017"},
+  {"t": "Đặt tiêu đề biểu đồ là <b>DÂN SỐ VIỆT NAM QUA CÁC NĂM</b> và hiện số liệu phía trên các điểm.", "g": ["Bấm vào tiêu đề biểu đồ và gõ nội dung mới.", "Chọn biểu đồ, bấm dấu <b>+</b> bên phải, tích <b>Data Labels</b>, chọn <b>Above</b>."], "o": "C2:C8", "kq": "biểu đồ có tiêu đề mới và 6 nhãn số liệu"}
+ ]},
+{"n": 8,
+ "ten": "Dân số các quốc gia",
+ "muc": 1,
+ "ghichu": "",
+ "tags": ["Định dạng số", "SUM", "MAX", "Conditional Formatting", "Biểu đồ", "Sort"],
+ "pv": [[{"ten": "Bài 08", "g": [["TT", "QUỐC GIA", "DÂN SỐ", "MẬT ĐỘ DÂN SỐ\n(NGƯỜI/KM2)"], ["1", "Trung Quốc", "1382323332", "147"], ["2", "Ấn Độ", "1326801576", "446"], ["3", "Mỹ", "324118787", "35"], ["4", "Indonesia", "260581100", "144"], ["5", "Brazil", "209567920", "25"], ["6", "Pakistan", "192826502", "250"], ["7", "Nigeria", "186987563", "205"], ["8", "Bangladesh", "162910864", "1252"], ["9", "Nga", "143439832", "9"], ["10", "Mexico", "128632004", "66"]]}]],
+ "tasks": [
+  {"t": "Định dạng cột Dân số và Mật độ có <b>dấu phân cách hàng nghìn</b>.", "g": ["Chọn vùng <code>C2:D11</code>, nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>, thẻ <b>Number</b>.", "Chọn <b>Number</b>, đặt Decimal places là 0 và tích <b>Use 1000 Separator (,)</b>.", "Nếu ô hiện ##### thì kéo rộng cột."], "o": "C2:D11", "kq": "C2 hiện <b>1,382,323,332</b>, D9 hiện <b>1,252</b>"},
+  {"t": "Dòng 12: tính <b>tổng dân số</b> 10 nước (cột C) và <b>mật độ cao nhất</b> (cột D).", "g": ["Tổng dùng hàm <b>SUM</b>, cao nhất dùng hàm <b>MAX</b>."], "o": "C12, D12", "k": "=SUM(…)\n=MAX(…)", "kq": "C12 = <b>4,318,189,480</b> · D12 = <b>1,252</b>"},
+  {"t": "Tô nổi bật các nước có mật độ <b>lớn hơn 200</b> bằng định dạng có điều kiện.", "g": ["Chọn <code>D2:D11</code>, vào <b>Home → Conditional Formatting → Highlight Cells Rules → Greater Than</b>.", "Gõ <b>200</b>, chọn kiểu <b>Light Red Fill with Dark Red Text</b>."], "o": "D2:D11", "kq": "có <b>4</b> ô được tô: Ấn Độ, Pakistan, Nigeria, Bangladesh"},
+  {"t": "Vẽ <b>biểu đồ kết hợp</b>: Dân số là cột, Mật độ là đường nằm trên <b>trục phụ</b>.", "g": ["Chọn <code>B1:D11</code>, vào <b>Insert → Insert Combo Chart → Create Custom Combo Chart</b>.", "Dân số: chọn <b>Clustered Column</b>. Mật độ: chọn <b>Line</b> và tích <b>Secondary Axis</b>.", "Cần trục phụ vì dân số tính bằng trăm triệu, còn mật độ chỉ vài trăm; chung một trục thì đường sẽ nằm sát đáy."], "o": "B1:D11", "kq": "bên trái là trục dân số, bên phải là trục mật độ; đường cao nhất ở Bangladesh"},
+  {"t": "Sắp xếp bảng theo <b>mật độ dân số giảm dần</b>.", "g": ["Chọn vùng <code>A1:D11</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>MẬT ĐỘ DÂN SỐ (NGƯỜI/KM2)</b>, Order: <b>Largest to Smallest</b>.", "Biểu đồ sẽ tự đổi thứ tự theo bảng."], "o": "A1:D11", "kq": "cột số thứ tự từ trên xuống: <b>8, 2, 6, 7, 1, 4, 10, 3, 5, 9</b>"}
+ ]},
+{"n": 9,
+ "ten": "Bảng điểm và xếp hạng",
+ "muc": 2,
+ "ghichu": "",
+ "tags": ["Tự điền", "UPPER", "Định dạng số", "ROUND", "AVERAGE", "IF", "RANK", "Sort", "Filter"],
+ "pv": [[{"ten": "Bài 09", "g": [[["BẢNG ĐIỂM", 13], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ["Stt", "Họ và lót", "Tên", "Toán", "Văn", "Anh", "Lý", "Sử", "Địa", "Đtb", "Kết quả", "Xếp loại", "Hạng"], ["", "Lê", "Duy", "8", "6.5", "7", "9.5", "7", "6.5"], ["", "Nguyễn Thanh", "Duy", "5", "3", "5", "3.5", "5", "4.5"], ["", "Trần Thị Ngọc", "Duyên", "9", "7", "9", "10", "9", "9"], ["", "Nguyễn Thanh", "Dương", "6.5", "7", "6.5", "8", "9", "9.5"], ["", "Trương Thị Thùy", "Dương", "4", "8", "8", "4", "6.5", "5.5"], ["", "Nguyễn Minh", "Đạo", "9.5", "7", "7", "8.5", "8", "8"], ["", "Lý Thị", "Đào", "5", "6", "7", "8.5", "10", "9"], ["", "Ngô Minh", "Đạt", "7", "6.5", "7", "6.5", "9.5", "7"], ["", "Nguyễn Tấn", "Đạt", "3.5", "6", "5", "4", "6", "5"], ["", "Nguyễn Minh", "Đăng", "6", "4", "5", "8.5", "9", "8.5"]]}]],
+ "tasks": [
+  {"t": "Đánh số cột <b>Stt</b> từ 1 đến 10.", "g": ["Gõ 1 vào <code>A3</code>, 2 vào <code>A4</code>.", "Chọn cả hai ô rồi kéo nút điền xuống dòng 12."], "o": "A3:A12", "kq": "A12 = <b>10</b>"},
+  {"t": "Chuyển cột <b>Họ và lót</b>, cột <b>Tên</b> sang CHỮ HOA.", "g": ["Ở vùng trống, ví dụ <code>O3</code>, dùng hàm <b>UPPER</b>(<code>B3</code>), kéo sang phải 1 cột và xuống 10 dòng.", "Chép vùng vừa tính (<kbd>Ctrl</kbd>+<kbd>C</kbd>), bấm vào <code>B3</code>, nhấp phải chọn <b>Paste Values</b> (biểu tượng 123).", "Xóa vùng tạm. Nếu dán thường thay vì dán giá trị, công thức sẽ bị lỗi."], "o": "B3:C12", "kq": "B5 = <b>TRẦN THỊ NGỌC</b>, C5 = <b>DUYÊN</b>"},
+  {"t": "Định dạng điểm các môn có <b>một số lẻ</b> (7 → 7.0).", "g": ["Chọn <code>D3:J12</code>, nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>, chọn <b>Number</b>, Decimal places là 1."], "o": "D3:J12", "kq": "D3 hiện <b>8.0</b>"},
+  {"t": "<b>Đtb</b>: trung bình 6 môn (cùng hệ số 1), làm tròn một số lẻ.", "g": ["Tính trung bình bằng <b>AVERAGE</b>, rồi bọc bên ngoài bằng <b>ROUND</b>(số, số chữ số lẻ).", "ROUND thay đổi giá trị thật, còn định dạng số chỉ đổi cách hiển thị.", "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J12</code>."], "o": "J3:J12", "k": "=ROUND(AVERAGE(…), …)", "kq": "J3 = <b>7.4</b> · J4 = <b>4.3</b> · J5 = <b>8.8</b>"},
+  {"t": "<b>Kết quả</b>: nếu Đtb &gt;= 5 thì \"ĐẬU\", ngược lại \"RỚT\".", "g": ["Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).", "Điều kiện so sánh ô <code>J3</code> với 5. Chữ kết quả phải đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>K3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K12</code>."], "o": "K3:K12", "k": "=IF(J3 >= …, \"…\", \"…\")", "kq": "K3 = <b>ĐẬU</b> · K4 = <b>RỚT</b>"},
+  {"t": "<b>Xếp loại</b>: Giỏi nếu Đtb &gt;= 8.0; Khá nếu Đtb &gt;= 6.5; còn lại là TBình.", "g": ["Có 3 trường hợp nên lồng 2 hàm <b>IF</b> (số IF = số trường hợp - 1).", "Xét từ mức <b>cao xuống thấp</b>. Nếu xét 6.5 trước, bạn 8.8 điểm sẽ bị xếp loại Khá.", "Nhập công thức cho ô <code>L3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>L12</code>."], "o": "L3:L12", "k": "=IF(J3 >= …, \"Giỏi\", IF(J3 >= …, \"…\", \"…\"))", "kq": "L3 = <b>Khá</b> · L4 = <b>TBình</b> · L5 = <b>Giỏi</b>"},
+  {"t": "<b>Hạng</b>: xếp hạng theo Đtb, cao nhất là hạng 1.", "g": ["Dùng hàm <b>RANK</b>(điểm cần xếp, vùng điểm cả lớp, 0).", "Vùng <code>J3:J12</code> phải cố định bằng <kbd>F4</kbd>.", "Nhập công thức cho ô <code>M3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>M12</code>."], "o": "M3:M12", "k": "=RANK(J3, …, 0)", "kq": "M3 = <b>5</b> · M4 = <b>10</b> · M5 = <b>1</b>"},
+  {"t": "Sắp xếp danh sách <b>tăng dần theo Hạng</b>.", "g": ["Chọn vùng <code>A2:M12</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>Hạng</b>, Order: <b>Smallest to Largest</b>."], "o": "A2:M12", "kq": "cột số thứ tự từ trên xuống: <b>3, 6, 4, 7, 1, 8, 10, 5, 9, 2</b>"},
+  {"t": "Lọc ra học sinh có điểm <b>Toán &gt;= 8 và Văn &gt;= 7</b>.", "g": ["Bấm vào một ô trong bảng, chọn <code>A2:M12</code> rồi vào <b>Data → Filter</b>.", "Bấm mũi tên ở cột Toán, chọn <b>Number Filters → Greater Than Or Equal To</b>, gõ 8.", "Làm tương tự với cột Văn, gõ 7. Lọc trên hai cột nghĩa là <b>và</b>.", "Muốn hiện lại tất cả: <b>Data → Clear</b>."], "o": "A2:M12", "kq": "còn lại các bạn có Stt: <b>3, 6</b>"}
+ ]},
+{"n": 10,
+ "ten": "Quản lí điểm, hàm ngày tháng",
+ "muc": 2,
+ "ghichu": "Mshs: kí tự 1–2 là mã ngành (MT: Môi trường, SH: Sinh học, VL: Vật lí), 2 kí tự cuối là số thứ tự",
+ "tags": ["Quản lí sheet", "VALUE", "RIGHT", "IF", "LEFT", "DAY", "MONTH", "YEAR", "DATE", "TODAY", "INT", "MOD", "ROUND", "RANK", "Sort", "COUNT", "SUM", "AVERAGE", "MAX", "MIN", "Custom Format"],
+ "pv": [[{"ten": "Sheet 1", "g": [[["Quản lí điểm", 15], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ["Stt", "Mshs", "Họ và tên", "Ngày sinh", "Ngành", "Ngày", "Tháng", "Năm", "Ngày kết hợp", "Tuổi", "Điểm", "Điểm chẵn", "Điểm lẻ", "Điểm tròn", "Hạng"], ["", "MTM01", "Lê Duy", "02/10/1982", "", "", "", "", "", "", "8.25"], ["", "MTM02", "Nguyễn Thanh Duy", "25/11/1981", "", "", "", "", "", "", "7.75"], ["", "SHF03", "Trần Thị Ngọc Duyên", "04/05/1982", "", "", "", "", "", "", "9.00"], ["", "SHM04", "Nguyễn Thanh Dương", "02/08/1983", "", "", "", "", "", "", "8.25"], ["", "VLF05", "Trương Thị Thùy Dương", "07/08/1981", "", "", "", "", "", "", "7.25"], ["", "SHM06", "Nguyễn Minh  Đạo", "18/10/1982", "", "", "", "", "", "", "7.00"], ["", "VLF07", "Lý Thị Đào", "20/06/1980", "", "", "", "", "", "", "6.50"], ["", "MTM08", "Ngô Minh Đạt", "10/11/1982", "", "", "", "", "", "", "7.00"], ["", "VLM09", "Nguyễn Tấn Đạt", "25/03/1982", "", "", "", "", "", "", "9.75"], ["", "SHM10", "Nguyễn Minh Đăng", "24/03/1981", "", "", "", "", "", "", "8.25"]]}, {"ten": "Sheet 2", "g": [["", ["Thống kê", 5], 0, 0, 0, 0], [], [["Tổng thí sinh :", 2], 0, ["", 2], 0], [["Tổng điểm :", 2], 0], [["Điểm trung bình :", 2], 0], [["Điểm lớn nhất :", 2], 0], [["Điểm nhỏ nhất :", 2], 0]]}], [{"ten": "Qli-Diem", "g": [[["Quản lí điểm", 15], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ["Stt", "Mshs", "Họ và tên", "Ngày sinh", "Ngành", "Ngày", "Tháng", "Năm", "Ngày kết hợp", "Tuổi", "Điểm", "Điểm chẵn", "Điểm lẻ", "Điểm tròn", "Hạng"], ["", "MTM01", "Lê Duy", "02/10/1982", "", "", "", "", "", "", "8.25"], ["", "MTM02", "Nguyễn Thanh Duy", "25/11/1981", "", "", "", "", "", "", "7.75"], ["", "SHF03", "Trần Thị Ngọc Duyên", "04/05/1982", "", "", "", "", "", "", "9.00"], ["", "SHM04", "Nguyễn Thanh Dương", "02/08/1983", "", "", "", "", "", "", "8.25"], ["", "VLF05", "Trương Thị Thùy Dương", "07/08/1981", "", "", "", "", "", "", "7.25"], ["", "SHM06", "Nguyễn Minh  Đạo", "18/10/1982", "", "", "", "", "", "", "7.00"], ["", "VLF07", "Lý Thị Đào", "20/06/1980", "", "", "", "", "", "", "6.50"], ["", "MTM08", "Ngô Minh Đạt", "10/11/1982", "", "", "", "", "", "", "7.00"], ["", "VLM09", "Nguyễn Tấn Đạt", "25/03/1982", "", "", "", "", "", "", "9.75"], ["", "SHM10", "Nguyễn Minh Đăng", "24/03/1981", "", "", "", "", "", "", "8.25"]]}, {"ten": "Thống kê", "g": [["", ["Thống kê", 5], 0, 0, 0, 0], [], [["Tổng thí sinh :", 2], 0, ["", 2], 0], [["Tổng điểm :", 2], 0], [["Điểm trung bình :", 2], 0], [["Điểm lớn nhất :", 2], 0], [["Điểm nhỏ nhất :", 2], 0]]}]],
+ "tasks": [
+  {"t": "Đổi tên Sheet 1 thành <b>Qli-Diem</b> (thẻ màu vàng), Sheet 2 thành <b>Thống kê</b> (thẻ màu đỏ).", "g": ["Nhấp đúp vào tên sheet ở cuối cửa sổ để đổi tên.", "Nhấp phải vào thẻ sheet, chọn <b>Tab Color</b> để đổi màu."], "o": "thẻ sheet", "kq": "có hai thẻ <b>Qli-Diem</b> và <b>Thống kê</b>", "pv": 1},
+  {"t": "<b>Stt</b>: lấy 2 kí tự cuối của Mshs, đổi sang số.", "g": ["Lấy 2 kí tự cuối bằng <b>RIGHT</b>(…, 2).", "RIGHT trả về chữ \"01\", bọc thêm <b>VALUE</b>( ) để thành số 1.", "Nhập công thức cho ô <code>A3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>A12</code>."], "o": "A3:A12", "k": "=VALUE(RIGHT(…, …))", "kq": "A3 = <b>1</b> · A4 = <b>2</b> · A5 = <b>3</b>", "pv": 1},
+  {"t": "<b>Ngành</b>: dựa vào 2 kí tự đầu của Mshs, ghi \"Môi trường\", \"Sinh học\" hoặc \"Vật lí\".", "g": ["Lấy 2 kí tự đầu bằng <b>LEFT</b>(…, 2).", "Có 3 trường hợp nên lồng 2 hàm <b>IF</b>.", "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E12</code>."], "o": "E3:E12", "k": "=IF(LEFT(B3,2)=\"MT\", \"…\", IF(LEFT(…,2)=\"SH\", \"…\", \"…\"))", "kq": "E3 = <b>Môi trường</b> · E5 = <b>Sinh học</b> · E7 = <b>Vật lí</b>", "pv": 1},
+  {"t": "Tách <b>Ngày</b>, <b>Tháng</b>, <b>Năm</b> từ cột Ngày sinh.", "g": ["Ba hàm tương ứng: <b>DAY</b>, <b>MONTH</b>, <b>YEAR</b>.", "Nếu kết quả hiện thành ngày tháng, đổi định dạng ô về <b>General</b>."], "o": "F3:F12, G3:G12, H3:H12", "k": "=DAY(D3)\n=MONTH(…)\n=YEAR(…)", "kq": "F3 = <b>2</b> · G3 = <b>10</b> · H3 = <b>1982</b>", "pv": 1},
+  {"t": "<b>Ngày kết hợp</b>: ghép Năm, Tháng, Ngày thành một ngày hoàn chỉnh.", "g": ["Dùng hàm <b>DATE</b>(năm, tháng, ngày), chú ý thứ tự bắt đầu từ năm.", "Kết quả phải trùng với cột Ngày sinh.", "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I12</code>."], "o": "I3:I12", "k": "=DATE(…, …, …)", "kq": "cột I giống hệt cột Ngày sinh", "pv": 1},
+  {"t": "<b>Tuổi</b> = năm hiện hành - năm sinh.", "g": ["<b>TODAY</b>() cho ngày hôm nay, bọc trong <b>YEAR</b>( ) để lấy năm.", "Nếu ô hiện thành ngày tháng, đổi định dạng về <b>General</b>.", "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J12</code>."], "o": "J3:J12", "k": "=YEAR(TODAY()) - …", "kq": "J3 bằng năm nay trừ 1982", "pv": 1},
+  {"t": "<b>Điểm chẵn</b>: phần nguyên của Điểm. <b>Điểm lẻ</b>: phần thập phân của Điểm.", "g": ["Phần nguyên dùng hàm <b>INT</b>.", "Phần lẻ là số dư khi chia cho 1: dùng hàm <b>MOD</b>(số, 1)."], "o": "L3:L12, M3:M12", "k": "=INT(…)\n=MOD(…, 1)", "kq": "L3 = <b>8.00</b> · M3 = <b>0.25</b>", "pv": 1},
+  {"t": "<b>Điểm tròn</b>: làm tròn Điểm đến một số lẻ.", "g": ["Dùng hàm <b>ROUND</b>(số, số chữ số lẻ).", "Nhập công thức cho ô <code>N3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>N12</code>."], "o": "N3:N12", "k": "=ROUND(K3, …)", "kq": "N3 = <b>8.30</b> · N4 = <b>7.8</b> · N5 = <b>9</b>", "pv": 1},
+  {"t": "<b>Hạng</b>: xếp hạng theo Điểm tròn, cao nhất là hạng 1.", "g": ["Dùng hàm <b>RANK</b>(điểm, vùng điểm, 0), cố định vùng điểm bằng <kbd>F4</kbd>.", "Nhập công thức cho ô <code>O3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>O12</code>."], "o": "O3:O12", "k": "=RANK(N3, …, 0)", "kq": "O3 = <b>3</b> · O4 = <b>6</b> · O5 = <b>2</b>", "pv": 1},
+  {"t": "Sắp xếp tăng dần theo <b>Hạng</b>, nếu trùng thì giảm dần theo <b>Năm</b>.", "g": ["Chọn vùng <code>A2:O12</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>Hạng</b>, Order: <b>Smallest to Largest</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Năm</b>, Order: <b>Largest to Smallest</b>. Bấm OK."], "o": "A2:O12", "kq": "cột số thứ tự từ trên xuống: <b>9, 3, 4, 1, 10, 2, 5, 6, 8, 7</b>", "pv": 1},
+  {"t": "Sang sheet <b>Thống kê</b>: tính tổng thí sinh, tổng điểm, điểm trung bình, lớn nhất, nhỏ nhất.", "g": ["Lần lượt dùng <b>COUNT</b>, <b>SUM</b>, <b>AVERAGE</b>, <b>MAX</b>, <b>MIN</b> trên cột Điểm.", "Gõ tên hàm và dấu ngoặc, bấm sang thẻ <b>Qli-Diem</b>, quét <code>K3:K12</code> rồi nhấn Enter. Excel tự thêm tên sheet."], "sh": 2, "o": "C3, C4, C5, C6, C7", "k": "=COUNT('Qli-Diem'!K3:…)", "kq": "C3 = <b>10</b> · C4 = <b>79.00</b> · C5 = <b>7.90</b> · C6 = <b>9.75</b> · C7 = <b>6.50</b>", "pv": 1},
+  {"t": "Sheet Thống kê: định dạng để kết quả hiện kèm đơn vị, ví dụ <b>10 Thí sinh</b>, <b>79.00 Điểm</b>.", "g": ["Nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>, thẻ Number, chọn <b>Custom</b>.", "Ô <code>C3</code>: gõ vào khung Type <code>0 \"Thí sinh\"</code>.", "Các ô <code>C4:C7</code>: gõ <code>0.00 \"Điểm\"</code>.", "Đừng gõ chữ trực tiếp vào ô, vì ô sẽ thành chuỗi và không tính toán được nữa."], "sh": 2, "o": "C3:C7", "kq": "C3 hiện <b>10 Thí sinh</b>, C4 hiện <b>79.00 Điểm</b>", "pv": 1}
+ ]},
+{"n": 11,
+ "ten": "Bảng lương theo ngày công",
+ "muc": 2,
+ "ghichu": "",
+ "tags": ["Table", "IF", "Total Row", "Định dạng số"],
+ "pv": [[{"ten": "Bài 11", "g": [["STT", "HỌ VÀ TÊN", "CHỨC VỤ", "LƯƠNG NGÀY", "NGÀY CÔNG", "LƯƠNG THÁNG", "THƯỞNG", "BẢO HIỂM 10%", "TẠM ỨNG", "THỰC NHẬN"], ["1", "Lê Duy", "TT", "250000", "25", "", "", "", "700000"], ["2", "Nguyễn Thanh Duy", "TP", "450000", "26", "", "", "", "700000"], ["3", "Trần Thị Ngọc Duyên", "NV", "200000", "24", "", "", "", "600000"], ["4", "Nguyễn Thanh Dương", "NV", "200000", "22", "", "", "", "550000"], ["5", "Trương Thị Thùy Dương", "NV", "200000", "18", "", "", "", "500000"], ["6", "Nguyễn Minh  Đạo", "TT", "250000", "29", "", "", "", "600000"], ["7", "Lý Thị Đào", "NV", "200000", "12", "", "", "", "500000"], ["8", "Ngô Minh Đạt", "NV", "200000", "28", "", "", "", "400000"], ["9", "Nguyễn Tấn Đạt", "NV", "200000", "15", "", "", "", "400000"], ["10", "Nguyễn Minh Đăng", "NV", "200000", "30", "", "", "", "350000"]]}]],
+ "tasks": [
+  {"t": "Chuyển vùng A1:J11 thành bảng (Table) với kiểu <b>Light 16</b>.", "g": ["Chọn vùng <code>A1:J11</code>, vào <b>Home → Format as Table</b>.", "Rê chuột lên từng mẫu để hiện tên, chọn <b>Table Style Light 16</b>.", "Trong hộp thoại, tích <b>My table has headers</b> rồi bấm OK.", "Từ đây, nhập công thức ở ô đầu cột thì Excel thường tự điền cả cột."], "o": "A1:J11", "kq": "tiêu đề có nút lọc, các dòng xen kẽ màu xanh nhạt"},
+  {"t": "<b>LƯƠNG THÁNG</b> = Lương ngày * Ngày công. Nếu Ngày công &gt; 25 thì mỗi ngày dư được cộng thêm 30,000.", "g": ["Công thức gồm 2 phần cộng lại: lương cơ bản và tiền ngày dư.", "Số ngày dư là Ngày công - 25. Dùng <b>IF</b> để chỉ cộng khi có ngày dư, không thì cộng 0.", "Trong công thức, gõ 30000 liền nhau, không có dấu phẩy.", "Nhập công thức cho ô <code>F2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F11</code>."], "o": "F2:F11", "k": "=D2*E2 + IF(E2 > 25, (E2-…)*…, 0)", "kq": "F2 = <b>6,250,000</b> · F3 = <b>11,730,000</b> · F4 = <b>4,800,000</b>"},
+  {"t": "<b>THƯỞNG</b>: nếu Ngày công từ 28 ngày trở lên thì được 10% Lương tháng, ngược lại là 0.", "g": ["\"Từ 28 trở lên\" là &gt;= 28.", "Khi đúng thì lấy 10% nhân với Lương tháng.", "Nhập công thức cho ô <code>G2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G11</code>."], "o": "G2:G11", "k": "=IF(E2 >= …, …*F2, 0)", "kq": "G2 = <b>0</b> · G7 = <b>737,000</b> · G9 = <b>569,000</b>"},
+  {"t": "<b>BẢO HIỂM</b> = 10% Lương tháng.", "g": ["Nhân 10% với ô Lương tháng.", "Nhập công thức cho ô <code>H2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H11</code>."], "o": "H2:H11", "k": "=10% * …", "kq": "H2 = <b>625,000</b> · H3 = <b>1,173,000</b> · H4 = <b>480,000</b>"},
+  {"t": "<b>THỰC NHẬN</b> = Lương tháng + Thưởng - Tạm ứng.", "g": ["Làm đúng theo công thức đề cho; cột Bảo hiểm chỉ để theo dõi, không trừ ở đây.", "Nhập công thức cho ô <code>J2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J11</code>."], "o": "J2:J11", "k": "=F2 + … - …", "kq": "J2 = <b>5,550,000</b> · J3 = <b>11,030,000</b> · J4 = <b>4,200,000</b>"},
+  {"t": "Bật <b>Total Row</b> và tính tổng các cột từ Ngày công đến Thực nhận.", "g": ["Bấm vào một ô trong bảng, vào <b>Table Tools → Design</b>, tích <b>Total Row</b>.", "Ở dòng Total vừa hiện, bấm từng ô của cột NGÀY CÔNG đến THỰC NHẬN, bấm mũi tên ▼ rồi chọn <b>Sum</b>.", "Cột nào không cần tính thì chọn <b>None</b>."], "o": "E12:J12", "kq": "E12 = <b>229</b> · F12 = <b>55,390,000</b> · G12 = <b>1,921,000</b> · J12 = <b>52,011,000</b>"},
+  {"t": "Định dạng các cột tiền có dấu phân cách hàng nghìn, không số lẻ, không kí hiệu tiền tệ.", "g": ["Chọn <code>D2:D11</code>, giữ <kbd>Ctrl</kbd> và quét thêm <code>F2:J12</code>.", "Nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>, chọn <b>Currency</b>, Decimal places là 0, Symbol là <b>None</b>."], "o": "D2:D11, F2:J12", "kq": "F2 hiện <b>6,250,000</b>"}
+ ]},
+{"n": 12,
+ "ten": "Bảng lương theo hệ số",
+ "muc": 2,
+ "ghichu": "",
+ "tags": ["Table", "IF", "OR", "Total Row", "Định dạng số"],
+ "pv": [[{"ten": "Bài 12", "g": [["", "", "", "", "", "", "Lương Cơ bản", "1150000"], [], ["Stt", "Họ và tên", "Chức vụ", "Hệ số", "Lương tháng", "Thưởng", "Tạm ứng", "Thực nhận"], ["1", "Lê Duy", "GĐ", "5.6", "", "", "700000"], ["2", "Nguyễn Thanh Duy", "TP", "3.7", "", "", "700000"], ["3", "Trần Thị Ngọc Duyên", "NV", "2.34", "", "", "600000"], ["4", "Nguyễn Thanh Dương", "NV", "2.34", "", "", "550000"], ["5", "Trương Thị Thùy Dương", "PGĐ", "4.5", "", "", "500000"], ["6", "Nguyễn Minh  Đạo", "NV", "2.34", "", "", "600000"], ["7", "Lý Thị Đào", "NV", "2.34", "", "", "500000"], ["8", "Ngô Minh Đạt", "PGĐ", "4.5", "", "", "400000"], ["9", "Nguyễn Tấn Đạt", "NV", "2.34", "", "", "400000"], ["10", "Nguyễn Minh Đăng", "TP", "3.7", "", "", "350000"]]}]],
+ "tasks": [
+  {"t": "Chuyển vùng A3:H13 thành bảng với kiểu <b>Medium 10</b>.", "g": ["Chọn vùng <code>A3:H13</code>, vào <b>Home → Format as Table</b>.", "Rê chuột lên từng mẫu để hiện tên, chọn <b>Table Style Medium 10</b>.", "Trong hộp thoại, tích <b>My table has headers</b> rồi bấm OK.", "Từ đây, nhập công thức ở ô đầu cột thì Excel thường tự điền cả cột."], "o": "A3:H13", "kq": "bảng có tiêu đề màu cam"},
+  {"t": "<b>Lương tháng</b> = Lương cơ bản (ô H1) * Hệ số.", "g": ["Lương cơ bản chỉ nằm ở ô <code>H1</code> nên phải nhấn <kbd>F4</kbd> để cố định.", "Nhập công thức cho ô <code>E4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."], "o": "E4:E13", "k": "=… * D4", "kq": "E4 = <b>6,440,000</b> · E5 = <b>4,255,000</b> · E6 = <b>2,691,000</b>"},
+  {"t": "<b>Thưởng</b>: chức vụ GĐ hoặc PGĐ được 1,000,000; TP được 500,000; chức vụ khác được 300,000.", "g": ["GĐ <b>hoặc</b> PGĐ cùng một mức: gộp bằng hàm <b>OR</b>.", "Có 3 mức thưởng nên lồng 2 hàm <b>IF</b>.", "Số tiền gõ liền nhau, không có dấu phẩy và không có nháy kép.", "Nhập công thức cho ô <code>F4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F13</code>."], "o": "F4:F13", "k": "=IF(OR(C4=\"…\", C4=\"…\"), …, IF(C4=\"…\", …, …))", "kq": "F4 = <b>1,000,000</b> · F5 = <b>500,000</b> · F6 = <b>300,000</b>"},
+  {"t": "<b>Thực nhận</b> = Lương tháng + Thưởng - Tạm ứng.", "g": ["Cộng trừ các ô trên cùng dòng.", "Nhập công thức cho ô <code>H4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H13</code>."], "o": "H4:H13", "k": "=E4 + … - …", "kq": "H4 = <b>6,740,000</b> · H5 = <b>4,055,000</b> · H6 = <b>2,391,000</b>"},
+  {"t": "Bật <b>Total Row</b>, tính tổng các cột Lương tháng, Thưởng, Tạm ứng, Thực nhận.", "g": ["Bấm vào một ô trong bảng, vào <b>Table Tools → Design</b>, tích <b>Total Row</b>.", "Ở dòng Total vừa hiện, bấm từng ô của cột Lương tháng, Thưởng, Tạm ứng, Thực nhận, bấm mũi tên ▼ rồi chọn <b>Sum</b>.", "Cột nào không cần tính thì chọn <b>None</b>."], "o": "E14:H14", "kq": "E14 = <b>38,755,000</b> · F14 = <b>5,500,000</b> · G14 = <b>5,300,000</b> · H14 = <b>38,955,000</b>"},
+  {"t": "Định dạng các cột tiền kiểu <b>Accounting</b>, không số lẻ, không kí hiệu tiền tệ.", "g": ["Chọn <code>E4:H14</code>, nhấn <kbd>Ctrl</kbd>+<kbd>1</kbd>, chọn <b>Accounting</b>.", "Decimal places là 0, Symbol là <b>None</b>."], "o": "E4:H14", "kq": "số tiền thẳng hàng bên phải và có dấu phân cách hàng nghìn"}
+ ]},
+{"n": 13,
+ "ten": "Danh sách khen thưởng quý 4",
+ "muc": 2,
+ "ghichu": "",
+ "tags": ["CONCATENATE", "IF", "AND", "Table", "COUNTIF", "SUMIF", "Total Row"],
+ "pv": [[{"ten": "Bài 13", "g": [[["DANH SÁCH KHEN THƯỞNG QUÍ 4/2016", 8], 0, 0, 0, 0, 0, 0, 0, "", ["THỐNG KÊ CHI TIẾT", 3], 0, 0], ["STT", "HỌ VÀ LÓT", "TÊN", "HỌ VÀ TÊN", "GIỚI TÍNH", "NGÀY CÔNG", "XẾP LOẠI", "THƯỞNG", "", "LOẠI", "SỐ LƯỢNG", "TỔNG TIỀN"], ["1", "Lê", "Duy", "", "Nam", "26", "", "", "", "A"], ["2", "Nguyễn Thanh", "Duy", "", "Nam", "23", "", "", "", "B"], ["3", "Trần Thị Ngọc", "Duyên", "", "Nữ", "25", "", "", "", "C"], ["4", "Nguyễn Thanh", "Dương", "", "Nam", "26"], ["5", "Trương Thị Thùy", "Dương", "", "Nữ", "22"], ["6", "Nguyễn Minh", "Đạo", "", "Nam", "27"], ["7", "Lý Thị", "Đào", "", "Nữ", "27"], ["8", "Ngô Minh", "Đạt", "", "Nam", "25"], ["9", "Nguyễn Tấn", "Đạt", "", "Nam", "20"], ["10", "Nguyễn Minh", "Đăng", "", "Nam", "24"]]}]],
+ "tasks": [
+  {"t": "<b>HỌ VÀ TÊN</b>: ghép cột Họ và lót với cột Tên bằng hàm CONCATENATE.", "g": ["<b>CONCATENATE</b>(chuỗi 1, chuỗi 2, …) nối các chuỗi theo thứ tự.", "Phải chèn một khoảng trắng \" \" ở giữa, nếu không họ và tên sẽ dính nhau.", "Trong bảng (Table), khi bấm chọn ô Excel ghi tên cột như [@TÊN]; kết quả vẫn đúng.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D12</code>."], "o": "D3:D12", "k": "=CONCATENATE(B3, \"…\", …)", "kq": "D3 = <b>Lê Duy</b> · D4 = <b>Nguyễn Thanh Duy</b> · D5 = <b>Trần Thị Ngọc Duyên</b>"},
+  {"t": "<b>XẾP LOẠI</b>: Ngày công từ 25 trở lên xếp loại A; nhân viên nữ có Ngày công từ 20 trở lên xếp loại B; còn lại loại C.", "g": ["Xét loại A trước, rồi mới xét loại B.", "Loại B có 2 điều kiện phải đúng <b>cùng lúc</b>: dùng hàm <b>AND</b>.", "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G12</code>."], "o": "G3:G12", "k": "=IF(F3 >= …, \"A\", IF(AND(E3=\"…\", F3 >= …), \"…\", \"…\"))", "kq": "G3 = <b>A</b> · G4 = <b>C</b> · G7 = <b>B</b>"},
+  {"t": "<b>THƯỞNG</b>: loại A được 200,000; loại B được 100,000; còn lại không thưởng.", "g": ["Lồng 2 hàm <b>IF</b>, xét theo cột Xếp loại vừa làm.", "Nhập công thức cho ô <code>H3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H12</code>."], "o": "H3:H12", "k": "=IF(G3=\"…\", …, IF(G3=\"…\", …, 0))", "kq": "H3 = <b>200,000</b> · H4 = <b>0</b> · H7 = <b>100,000</b>"},
+  {"t": "Bảng thống kê: chuyển vùng J2:L5 thành bảng với kiểu <b>Light 9</b>.", "g": ["Chọn vùng <code>J2:L5</code>, vào <b>Home → Format as Table</b>.", "Rê chuột lên từng mẫu để hiện tên, chọn <b>Table Style Light 9</b>.", "Trong hộp thoại, tích <b>My table has headers</b> rồi bấm OK.", "Từ đây, nhập công thức ở ô đầu cột thì Excel thường tự điền cả cột."], "o": "J2:L5", "kq": "bảng thống kê có tiêu đề nền xanh"},
+  {"t": "<b>SỐ LƯỢNG</b>: đếm số nhân viên của mỗi loại.", "g": ["Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>G3:G12</code>.", "Điều kiện là loại ghi sẵn ở ô <code>J3</code>. Cố định vùng đếm bằng <kbd>F4</kbd>.", "Nhập công thức cho ô <code>K3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K5</code>."], "o": "K3:K5", "k": "=COUNTIF(…, J3)", "kq": "K3 = <b>6</b> · K4 = <b>1</b> · K5 = <b>3</b>"},
+  {"t": "<b>TỔNG TIỀN</b>: tổng tiền thưởng của mỗi loại.", "g": ["Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Xếp loại, cộng ở cột Thưởng <code>H3:H12</code>.", "Nhập công thức cho ô <code>L3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>L5</code>."], "o": "L3:L5", "k": "=SUMIF(…, J3, …)", "kq": "L3 = <b>1,200,000</b> · L4 = <b>100,000</b> · L5 = <b>0</b>"},
+  {"t": "Bật <b>Total Row</b> cho bảng thống kê, tính tổng cột Số lượng và Tổng tiền.", "g": ["Bấm vào một ô trong bảng, vào <b>Table Tools → Design</b>, tích <b>Total Row</b>.", "Ở dòng Total vừa hiện, bấm từng ô của cột SỐ LƯỢNG và TỔNG TIỀN, bấm mũi tên ▼ rồi chọn <b>Sum</b>.", "Cột nào không cần tính thì chọn <b>None</b>."], "o": "K6:L6", "kq": "K6 = <b>10</b> · L6 = <b>1,300,000</b>"}
+ ]},
+{"n": 14,
+ "ten": "Kết quả thi tuyển",
+ "muc": 2,
+ "ghichu": "MSHS: kí tự thứ 4 là nơi thường trú (1: Nội thành, 2: Ngoại thành), kí tự thứ 5 là giới tính (M: Nam, F: Nữ)",
+ "tags": ["IF", "MID", "COUNTIF", "MAX", "MIN", "AVERAGE"],
+ "pv": [[{"ten": "Bài 14", "g": [[["KẾT QUẢ THI TUYỂN", 12], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ["MSHS", "HỌ VÀ LÓT", "TÊN", "GIỚI TÍNH", "THƯỜNG TRÚ", "TOÁN", "VĂN", "ANH", "TỔNG ĐIỂM", "ĐIỂM KK", "ĐTB", "KẾT QUẢ"], ["01-2M", "Trần Minh", "Đức", "", "", "9", "4", "6"], ["02-2F", "Nguyễn Tấn", "Điền", "", "", "5", "8", "8"], ["03-1M", "Nguyễn Thị Hoàng", "Điệp", "", "", "9", "7", "9"], ["04-1F", "Võ Thị Hồng", "Điệp", "", "", "6", "4", "8"], ["05-2F", "Đinh Thị Ngọc", "Điệp", "", "", "10", "10", "10"], ["06-1M", "Nguyễn Thị", "Mai", "", "", "9", "6", "4"], ["07-1F", "Nguyễn Thị Thu", "Giang", "", "", "5", "6", "7"], ["08-1F", "Nguyễn Thị Thu", "Hà", "", "", "6", "6", "5"], ["09-2F", "Nguyễn Lê Trường", "Hạ", "", "", "6", "8", "8"], ["10-2M", "Trần Văn", "Hai", "", "", "10", "10", "10"], [], ["", "THỐNG KÊ", ["SỐ LƯỢNG", 2], 0, "MÔN", ["ĐIỂM", 3], 0, 0, ["SỐ ĐIỂM", 2], 0], ["", "", "HS Nam", "HS Nữ", "", "MAX", "MIN", "AVER", ">=5", ">=8"], ["", "", "", "", "TOÁN"], ["", "TRÚNG TUYỂN", ["", 2], 0, "VĂN"], ["", "", "", "", "ANH"]]}]],
+ "tasks": [
+  {"t": "<b>GIỚI TÍNH</b>: dựa vào kí tự thứ 5 của MSHS, ghi Nam hoặc Nữ.", "g": ["Lấy 1 kí tự ở vị trí thứ 5 bằng <b>MID</b>(chuỗi, vị trí, số kí tự).", "Dấu gạch nối trong mã cũng tính là một kí tự.", "So sánh với \"M\" trong hàm <b>IF</b>.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D12</code>."], "o": "D3:D12", "k": "=IF(MID(A3, …, 1)=\"…\", \"…\", \"…\")", "kq": "D3 = <b>Nam</b> · D4 = <b>Nữ</b>"},
+  {"t": "<b>THƯỜNG TRÚ</b>: dựa vào kí tự thứ 4 của MSHS, ghi Nội thành hoặc Ngoại thành.", "g": ["Làm giống Giới tính, đổi vị trí cần lấy.", "MID trả về chữ nên phải so với \"1\" có nháy kép. So với số 1 sẽ luôn sai.", "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E12</code>."], "o": "E3:E12", "k": "=IF(MID(A3, …, 1)=\"…\", \"…\", \"…\")", "kq": "E3 = <b>Ngoại thành</b> · E5 = <b>Nội thành</b>"},
+  {"t": "<b>TỔNG ĐIỂM</b>: Toán và Văn hệ số 2, Anh hệ số 1.", "g": ["Nhân điểm từng môn với hệ số rồi cộng lại.", "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I12</code>."], "o": "I3:I12", "k": "=F3*2 + … + …", "kq": "I3 = <b>32</b> · I4 = <b>34</b> · I5 = <b>41</b>"},
+  {"t": "<b>ĐIỂM KK</b>: học sinh Ngoại thành được 1 điểm, Nội thành được 0.5 điểm.", "g": ["Xét cột Thường trú <code>E3</code> vừa làm bằng hàm <b>IF</b>.", "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J12</code>."], "o": "J3:J12", "k": "=IF(E3=\"…\", …, …)", "kq": "J3 = <b>1</b> · J5 = <b>0.5</b>"},
+  {"t": "<b>ĐTB</b> = Tổng điểm / Tổng hệ số + Điểm KK. Nếu ĐTB &gt; 10 thì ghi 10.", "g": ["Tổng hệ số là 2 + 2 + 1 = 5.", "Dùng <b>IF</b> xét nếu kết quả vượt 10 thì ghi 10, ngược lại giữ kết quả.", "Cách gọn hơn: lấy số nhỏ hơn giữa 10 và ĐTB bằng hàm <b>MIN</b>.", "Nhập công thức cho ô <code>K3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K12</code>."], "o": "K3:K12", "k": "=IF(I3/5+J3 > 10, …, …)", "kq": "K3 = <b>7.4</b> · K4 = <b>7.8</b> · K5 = <b>8.7</b>"},
+  {"t": "<b>KẾT QUẢ</b>: nếu ĐTB &gt;= 6.5 thì \"Trúng tuyển\", ngược lại \"Trượt\".", "g": ["Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).", "Điều kiện so sánh ô <code>K3</code> với 6.5. Chữ kết quả phải đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>L3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>L12</code>."], "o": "L3:L12", "k": "=IF(K3 >= …, \"…\", \"…\")", "kq": "L3 = <b>Trúng tuyển</b> · L6 = <b>Trượt</b>"},
+  {"t": "Thống kê số <b>học sinh nam, nữ</b> và số <b>trúng tuyển</b>.", "g": ["Dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện).", "Đếm nam, nữ ở cột Giới tính <code>D3:D12</code>; đếm trúng tuyển ở cột Kết quả <code>L3:L12</code>."], "o": "C16, D16, C17", "k": "=COUNTIF(…, \"Nam\")", "kq": "C16 = <b>4</b> · D16 = <b>6</b> · C17 = <b>7</b>"},
+  {"t": "Thống kê điểm <b>cao nhất, thấp nhất, trung bình</b> của từng môn.", "g": ["Dùng <b>MAX</b>, <b>MIN</b>, <b>AVERAGE</b>.", "Dòng TOÁN lấy cột F, dòng VĂN lấy cột G, dòng ANH lấy cột H, đều từ dòng 3 đến dòng 12."], "o": "F16, G16, H16, F17, G17, H17, F18, G18, H18", "k": "=MAX(F3:…)\n=MIN(…)\n=AVERAGE(…)", "kq": "F16 = <b>10</b> · G16 = <b>5</b> · H16 = <b>7.5</b> · F17 = <b>10</b> · G17 = <b>4</b> · H17 = <b>6.9</b> · F18 = <b>10</b> · G18 = <b>4</b> · H18 = <b>7.5</b>"},
+  {"t": "Thống kê số điểm <b>&gt;= 5</b> và <b>&gt;= 8</b> của từng môn.", "g": ["Dùng <b>COUNTIF</b> trên cột điểm của từng môn.", "Điều kiện so sánh đặt trọn trong nháy kép, ví dụ \"&gt;=5\"."], "o": "I16, J16, I17, J17, I18, J18", "k": "=COUNTIF(F3:…, \">=…\")", "kq": "I16 = <b>10</b> · J16 = <b>5</b> · I17 = <b>8</b> · J17 = <b>4</b> · I18 = <b>9</b> · J18 = <b>6</b>"}
+ ]},
+{"n": 15,
+ "ten": "Kết quả thi MOS",
+ "muc": 2,
+ "ghichu": "MÃ: kí tự 1 là môn thi (W: WORD, E: EXCEL, P: PPOINT), 2 kí tự tiếp là nơi sinh (01: TPHCM, 02: B.DƯƠNG, 03: Đ.NAI). KÝ TÊN: X có thi, V vắng",
+ "tags": ["Quản lí sheet", "Chèn cột", "Table", "Cell Styles", "CONCATENATE", "IF", "MID", "LEFT", "Sort", "COUNTA", "COUNTIF", "MAX", "MIN"],
+ "pv": [[{"ten": "Sheet 1", "g": [["KẾT QUẢ THI MOS 2019"], ["TT", "MÃ", "HỌ", "TÊN", "NỮ", "NƠI SINH", "MÔN THI", "KÝ TÊN", "ĐIỂM", "KẾT QUẢ", "XẾP LOẠI"], ["1", "W0101", "Nguyễn Thanh", "Tâm", "", "", "", "X", "700"], ["2", "E0102", "Trần Thanh", "Hương", "X", "", "", "X", "780"], ["3", "P0203", "Hà Quang", "Minh", "", "", "", "X", "964"], ["4", "W0104", "Trần Quốc", "Minh", "", "", "", "X", "1000"], ["5", "E0205", "Lê Thị", "Loan", "X", "", "", "X", "690"], ["6", "E0106", "Đoàn Hải", "Triều", "", "", "", "X", "864"], ["7", "W0307", "Trương Đinh", "Mão", "", "", "", "V"], ["8", "P0108", "Lâm Anh", "Hùng", "", "", "", "X", "593"], ["9", "W0109", "Huỳnh Văn", "Sơn", "", "", "", "X", "986"], ["10", "W0310", "Phan Thuỳ", "Hương", "X", "", "", "X", "1000"]]}, {"ten": "Sheet 2", "g": [["THỐNG KÊ"], ["Số HS ĐK thi"], ["Số HS vắng"], ["Số HS ĐẠT"], ["Số HS RỚT"], ["Điểm cao nhất"], ["Điểm thấp nhất"], ["Số điểm ĐẠt 1000"]]}], [{"ten": "KẾT QUẢ THI MOS", "g": [["KẾT QUẢ THI MOS 2019"], ["TT", "MÃ", "HỌ", "TÊN", "HỌ VÀ TÊN", "NỮ", "NƠI SINH", "MÔN THI", "KÝ TÊN", "ĐIỂM", "KẾT QUẢ", "XẾP LOẠI"], ["1", "W0101", "Nguyễn Thanh", "Tâm", "", "", "", "", "X", "700"], ["2", "E0102", "Trần Thanh", "Hương", "", "X", "", "", "X", "780"], ["3", "P0203", "Hà Quang", "Minh", "", "", "", "", "X", "964"], ["4", "W0104", "Trần Quốc", "Minh", "", "", "", "", "X", "1000"], ["5", "E0205", "Lê Thị", "Loan", "", "X", "", "", "X", "690"], ["6", "E0106", "Đoàn Hải", "Triều", "", "", "", "", "X", "864"], ["7", "W0307", "Trương Đinh", "Mão", "", "", "", "", "V"], ["8", "P0108", "Lâm Anh", "Hùng", "", "", "", "", "X", "593"], ["9", "W0109", "Huỳnh Văn", "Sơn", "", "", "", "", "X", "986"], ["10", "W0310", "Phan Thuỳ", "Hương", "", "X", "", "", "X", "1000"]]}, {"ten": "THỐNG KÊ", "g": [["THỐNG KÊ"], ["Số HS ĐK thi"], ["Số HS vắng"], ["Số HS ĐẠT"], ["Số HS RỚT"], ["Điểm cao nhất"], ["Điểm thấp nhất"], ["Số điểm ĐẠt 1000"]]}]],
+ "tasks": [
+  {"t": "Đổi tên Sheet 1 thành <b>KẾT QUẢ THI MOS</b> (thẻ màu xanh lá), Sheet 2 thành <b>THỐNG KÊ</b> (thẻ màu đỏ).", "g": ["Nhấp đúp vào tên sheet để đổi tên.", "Nhấp phải vào thẻ sheet, chọn <b>Tab Color</b>."], "o": "thẻ sheet", "kq": "có hai thẻ <b>KẾT QUẢ THI MOS</b> và <b>THỐNG KÊ</b>"},
+  {"t": "Chèn thêm cột <b>HỌ VÀ TÊN</b> vào sau cột TÊN.", "g": ["Nhấp phải vào tên cột <b>E</b>, chọn <b>Insert</b>.", "Gõ <b>HỌ VÀ TÊN</b> vào ô <code>E2</code>. Các cột phía sau dời sang phải một cột."], "o": "E2:E12", "kq": "bảng có 12 cột, cột XẾP LOẠI nằm ở cột L", "pv": 1},
+  {"t": "Định dạng ô A1 với Cell Style <b>Title</b>; vùng A2:L12 thành bảng kiểu <b>Light 16</b>, bật thêm <b>First Column</b>.", "g": ["Chọn <code>A1</code>, vào <b>Home → Cell Styles → Title</b>.", "Chọn vùng <code>A2:L12</code>, vào <b>Home → Format as Table</b>.", "Rê chuột lên từng mẫu để hiện tên, chọn <b>Table Style Light 16</b>.", "Trong hộp thoại, tích <b>My table has headers</b> rồi bấm OK.", "Vào <b>Table Tools → Design</b>, tích <b>First Column</b>."], "o": "A1:L12", "kq": "cột TT được in đậm", "pv": 1},
+  {"t": "<b>HỌ VÀ TÊN</b>: ghép cột Họ với cột Tên bằng hàm CONCATENATE.", "g": ["<b>CONCATENATE</b> nối các chuỗi theo thứ tự; nhớ chèn khoảng trắng \" \" ở giữa.", "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E12</code>."], "o": "E3:E12", "k": "=CONCATENATE(C3, \"…\", …)", "kq": "E3 = <b>Nguyễn Thanh Tâm</b> · E4 = <b>Trần Thanh Hương</b> · E5 = <b>Hà Quang Minh</b>", "pv": 1},
+  {"t": "<b>NƠI SINH</b>: dựa vào kí tự thứ 2 và 3 của MÃ.", "g": ["Lấy 2 kí tự từ vị trí thứ 2 bằng <b>MID</b>(…, 2, 2).", "Có 3 nơi sinh nên lồng 2 hàm <b>IF</b>. Mã \"01\" là chữ nên phải có nháy kép.", "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G12</code>."], "o": "G3:G12", "k": "=IF(MID(B3,2,2)=\"01\", \"…\", IF(MID(…)=\"02\", \"…\", \"…\"))", "kq": "G3 = <b>TPHCM</b> · G5 = <b>B.DƯƠNG</b> · G9 = <b>Đ.NAI</b>", "pv": 1},
+  {"t": "<b>MÔN THI</b>: dựa vào kí tự đầu của MÃ.", "g": ["Lấy kí tự đầu bằng <b>LEFT</b>(…, 1), rồi lồng 2 hàm <b>IF</b>.", "Nhập công thức cho ô <code>H3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H12</code>."], "o": "H3:H12", "k": "=IF(LEFT(B3,1)=\"W\", \"…\", IF(LEFT(…)=\"E\", \"…\", \"…\"))", "kq": "H3 = <b>WORD</b> · H4 = <b>EXCEL</b> · H5 = <b>PPOINT</b>", "pv": 1},
+  {"t": "<b>KẾT QUẢ</b>: điểm từ 700 trở lên ghi \"ĐẠT\", ngược lại ghi \"RỚT\".", "g": ["Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).", "Điều kiện so sánh ô <code>J3</code> với 700. Chữ kết quả phải đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>K3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K12</code>."], "o": "K3:K12", "k": "=IF(J3 >= …, \"…\", \"…\")", "kq": "K3 = <b>ĐẠT</b> · K7 = <b>RỚT</b>", "pv": 1},
+  {"t": "<b>XẾP LOẠI</b>: GIỎI nếu điểm từ 850; KHÁ nếu từ 750; TB nếu từ 700; còn lại YẾU.", "g": ["Có 4 trường hợp nên lồng 3 hàm <b>IF</b>.", "Xét từ điểm cao xuống thấp, đóng đủ 3 dấu ngoặc ở cuối.", "Nhập công thức cho ô <code>L3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>L12</code>."], "o": "L3:L12", "k": "=IF(J3>=850, \"…\", IF(J3>=…, \"…\", IF(J3>=…, \"…\", \"…\")))", "kq": "L3 = <b>TB</b> · L4 = <b>KHÁ</b> · L5 = <b>GIỎI</b>", "pv": 1},
+  {"t": "Sắp xếp theo <b>MÔN THI</b> tăng dần, nếu trùng thì theo <b>NƠI SINH</b> tăng dần.", "g": ["Chọn vùng <code>A2:L12</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>MÔN THI</b>, Order: <b>A to Z</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>NƠI SINH</b>, Order: <b>A to Z</b>. Bấm OK."], "o": "A2:L12", "kq": "cột số thứ tự từ trên xuống: <b>5, 2, 6, 3, 8, 7, 10, 1, 4, 9</b>", "pv": 1},
+  {"t": "Sheet THỐNG KÊ: hoàn thành các số liệu ở cột B.", "g": ["Số HS đăng ký: <b>COUNTA</b> đếm ô có chữ ở cột MÃ (hàm COUNT chỉ đếm số).", "Vắng, đạt, rớt, điểm 1000: <b>COUNTIF</b> trên cột KÝ TÊN, KẾT QUẢ, ĐIỂM.", "Cao nhất, thấp nhất: <b>MAX</b>, <b>MIN</b>.", "Khi cần chọn vùng, bấm sang thẻ KẾT QUẢ THI MOS rồi quét."], "sh": 2, "o": "B2, B3, B4, B5, B6, B7, B8", "k": "=COUNTA(…)\n=COUNTIF(…, \"V\")\n=MAX(…)", "kq": "B2 = <b>10</b> · B3 = <b>1</b> · B4 = <b>7</b> · B5 = <b>3</b> · B6 = <b>1000</b> · B7 = <b>593</b> · B8 = <b>2</b>", "pv": 1},
+  {"t": "Sheet THỐNG KÊ: ô A1 dùng Cell Style <b>Heading 1</b>, vùng A2:B8 dùng <b>Neutral</b>, cột A rộng <b>20</b>.", "g": ["Cell Styles nằm ở <b>Home → Cell Styles</b>.", "Độ rộng: nhấp phải tên cột A, chọn <b>Column Width</b>, gõ 20."], "sh": 2, "o": "A1:B8", "kq": "vùng số liệu có nền vàng nhạt, chữ nâu", "pv": 1}
+ ]},
+{"n": 16,
+ "ten": "Bảng lương các phòng ban",
+ "muc": 2,
+ "ghichu": "TP: Trưởng phòng, PP: Phó phòng, KT: Kỹ thuật viên, NV: Nhân viên",
+ "tags": ["IF", "OR", "SUM"],
+ "pv": [[{"ten": "Bài 16", "g": [[["BẢNG LƯƠNG CÁC PHÒNG BAN THÁNG 1/2017", 9], 0, 0, 0, 0, 0, 0, 0, 0], ["", "", "", "", "", "QUỸ LƯƠNG", "20,000,000"], ["", "", "TỶ GIÁ", "120", "", "QUỸ THƯỞNG", "", "HỆ SỐ", "30"], ["TT", "HỌ VÀ TÊN", "CHỨC VỤ", "LCB", "NGÀY CÔNG", "PHỤ CẤP", "LƯƠNG", "THƯỞNG", "TỔNG LƯƠNG"], [["PHÒNG KẾ HOẠCH", 9], 0, 0, 0, 0, 0, 0, 0, 0], ["1", "Lê Duy", "NV", "300", "24"], ["2", "Nguyễn Thanh Duy", "TP", "250", "20"], ["3", "Trần Thị Ngọc Duyên", "PP", "200", "24"], ["4", "Nguyễn Thanh Dương", "KT", "180", "24"], ["5", "Trương Thị Thùy Dương", "NV", "190", "24"], [["PHÒNG KINH DOANH", 9], 0, 0, 0, 0, 0, 0, 0, 0], ["1", "Trần Anh Thư", "TP", "200", "26"], ["2", "Nguyễn Thị Ngọc  Thuận", "PP", "190", "22"], ["3", "Lê Trần Phương Thuý", "NV", "150", "24"], ["4", "Nguyễn Thị Bích  Trâm", "NV", "150", "25"], ["5", "Vũ Hoàng Lan  Trinh", "KT", "190", "23"], [["TỔNG CỘNG", 4], 0, 0, 0]]}]],
+ "tasks": [
+  {"t": "<b>PHỤ CẤP</b> = Hệ số (ô I3) * K. Trong đó K = 4000 nếu chức vụ là TP hay PP; K = 3000 nếu là KT; còn lại K = 1200.", "g": ["Tìm K trước: lồng 2 hàm <b>IF</b>, dùng <b>OR</b> cho TP hay PP.", "Nhân kết quả với ô hệ số <code>I3</code>, nhớ nhấn <kbd>F4</kbd> để cố định.", "Làm xong phòng Kế hoạch, chép công thức xuống phòng Kinh doanh. Đừng dán đè dòng tên phòng."], "o": "F6:F10, F12:F16", "k": "=$I$3 * IF(OR(C6=\"…\", C6=\"…\"), …, IF(C6=\"…\", …, …))", "kq": "F6 = <b>36,000</b> · F12 = <b>120,000</b>"},
+  {"t": "<b>LƯƠNG</b> = LCB * Ngày công * Tỷ giá (ô D3).", "g": ["Tỷ giá nằm ở một ô <code>D3</code> nên phải cố định bằng <kbd>F4</kbd>."], "o": "G6:G10, G12:G16", "k": "=D6 * … * …", "kq": "G6 = <b>864,000</b> · G12 = <b>624,000</b>"},
+  {"t": "Dòng TỔNG CỘNG: tính tổng <b>Ngày công, Phụ cấp, Lương</b> của cả hai phòng.", "g": ["<b>SUM</b> nhận nhiều vùng, cách nhau bằng dấu phẩy: một vùng cho mỗi phòng.", "Làm ở <code>E17</code> rồi kéo sang phải đến <code>G17</code>."], "o": "E17:G17", "k": "=SUM(E6:E10, …)", "kq": "E17 = <b>236</b> · F17 = <b>804,000</b> · G17 = <b>5,637,600</b>"},
+  {"t": "<b>QUỸ THƯỞNG</b> (ô G3) = Quỹ lương - Tổng phụ cấp - Tổng lương.", "g": ["Lấy hai số tổng ở dòng TỔNG CỘNG vừa tính."], "o": "G3", "k": "=G2 - … - …", "kq": "G3 = <b>13,558,400</b>"},
+  {"t": "<b>THƯỞNG</b> mỗi người = 20% * Quỹ thưởng / Tổng ngày công * Ngày công của người đó.", "g": ["Quỹ thưởng <code>G3</code> và tổng ngày công <code>E17</code> là ô dùng chung: cố định cả hai.", "Ngày công của từng người là địa chỉ tương đối, không có dấu $."], "o": "H6:H10, H12:H16", "k": "=20% * … / … * E6", "kq": "H6 = <b>275,764.07</b> · H12 = <b>298,744.41</b>"},
+  {"t": "<b>TỔNG LƯƠNG</b> = Phụ cấp + Lương + Thưởng.", "g": ["Cộng 3 cột liền nhau trên cùng dòng."], "o": "I6:I10, I12:I16", "k": "=F6 + … + …", "kq": "I6 = <b>1,175,764.07</b> · I12 = <b>1,042,744.41</b>"},
+  {"t": "Hoàn thành dòng <b>TỔNG CỘNG</b> cho cột Thưởng và Tổng lương.", "g": ["Chọn ô <code>G17</code> rồi kéo nút điền sang phải hai ô.", "Tự kiểm tra: tổng cột Thưởng phải bằng 20% Quỹ thưởng."], "o": "H17:I17", "k": "=SUM(H6:H10, …)", "kq": "H17 = <b>2,711,680</b> · I17 = <b>9,153,280</b>"}
+ ]},
+{"n": 17,
+ "ten": "Bảng kê phân bổ vật tư",
+ "muc": 2,
+ "ghichu": "Đg: đơn giá, Sl: số lượng. Hcm: TP HCM, Nt: Nha Trang, Đn: Đà Nẵng. Đơn vị tính 1,000 VNĐ",
+ "tags": ["SUM", "COUNTIF", "SUMIF"],
+ "pv": [[{"ten": "Bài 17", "g": [[["BẢNG KÊ PHÂN BỔ VẬT TƯ", 11], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [["Cước phí", 3], 0, 0, "Hcm", "10%", "Nt", "15%", "Đn", "20%", "(Đvt:\n 1,000 VNĐ)"], ["Stt", "Tên vật tư", "Đg", "Sl", "T.Tiền", "Sl", "T.Tiền", "Sl", "T.Tiền", "Tổng tiền", "Tỷ lệ (%)"], ["1", "Xi măng", "65", "110", "", "50", "", "120", "", "", "", "", "", ["BẢNG THỐNG KÊ", 8], 0, 0, 0, 0, 0, 0, 0], ["2", "Sắt", "12", "140", "", "100", "", "200"], ["3", "Gạch bông I", "50", "50", "", "40", "", "30", "", "", "", "", "", "LOẠI", "SỐ LOẠI", ["HCM", 2], 0, ["NT", 2], 0, ["ĐN", 2], 0], ["4", "Gạch bông II", "40", "100", "", "60", "", "50", "", "", "", "", "", "", "", "TỔNG SL", "TỔNG TIỀN", "TỔNG SL", "TỔNG TIỀN", "TỔNG SL", "TỔNG TIỀN"], ["5", "Sơn", "95", "100", "", "100", "", "70", "", "", "", "", "", "(1)", "(2)", "(3)", "(4)", "(5)", "(6)", "(7)", "(8)"], ["6", "Vôi", "5", "140", "", "70", "", "70", "", "", "", "", "", "Gạch"], ["7", "Gạch men", "68", "150", "", "100", "", "80", "", "", "", "", "", "Đá"], ["8", "Gạch tàu", "25", "500", "", "100", "", "80", "", "", "", "", "", "Xi măng"], ["9", "Lavabo", "120", "80", "", "50", "", "40"], ["10", "Đá rửa", "30", "120", "", "50", "", "60"], ["11", "Đá mài", "20", "100", "", "50", "", "50"], [["Tổng", 2], 0], [["Tỷ lệ (%)", 2], 0]]}]],
+ "tasks": [
+  {"t": "<b>T.Tiền</b> của từng khu vực = Sl * Đg * (1 + Cước phí). Cước phí mỗi khu vực ghi ở dòng 2.", "g": ["Cước phí HCM ở <code>E2</code>, Nha Trang ở <code>G2</code>, Đà Nẵng ở <code>I2</code>. Cố định ô cước phí bằng <kbd>F4</kbd>.", "Đơn giá luôn lấy ở cột C.", "Mẹo: viết <code>$C4</code> và <code>E$2</code> (địa chỉ hỗn hợp) thì chép được một công thức cho cả 3 khu vực."], "o": "E4:E14, G4:G14, I4:I14", "k": "=$C4 * D4 * (1 + …)", "kq": "E4 = <b>7,865</b> · G4 = <b>3,737.5</b> · I4 = <b>9,360</b>"},
+  {"t": "<b>Tổng tiền</b> của mỗi vật tư = tổng T.Tiền 3 khu vực.", "g": ["Ba cột T.Tiền không liền nhau nên cộng từng ô. Nếu SUM cả vùng sẽ cộng nhầm cột Sl.", "Nhập công thức cho ô <code>J4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J14</code>."], "o": "J4:J14", "k": "=E4 + … + …", "kq": "J4 = <b>20,962.5</b> · J5 = <b>6,108</b> · J6 = <b>6,850</b>"},
+  {"t": "Dòng <b>Tổng</b>: tính tổng các cột T.Tiền và Tổng tiền.", "g": ["Dùng hàm <b>SUM</b> từ dòng 4 đến dòng 14 cho từng cột."], "o": "E15, G15, I15, J15", "k": "=SUM(E4:…)", "kq": "E15 = <b>69,773</b> · G15 = <b>41,975</b> · I15 = <b>42,888</b> · J15 = <b>154,636</b>"},
+  {"t": "Dòng <b>Tỷ lệ (%)</b>: tổng của mỗi khu vực chiếm bao nhiêu phần trăm so với tổng chung (ô J15).", "g": ["Lấy tổng của khu vực chia cho <code>J15</code>.", "Không nhân 100: định dạng kiểu <b>Percentage</b> với 1 số lẻ là đủ."], "o": "E16, G16, I16", "k": "=E15 / …", "kq": "E16 = <b>45.1%</b> · G16 = <b>27.1%</b> · I16 = <b>27.7%</b>"},
+  {"t": "Cột <b>Tỷ lệ (%)</b>: tổng tiền của mỗi vật tư so với tổng chung.", "g": ["Cố định ô tổng chung <code>J15</code> bằng <kbd>F4</kbd>.", "Định dạng <b>Percentage</b>, 1 số lẻ.", "Nhập công thức cho ô <code>K4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K14</code>."], "o": "K4:K14", "k": "=J4 / …", "kq": "K4 = <b>13.6%</b> · K5 = <b>3.9%</b> · K6 = <b>4.4%</b>"},
+  {"t": "Bảng thống kê: <b>SỐ LOẠI</b> là số mặt hàng của mỗi loại (Gạch, Đá, Xi măng).", "g": ["Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>B4:B14</code>.", "Tên vật tư chỉ <b>bắt đầu</b> bằng tên loại (Gạch bông I, Gạch men…), nên dùng kí tự đại diện <b>*</b>: điều kiện là <code>$N9&amp;&quot;*&quot;</code>.", "Nhập công thức cho ô <code>O9</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>O11</code>."], "o": "O9:O11", "k": "=COUNTIF(…, $N9&\"*\")", "kq": "O9 = <b>4</b> · O10 = <b>2</b> · O11 = <b>1</b>"},
+  {"t": "Bảng thống kê: <b>TỔNG SL</b> và <b>TỔNG TIỀN</b> theo từng loại ở từng khu vực.", "g": ["Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Tên vật tư.", "Vùng cần cộng đổi theo từng cột: HCM là D và E, Nha Trang là F và G, Đà Nẵng là H và I.", "Viết vùng cộng là <code>D$4:D$14</code> thì có thể kéo một công thức sang phải cho cả 6 cột."], "o": "P9:P11, Q9:Q11, R9:R11, S9:S11, T9:T11, U9:U11", "k": "=SUMIF($B$4:$B$14, $N9&\"*\", D$4:…)", "kq": "P9 = <b>800</b> · Q9 = <b>32,120</b> · R9 = <b>300</b> · S9 = <b>15,755</b> · T9 = <b>240</b> · U9 = <b>13,128</b>"}
+ ]},
+{"n": 18,
+ "ten": "Thi tin học, điểm khuyến khích",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["VLOOKUP", "RIGHT", "IF", "OR", "SUM", "Advanced Filter", "COUNTIF"],
+ "pv": [[{"ten": "Bài 18", "g": [["KẾT QUẢ THI TIN HỌC"], ["KHÓA CCA01"], ["STT", "SBD", "HỌ VÀ TÊN", "NĂM SINH", "Đối tượng", "THCB", "WORD", "EXCEL", "Điểm KK", "Điểm tổng", "Kết quả"], ["1", "001A", "VĂN ANH LIÊN", "1999", "", "8.0", "9.0", "10.0"], ["2", "002B", "VÕ VĂN THÀNH", "1990", "", "10.0", "8.0", "6.0"], ["3", "003C", "TRỊNH QUỐC HÙNG", "1987", "", "7.0", "9.0", "10.0"], ["4", "004D", "NGUYÊN THỤY VÂN", "1987", "", "9.0", "7.0", "8.0"], ["5", "005E", "VÕ NGỌC LỆ", "1987", "", "4.0", "5.0", "5.0"], ["6", "006A", "TRẦN ANH TUẤN", "1995", "", "7.0", "9.0", "4.0"], ["7", "007B", "NGUYỄN VĂN NAM", "1989", "", "7.0", "8.0", "7.0"], ["8", "008A", "LÂM ANH HÙNG", "1994", "", "8.0", "7.0", "4.5"], ["9", "009C", "HUỲNH VĂN SƠN", "1985", "", "7.0", "8.0", "4.0"], ["10", "010A", "LÊ MINH ĐỨC", "1996", "", "6.0", "6.0", "7.0"], ["11", "011C", "TRẦN ANH DŨNG", "1980", "", "6.5", "6.0", "5.5"], [], ["Bảng 1 - Đối tượng", "", "", "Bảng Thống kê"], ["A", "Học sinh", "", "Số thí sinh có điểm tổng >=20"], ["B", "Sinh viên"], ["C", "Công nhân"], ["D", "Viên chức"], ["E", "Khác"]]}]],
+ "tasks": [
+  {"t": "<b>Đối tượng</b>: Dựa vào ký tự cuối của SBD và tra trong bảng 1.", "g": ["Lấy kí tự cuối của SBD bằng <b>RIGHT</b>(<code>B4</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A17:B21</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>E4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E14</code>."], "o": "E4:E14", "k": "=VLOOKUP(RIGHT(…, 1), …, 2, 0)", "kq": "E4 = <b>Học sinh</b> · E5 = <b>Sinh viên</b> · E6 = <b>Công nhân</b>"},
+  {"t": "<b>Điểm KK</b>: Nếu là công nhân hay viên chức thì được 0.5", "g": ["Công nhân <b>hay</b> viên chức: gộp 2 điều kiện bằng hàm <b>OR</b>, đặt trong <b>IF</b>.", "So sánh ô <code>E4</code> (Đối tượng) với từng chữ, nhớ đặt chữ trong dấu nháy kép.", "Các đối tượng khác được 0 điểm.", "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I14</code>."], "o": "I4:I14", "k": "=IF(OR(E4=\"…\", E4=\"…\"), …, 0)", "kq": "I4 = <b>0.0</b> · I6 = <b>0.5</b>"},
+  {"t": "<b>Điểm tổng</b>: là tổng 3 môn thi với điểm KK", "g": ["Ba cột điểm và cột Điểm KK nằm liền nhau, dùng <b>SUM</b> cho cả vùng <code>F4:I4</code>.", "Nhập công thức cho ô <code>J4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J14</code>."], "o": "J4:J14", "k": "=SUM(…:…)", "kq": "J4 = <b>27.0</b> · J5 = <b>24.0</b> · J6 = <b>26.5</b>"},
+  {"t": "<b>Kết quả</b>: Nếu Điểm tổng&gt;=15 thì Đậu, ngược lại Rớt.", "g": ["Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).", "Điều kiện so sánh ô <code>J4</code> với 15. Chữ kết quả phải đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>K4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K14</code>."], "o": "K4:K14", "k": "=IF(J4 >= …, \"…\", \"…\")", "kq": "K4 = <b>Đậu</b> · K8 = <b>Rớt</b>"},
+  {"t": "Trích danh sách thí sinh đậu sinh trước 1995.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>M3:N4</code>, như mẫu dưới đây.", "Hai điều kiện phải thỏa <b>cùng lúc</b> (sinh trước 1995 <b>và</b> đậu) nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A3:K14</code> · <i>Criteria range</i>: <code>M3:N4</code> · <i>Copy to</i>: <code>A34</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A34", "b": [["NĂM SINH", "Kết quả"], ["&lt;1995", "Đậu"]], "b0": "M3:N4", "kq": "trích được <b>7</b> dòng, có STT: <b>2, 3, 4, 7, 8, 9, 11</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>J4:J14</code>.", "Điều kiện có phép so sánh thì đặt cả phép so sánh và số trong dấu nháy kép."], "o": "E17", "k": "=COUNTIF(…, \">=…\")", "kq": "E17 = <b>6</b>"}
+ ]},
+{"n": 19,
+ "ten": "Thi tin học, xếp hạng",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["VLOOKUP", "RIGHT", "ROUND", "AVERAGE", "RANK", "IF", "COUNTIF", "Advanced Filter"],
+ "pv": [[{"ten": "Bài 19", "g": [["KẾT QUẢ THI TIN HỌC"], ["KHÓA CCA01"], ["STT", "SBD", "HỌ VÀ TÊN", "NĂM SINH", "Đối tượng", "THCB", "WORD", "EXCEL", "ĐTB", "XẾP HẠNG", "Kết quả"], ["1", "001A", "VĂN ANH LIÊN", "1999", "", "8.0", "9.0", "10.0"], ["2", "002B", "VÕ VĂN THÀNH", "1990", "", "10.0", "8.0", "6.0"], ["3", "003C", "TRỊNH QUỐC HÙNG", "1987", "", "7.0", "9.0", "10.0"], ["4", "004D", "NGUYÊN THỤY VÂN", "1987", "", "9.0", "7.0", "8.0"], ["5", "005E", "VÕ NGỌC LỆ", "1987", "", "10.0", "7.0", "8.0"], ["6", "006A", "TRẦN ANH TUẤN", "1995", "", "7.0", "9.0", "4.0"], ["7", "007B", "NGUYỄN VĂN NAM", "1989", "", "7.0", "8.0", "7.0"], ["8", "008A", "LÂM ANH HÙNG", "1994", "", "8.0", "7.0", "4.5"], ["9", "009C", "HUỲNH VĂN SƠN", "1985", "", "7.0", "8.0", "4.0"], ["10", "010A", "LÊ MINH ĐỨC", "1996", "", "6.0", "6.0", "7.0"], ["11", "011C", "TRẦN ANH DŨNG", "1980", "", "6.5", "6.0", "5.5"], [], ["Bảng 1 - Đối tượng", "", "", "Bảng Thống kê"], ["A", "Học sinh", "", "Số thí sinh đậu"], ["B", "Sinh viên"], ["C", "Công nhân"], ["D", "Viên chức"], ["E", "Khác"]]}]],
+ "tasks": [
+  {"t": "<b>Đối tượng</b>: Dựa vào ký tự cuối của SBD và tra trong Bảng 1.", "g": ["Lấy kí tự cuối của SBD bằng <b>RIGHT</b>(<code>B4</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A17:B21</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>E4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E14</code>."], "o": "E4:E14", "k": "=VLOOKUP(RIGHT(…, 1), …, 2, 0)", "kq": "E4 = <b>Học sinh</b> · E5 = <b>Sinh viên</b> · E6 = <b>Công nhân</b>"},
+  {"t": "<b>ĐTB</b>: là trung bình 3 môn thi làm tròn đến 0.5 (VD: 7.25 → 7.5; 6.2 → 6.0)", "g": ["Tính trung bình 3 môn bằng <b>AVERAGE</b>.", "Mẹo làm tròn đến 0.5: nhân 2, làm tròn đến số nguyên bằng <b>ROUND</b>(…, 0), rồi chia lại cho 2.", "Thử với 7.25: nhân 2 được 14.5, làm tròn thành 15, chia 2 được 7.5.", "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I14</code>."], "o": "I4:I14", "k": "=ROUND(AVERAGE(…)*2, …)/2", "kq": "I4 = <b>9.0</b> · I5 = <b>8.0</b> · I6 = <b>8.5</b>"},
+  {"t": "<b>Xếp hạng</b>: theo ĐTB từ cao xuống thấp", "g": ["Dùng hàm <b>RANK</b>(điểm cần xếp, vùng điểm của cả lớp, 0). Số 0 nghĩa là điểm cao xếp hạng 1.", "Vùng điểm <code>I4:I14</code> phải cố định bằng <kbd>F4</kbd>, nếu không các hạng phía dưới sẽ sai.", "Nhập công thức cho ô <code>J4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J14</code>."], "o": "J4:J14", "k": "=RANK(I4, …, 0)", "kq": "J4 = <b>1</b> · J5 = <b>4</b> · J6 = <b>2</b>"},
+  {"t": "<b>Kết quả</b>: Nếu ĐTB&gt;=5 thì Đậu, ngược lại Rớt.", "g": ["Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).", "Điều kiện so sánh ô <code>I4</code> với 5. Chữ kết quả phải đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>K4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K14</code>."], "o": "K4:K14", "k": "=IF(I4 >= …, \"…\", \"…\")", "kq": "K4 = <b>Đậu</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>K4:K14</code>."], "o": "E17", "k": "=COUNTIF(…, \"…\")", "kq": "E17 = <b>11</b>"},
+  {"t": "Trích danh sách thí sinh đậu sinh trước năm 1995.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>M3:N4</code>, như mẫu dưới đây.", "Hai điều kiện phải thỏa <b>cùng lúc</b> (sinh trước 1995 <b>và</b> đậu) nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A3:K14</code> · <i>Criteria range</i>: <code>M3:N4</code> · <i>Copy to</i>: <code>A32</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A32", "b": [["NĂM SINH", "Kết quả"], ["&lt;1995", "Đậu"]], "b0": "M3:N4", "kq": "trích được <b>8</b> dòng, có STT: <b>2, 3, 4, 5, 7, 8, 9, 11</b>"}
+ ]},
+{"n": 20,
+ "ten": "Điểm thực tập, chuyên cần",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["VLOOKUP", "MID", "IF", "OR", "Sort", "Advanced Filter", "COUNTIF"],
+ "pv": [[{"ten": "Bài 20", "g": [["BẢNG ĐIỂM THỰC TẬP"], ["STT", "HỌ", "TÊN", "MÃ SỐ SV", "NGÀNH HỌC", "Số buổi có mặt", "ĐIỂM CC", "ĐIỂM THI", "ĐIỂM TC", "KẾT QUẢ"], ["1", "trịnh xuân", "hoàng", "04A111A", "", "5", "", "7"], ["2", "trần quang", "triệu", "05V111B", "", "5", "", "5"], ["3", "nguyễn văn", "quân", "04H002A", "", "4", "", "5"], ["4", "đỗ thu", "thảo", "05S113B", "", "5", "", "7"], ["5", "trần ánh", "minh", "04T118A", "", "3", "", "4"], ["6", "đàm thu", "phan", "05A006B", "", "2", "", "3"], ["7", "lâm lý", "hằng", "05S146B", "", "1", "", "5"], [], [], ["BẢNG 1"], ["MÃ \nNGÀNH", "NGÀNH HỌC"], ["A", "anh văn", "", "Bảng thống kê"], ["V", "vật lý", "", "Tổng số SV đậu"], ["H", "hoá", "", "Tổng số SV rớt"], ["S", "sinh học"], ["T", "toán  - tin"]]}]],
+ "tasks": [
+  {"t": "<b>Ngành học</b>: dựa vào kí tự thứ 3 của mã số SV theo bảng 1.", "g": ["Lấy kí tự thứ 3 của mã số SV bằng <b>MID</b>(<code>D3</code>, 3, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A14:B18</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E9</code>."], "o": "E3:E9", "k": "=VLOOKUP(MID(…, 3, 1), …, 2, 0)", "kq": "E3 = <b>anh văn</b> · E4 = <b>vật lý</b> · E5 = <b>hoá</b>"},
+  {"t": "<b>Điểm CC</b>: theo số buổi có mặt: 5 buổi: 1đ; 3,4 buổi: 0.5đ, còn lại: 0đ.", "g": ["Có 3 mức điểm nên lồng 2 hàm <b>IF</b>: xét 5 buổi trước, rồi xét 3 hoặc 4 buổi, còn lại là 0.", "3 <b>hoặc</b> 4 buổi thì dùng hàm <b>OR</b>.", "Điểm là số nên không đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G9</code>."], "o": "G3:G9", "k": "=IF(F3=5, …, IF(OR(F3=…, F3=…), …, …))", "kq": "G3 = <b>1</b> · G5 = <b>0.5</b> · G8 = <b>0</b>"},
+  {"t": "Điểm TC = Điểm thi + Điểm CC", "g": ["Chỉ cần cộng hai ô: Điểm CC và Điểm thi trên cùng dòng.", "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I9</code>."], "o": "I3:I9", "k": "=G3 + …", "kq": "I3 = <b>8</b> · I4 = <b>6</b> · I5 = <b>5.5</b>"},
+  {"t": "<b>Kết quả</b>: nếu điểm TC lớn hơn hay bằng 5 ghi ĐẬU, ngược lại ghi RỚT.", "g": ["Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).", "Điều kiện so sánh ô <code>I3</code> với 5. Chữ kết quả phải đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J9</code>."], "o": "J3:J9", "k": "=IF(I3 >= …, \"…\", \"…\")", "kq": "J3 = <b>ĐẬU</b> · J7 = <b>RỚT</b>"},
+  {"t": "Sắp xếp theo điểm TC, nếu trùng thì sắp theo mã số SV giảm dần.", "g": ["Chọn vùng <code>A2:J9</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>ĐIỂM TC</b>, Order: <b>Smallest to Largest</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>MÃ SỐ SV</b>, Order: <b>Z to A</b>. Bấm OK."], "o": "A2:J9", "kq": "cột số thứ tự từ trên xuống: <b>6, 5, 7, 3, 2, 4, 1</b>"},
+  {"t": "Trích danh sách sinh viên ngành Anh văn hay Toán - Tin có kết quả đậu.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>L2:M4</code>, như mẫu dưới đây.", "Hai ngành là <b>hoặc</b> nên ghi 2 dòng; mỗi dòng đều phải kèm điều kiện ĐẬU (<b>và</b>). Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Giá trị điều kiện nên <b>sao chép từ Bảng 1</b>, đừng tự gõ: trong bảng có chỗ dư khoảng trắng hoặc đặt dấu khác cách em gõ.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A2:J9</code> · <i>Criteria range</i>: <code>L2:M4</code> · <i>Copy to</i>: <code>A31</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A31", "b": [["NGÀNH HỌC", "KẾT QUẢ"], ["anh văn", "ĐẬU"], ["toán  - tin", "ĐẬU"]], "b0": "L2:M4", "kq": "trích được <b>1</b> dòng, có STT: <b>1</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>J3:J9</code>.", "Hai ô chỉ khác nhau ở điều kiện: một ô đếm \"ĐẬU\", một ô đếm \"RỚT\"."], "o": "E15, E16", "k": "=COUNTIF(…, \"ĐẬU\")", "kq": "E15 = <b>5</b> · E16 = <b>2</b>"}
+ ]},
+{"n": 21,
+ "ten": "Điểm thực tập Vật lý",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["VLOOKUP", "MID", "IF", "Sort", "Advanced Filter", "COUNTIF"],
+ "pv": [[{"ten": "Bài 21", "g": [["BẢNG ĐIỂM THỰC TẬP VẬT LÝ"], ["STT", "HỌ", "TÊN", "MÃ SỐ SV", "NGÀNH HỌC", "Số buổi có mặt", "ĐIỂM CC", "ĐIỂM THI", "ĐIỂM TC", "KẾT QUẢ"], ["1", "trịnh xuân", "hoàng", "04A111A", "", "5", "", "7"], ["2", "trần quang", "triệu", "05V111B", "", "5", "", "5"], ["3", "nguyễn văn", "quân", "04H002A", "", "4", "", "5"], ["4", "đỗ thu", "thảo", "05S113B", "", "5", "", "7"], ["5", "trần ánh", "minh", "04T118A", "", "3", "", "4"], ["6", "đàm thu", "phan", "05A006B", "", "2", "", "3"], ["7", "lâm lý", "hằng", "05S146B", "", "1", "", "5"], [], [], ["BẢNG 1"], ["MÃ \nNGÀNH", "NGÀNH HỌC"], ["A", "anh văn", "", "Bảng thống kê"], ["V", "vật lý", "", "Tổng số SV đậu"], ["H", "hoá", "", "Tổng số SV rớt"], ["S", "sinh học"], ["T", "toán  - tin"]]}]],
+ "tasks": [
+  {"t": "<b>Ngành học</b>: dựa vào kí tự thứ 3 của mã số SV theo bảng 1.", "g": ["Lấy kí tự thứ 3 của mã số SV bằng <b>MID</b>(<code>D3</code>, 3, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A14:B18</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E9</code>."], "o": "E3:E9", "k": "=VLOOKUP(MID(…, 3, 1), …, 2, 0)", "kq": "E3 = <b>anh văn</b> · E4 = <b>vật lý</b> · E5 = <b>hoá</b>"},
+  {"t": "<b>Điểm CC</b>: theo số buổi có mặt: 3 buổi: 1đ; 2 buổi: 0.5đ, còn lại: 0đ.", "g": ["Có 3 mức điểm nên lồng 2 hàm <b>IF</b>.", "Trong bảng có sinh viên đi 4, 5 buổi. Hiểu đề là <b>từ 3 buổi trở lên</b> được 1 điểm, nên dùng >= thay vì dấu =.", "Điểm là số nên không đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G9</code>."], "o": "G3:G9", "k": "=IF(F3 >= 3, …, IF(F3 = …, …, …))", "kq": "G3 = <b>1</b> · G8 = <b>0.5</b> · G9 = <b>0</b>"},
+  {"t": "Điểm TC = Điểm thi + Điểm CC", "g": ["Chỉ cần cộng hai ô: Điểm CC và Điểm thi trên cùng dòng.", "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I9</code>."], "o": "I3:I9", "k": "=G3 + …", "kq": "I3 = <b>8</b> · I4 = <b>6</b> · I7 = <b>5</b>"},
+  {"t": "<b>Kết quả</b>: nếu điểm TC lớn hơn hay bằng 5 ghi ĐẬU, ngược lại ghi RỚT.", "g": ["Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).", "Điều kiện so sánh ô <code>I3</code> với 5. Chữ kết quả phải đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J9</code>."], "o": "J3:J9", "k": "=IF(I3 >= …, \"…\", \"…\")", "kq": "J3 = <b>ĐẬU</b> · J8 = <b>RỚT</b>"},
+  {"t": "Sắp xếp theo điểm TC, nếu trùng thì sắp theo mã số SV giảm dần.", "g": ["Chọn vùng <code>A2:J9</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>ĐIỂM TC</b>, Order: <b>Smallest to Largest</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>MÃ SỐ SV</b>, Order: <b>Z to A</b>. Bấm OK."], "o": "A2:J9", "kq": "cột số thứ tự từ trên xuống: <b>6, 7, 5, 2, 3, 4, 1</b>"},
+  {"t": "Trích danh sách sinh viên ngành Vật lý hay Hóa có kết quả đậu.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>L2:M4</code>, như mẫu dưới đây.", "Hai ngành là <b>hoặc</b> nên ghi 2 dòng; mỗi dòng đều phải kèm điều kiện ĐẬU (<b>và</b>). Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Giá trị điều kiện nên <b>sao chép từ Bảng 1</b>, đừng tự gõ: trong bảng có chỗ dư khoảng trắng hoặc đặt dấu khác cách em gõ.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A2:J9</code> · <i>Criteria range</i>: <code>L2:M4</code> · <i>Copy to</i>: <code>A30</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A30", "b": [["NGÀNH HỌC", "KẾT QUẢ"], ["vật lý", "ĐẬU"], ["hoá", "ĐẬU"]], "b0": "L2:M4", "kq": "trích được <b>2</b> dòng, có STT: <b>2, 3</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>J3:J9</code>.", "Hai ô chỉ khác nhau ở điều kiện: một ô đếm \"ĐẬU\", một ô đếm \"RỚT\"."], "o": "E15, E16", "k": "=COUNTIF(…, \"ĐẬU\")", "kq": "E15 = <b>6</b> · E16 = <b>1</b>"}
+ ]},
+{"n": 22,
+ "ten": "Điểm thực tập, điểm danh",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["VLOOKUP", "LEFT", "IF", "COUNTA", "Sort", "Advanced Filter", "MAX", "MIN"],
+ "pv": [[{"ten": "Bài 22", "g": [["BẢNG ĐIỂM THỰC TẬP"], ["STT", "HỌ", "TÊN", "MÃ SỐ SV", "NGÀNH HỌC", "BUỔI 1", "BUỔI 2", "BUỔI 3", "ĐIỂM CC", "ĐIỂM THI", "ĐIỂM TC", "KẾT QUẢ"], ["1", "trịnh xuân", "hoàng", "A04111A", "", "x", "x", "x", "", "7"], ["2", "trần quang", "triệu", "H05111B", "", "x", "", "x", "", "5"], ["3", "nguyễn văn", "quân", "V04002A", "", "x", "x", "", "", "5"], ["4", "đỗ thu", "thảo", "S05113B", "", "x", "x", "x", "", "7"], ["5", "trần ánh", "minh", "T04118A", "", "x", "x", "x", "", "4"], ["6", "đàm thu", "phan", "A05006B", "", "", "", "", "", "3"], ["7", "lâm lý", "hằng", "H05146B", "", "x", "", "", "", "5"], [], [], ["BẢNG 1", "", "", "BẢNG THỐNG KÊ"], ["MÃ \nNGÀNH", "NGÀNH HỌC", "", "Điểm cao nhất"], ["A", "anh văn", "", "Điểm thấp nhất"], ["H", "hoá học"], ["V", "vật lý"], ["S", "sinh hoá"], ["T", "toán-tin"]]}]],
+ "tasks": [
+  {"t": "<b>Ngành học</b>: dựa vào kí tự đầu của mã số SV theo bảng 1.", "g": ["Lấy kí tự đầu của mã số SV bằng <b>LEFT</b>(<code>D3</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A14:B18</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E9</code>."], "o": "E3:E9", "k": "=VLOOKUP(LEFT(…, 1), …, 2, 0)", "kq": "E3 = <b>anh văn</b> · E4 = <b>hoá học</b> · E5 = <b>vật lý</b>"},
+  {"t": "<b>Điểm CC</b>: theo số buổi có mặt: 3 buổi: 1đ, 2 buổi: 0.5đ, còn lại: 0đ.", "g": ["Mỗi buổi có mặt được đánh dấu x. Đếm số ô có dữ liệu trong <code>F3:H3</code> bằng hàm <b>COUNTA</b>.", "COUNTA đếm ô có chữ; hàm COUNT chỉ đếm ô có số nên sẽ ra 0.", "Có 3 mức điểm nên lồng 2 hàm <b>IF</b>: xét 3 buổi, rồi 2 buổi, còn lại là 0.", "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I9</code>."], "o": "I3:I9", "k": "=IF(COUNTA(…)=3, …, IF(COUNTA(…)=2, …, …))", "kq": "I3 = <b>1</b> · I4 = <b>0.5</b> · I8 = <b>0</b>"},
+  {"t": "Điểm TC = Điểm thi + Điểm CC", "g": ["Chỉ cần cộng hai ô: Điểm CC và Điểm thi trên cùng dòng.", "Nhập công thức cho ô <code>K3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K9</code>."], "o": "K3:K9", "k": "=I3 + …", "kq": "K3 = <b>8</b> · K4 = <b>5.5</b> · K7 = <b>5</b>"},
+  {"t": "<b>Kết quả</b>: nếu điểm TC lớn hơn hay bằng 5 ghi ĐẬU, ngược lại ghi RỚT.", "g": ["Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).", "Điều kiện so sánh ô <code>K3</code> với 5. Chữ kết quả phải đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>L3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>L9</code>."], "o": "L3:L9", "k": "=IF(K3 >= …, \"…\", \"…\")", "kq": "L3 = <b>ĐẬU</b> · L8 = <b>RỚT</b>"},
+  {"t": "Sắp xếp theo điểm TC, nếu trùng thì sắp theo mã số SV giảm dần.", "g": ["Chọn vùng <code>A2:L9</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>ĐIỂM TC</b>, Order: <b>Smallest to Largest</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>MÃ SỐ SV</b>, Order: <b>Z to A</b>. Bấm OK."], "o": "A2:L9", "kq": "cột số thứ tự từ trên xuống: <b>6, 5, 7, 3, 2, 4, 1</b>"},
+  {"t": "Trích danh sách sinh viên ngành Anh văn hay Toán - Tin có kết quả đậu.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>N2:O4</code>, như mẫu dưới đây.", "Hai ngành là <b>hoặc</b> nên ghi 2 dòng; mỗi dòng đều phải kèm điều kiện ĐẬU (<b>và</b>). Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Giá trị điều kiện nên <b>sao chép từ Bảng 1</b>, đừng tự gõ: trong bảng có chỗ dư khoảng trắng hoặc đặt dấu khác cách em gõ.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A2:L9</code> · <i>Criteria range</i>: <code>N2:O4</code> · <i>Copy to</i>: <code>A32</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A32", "b": [["NGÀNH HỌC", "KẾT QUẢ"], ["anh văn", "ĐẬU"], ["toán-tin", "ĐẬU"]], "b0": "N2:O4", "kq": "trích được <b>2</b> dòng, có STT: <b>5, 1</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Dùng hàm <b>MAX</b> (lớn nhất) và <b>MIN</b> (nhỏ nhất) trên cột Điểm TC <code>K3:K9</code>."], "o": "E13, E14", "k": "=MAX(…)\n=MIN(…)", "kq": "E13 = <b>8</b> · E14 = <b>3</b>"}
+ ]},
+{"n": 23,
+ "ten": "Hàng nhập 06/2007",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["VLOOKUP", "IF", "LEFT", "Sort", "COUNTIF", "SUMIF", "Advanced Filter"],
+ "pv": [[{"ten": "Bài 23", "g": [["BẢNG KÊ HÀNG NHẬP THÁNG 06/2007"], ["TÌNH HÌNH NHẬP KHẨU"], ["Stt", "Mã hàng", "Ngày nhập", "Số Lượng", "Xuất xứ", "Tên Hàng", "Loại hàng", "Đơn Giá", "Thành tiền"], ["1", "TP001", "02/06/2007", "120"], ["2", "NS001", "07/06/2007", "96", "Asean"], ["3", "VT002", "08/06/2007", "150"], ["4", "VT003", "12/06/2007", "251"], ["5", "TP002", "15/06/2007", "52"], ["6", "TP002", "16/06/2007", "90"], ["7", "NS002", "17/06/2007", "85", "Asean"], ["8", "VT001", "23/06/2007", "80"], ["9", "NS001", "25/06/2007", "75", "Asean"], ["10", "TP001", "27/06/2007", "125"], [], [], ["Bảng 1", "", "", "", "", "", "Bảng 2 - Bảng thống kê"], ["Mã hàng", "Tên hàng", "Đơn Giá", "", "", "", "Số loại hàng là nông sản"], ["TP001", "Sữa bột", "45", "", "", "", "Tổng số lượng hàng nông sản"], ["TP002", "Trà túi lọc", "15"], ["NS001", "Thức ăn heo thịt", "220"], ["NS002", "Thức ăn heo sữa", "150"], ["VT001", "Phân bón", "270"], ["VT002", "Hạt nhựa", "159"], ["VT003", "Hạt tổng hợp", "170"]]}]],
+ "tasks": [
+  {"t": "<b>Tên hàng</b>: Dựa vào Mã hàng và tra trong bảng 1", "g": ["Giá trị cần dò là cả mã hàng ở ô <code>B4</code>, không phải cắt chuỗi.", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:C24</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>F4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F13</code>."], "o": "F4:F13", "k": "=VLOOKUP(B4, …, …, 0)", "kq": "F4 = <b>Sữa bột</b> · F5 = <b>Thức ăn heo thịt</b> · F6 = <b>Hạt nhựa</b>"},
+  {"t": "<b>Loại hàng</b>: Nếu 2 kí tự đầu là TP thì loại hàng \"Thực phẩm\", là NS thì loại hàng là \"Nông sản\" còn VT thì loại hàng là \"Vật tư\".", "g": ["Dùng hàm <b>LEFT</b>(chuỗi, 2) để lấy 2 kí tự đầu của mã hàng.", "Có 3 trường hợp nên lồng 2 hàm <b>IF</b>: xét TP trước, sai thì xét tiếp NS, còn lại là Vật tư.", "Chữ trong công thức phải đặt trong dấu nháy kép, ví dụ \"TP\".", "Nhập công thức cho ô <code>G4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G13</code>."], "o": "G4:G13", "k": "=IF(LEFT(…,2)=\"TP\", \"…\", IF(LEFT(…,2)=\"NS\", \"…\", \"…\"))", "kq": "G4 = <b>Thực phẩm</b> · G5 = <b>Nông sản</b> · G6 = <b>Vật tư</b>"},
+  {"t": "<b>Đơn giá</b>: Dựa vào mã hàng và dò trong bảng 1", "g": ["Làm giống yêu cầu Tên hàng, cũng dò mã hàng trong Bảng 1.", "Chỉ khác số thứ tự cột lấy ra: đếm xem Đơn giá là cột thứ mấy trong Bảng 1.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>H4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H13</code>."], "o": "H4:H13", "k": "=VLOOKUP(B4, $A$18:$C$24, …, 0)", "kq": "H4 = <b>45</b> · H5 = <b>220</b> · H6 = <b>159</b>"},
+  {"t": "<b>Thành tiền</b>: Số lượng * Đơn giá và có giảm giá 10% nếu số lượng &gt;=100", "g": ["Dùng <b>IF</b> xét số lượng có từ 100 trở lên không.", "Giảm 10% nghĩa là chỉ còn trả 90%: lấy số lượng * đơn giá * 90%.", "Không được giảm thì chỉ lấy số lượng * đơn giá.", "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."], "o": "I4:I13", "k": "=IF(D4 >= …, D4*H4*…, …)", "kq": "I4 = <b>4,860</b> · I5 = <b>21,120</b> · I6 = <b>21,465</b>"},
+  {"t": "Sắp xếp danh sách theo số lượng từ nhỏ đến lớn, nếu trùng sắp theo mã hàng.", "g": ["Chọn vùng <code>A3:I13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>Số Lượng</b>, Order: <b>Smallest to Largest</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Mã hàng</b>, Order: <b>A to Z</b>. Bấm OK."], "o": "A3:I13", "kq": "cột số thứ tự từ trên xuống: <b>5, 9, 8, 7, 6, 2, 1, 10, 3, 4</b>"},
+  {"t": "Lập bảng Thống kê như mẫu - Bảng 2.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Ô thứ nhất: Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>G4:G13</code>.", "Ô thứ hai: Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Loại hàng, cộng ở cột Số lượng <code>D4:D13</code>."], "o": "H17, H18", "k": "=COUNTIF(…, \"Nông sản\")\n=SUMIF(…, \"Nông sản\", …)", "kq": "H17 = <b>3</b> · H18 = <b>256</b>"},
+  {"t": "Trích ra danh sách các mặt hàng Thực phẩm và số lượng &gt;= 100.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>K3:L4</code>, như mẫu dưới đây.", "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A3:I13</code> · <i>Criteria range</i>: <code>K3:L4</code> · <i>Copy to</i>: <code>A37</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A37", "b": [["Loại hàng", "Số Lượng"], ["Thực phẩm", "&gt;=100"]], "b0": "K3:L4", "kq": "trích được <b>2</b> dòng, có STT: <b>1, 10</b>"}
+ ]},
+{"n": 24,
+ "ten": "Hàng nhập 06/2008, xuất xứ",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["IF", "RIGHT", "VLOOKUP", "LEFT", "OR", "Sort", "Advanced Filter", "COUNTIF", "SUMIF"],
+ "pv": [[{"ten": "Bài 24", "g": [["BẢNG KÊ HÀNG NHẬP THÁNG 06/2008"], ["Tỉ giá USD/VNĐ", "", "17550"], ["Stt", "Mã hàng", "Ngày nhập", "Xuất xứ", "Tên hàng", "Đơn Vị Tính", "Số lượng", "Đơn Giá", "Thành tiền VNĐ"], ["1", "TP001A", "02/06/2008", "", "", "", "600", "450"], ["2", "NS001A", "07/06/2008", "", "", "", "1500", "270"], ["3", "VT002A", "08/06/2008", "", "", "", "191", "260"], ["4", "VT003B", "12/06/2008", "", "", "", "230", "280"], ["5", "TP002A", "15/06/2008", "", "", "", "1100", "220"], ["6", "TP002B", "16/06/2008", "", "", "", "580", "220"], ["7", "NS002A", "17/06/2008", "", "", "", "1838", "300"], ["8", "VT001A", "23/06/2008", "", "", "", "21", "460"], ["9", "NS001B", "25/06/2008", "", "", "", "230", "270"], ["10", "TP001B", "27/06/2008", "", "", "", "657", "450"], [], [], ["Bảng 1", "", "", "", "Bảng 2 - Bảng thống kê"], ["Mã hàng", "Tên hàng", "", "", "Số lượt hàng có xuất xứ ASEAN"], ["TP001", "Sữa bột", "", "", "Tổng thành tiền các mặt hàng có xuất xứ ASEAN"], ["TP002", "Trà túi lọc"], ["NS001", "Thức ăn heo thịt"], ["NS002", "Thức ăn heo sữa"], ["VT001", "Phân bón"], ["VT002", "Hạt nhựa"], ["VT003", "Hạt tổng hợp"]]}]],
+ "tasks": [
+  {"t": "<b>Xuất xứ</b>: nếu kí tự cuối của mã hàng là A thì ghi Asean còn lại bỏ trắng.", "g": ["Lấy kí tự cuối của mã hàng bằng <b>RIGHT</b>(…, 1), rồi so sánh với \"A\" trong hàm <b>IF</b>.", "Bỏ trắng thì ghi hai dấu nháy kép liền nhau: \"\".", "Nhập công thức cho ô <code>D4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."], "o": "D4:D13", "k": "=IF(RIGHT(…, 1)=\"…\", \"…\", \"\")", "kq": "D4 = <b>Asean</b> · D7 = <b>(trống)</b>"},
+  {"t": "<b>Tên hàng</b>: Dựa vào mã hàng và dò trong bảng 1", "g": ["Mã hàng ở cột B có 6 kí tự, còn mã trong Bảng 1 chỉ có 5. Lấy 5 kí tự đầu bằng <b>LEFT</b>(<code>B4</code>, 5).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:B24</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>E4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."], "o": "E4:E13", "k": "=VLOOKUP(LEFT(…, 5), …, 2, 0)", "kq": "E4 = <b>Sữa bột</b> · E5 = <b>Thức ăn heo thịt</b> · E6 = <b>Hạt nhựa</b>"},
+  {"t": "<b>Đơn vị tính</b>: Nếu mã hàng bắt đầu bằng TP hay NS thì đơn vị tính ghi \"thùng\" còn lại ghi \"tấn\"", "g": ["Lấy 2 kí tự đầu của mã hàng bằng <b>LEFT</b>(…, 2).", "TP <b>hay</b> NS đều ghi \"thùng\" nên gộp 2 điều kiện bằng hàm <b>OR</b>(điều kiện 1, điều kiện 2), đặt trong <b>IF</b>.", "Nhập công thức cho ô <code>F4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F13</code>."], "o": "F4:F13", "k": "=IF(OR(LEFT(…,2)=\"TP\", LEFT(…,2)=\"NS\"), \"…\", \"…\")", "kq": "F4 = <b>thùng</b> · F6 = <b>tấn</b>"},
+  {"t": "<b>Thành tiền VNĐ</b>: Số lượng * Đơn giá * Tỉ giá USD/VNĐ", "g": ["Nhân 3 ô: số lượng, đơn giá và tỉ giá.", "Tỉ giá chỉ nằm ở một ô <code>C2</code>. Bấm vào ô đó rồi nhấn <kbd>F4</kbd> để thành địa chỉ tuyệt đối trước khi kéo công thức.", "Nếu ô hiện ##### thì cột đang hẹp, hãy kéo rộng cột.", "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."], "o": "I4:I13", "k": "=G4 * … * $C$2", "kq": "I4 = <b>4,738,500,000</b> · I5 = <b>7,107,750,000</b> · I6 = <b>871,533,000</b>"},
+  {"t": "Sắp xếp theo xuất xứ, nếu cùng xuất xứ sắp theo ngày nhập hàng.", "g": ["Chọn vùng <code>A3:I13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>Xuất xứ</b>, Order: <b>A to Z</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Ngày nhập</b>, Order: <b>Oldest to Newest</b>. Bấm OK."], "o": "A3:I13", "kq": "cột số thứ tự từ trên xuống: <b>4, 6, 9, 10, 1, 2, 3, 5, 7, 8</b>"},
+  {"t": "Trích ra các hóa đơn có xuất xứ Asean và có số lượng lớn hơn hay bằng 100.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>K3:L4</code>, như mẫu dưới đây.", "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A3:I13</code> · <i>Criteria range</i>: <code>K3:L4</code> · <i>Copy to</i>: <code>A38</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A38", "b": [["Xuất xứ", "Số lượng"], ["Asean", "&gt;=100"]], "b0": "K3:L4", "kq": "trích được <b>5</b> dòng, có STT: <b>1, 2, 3, 5, 7</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Ô thứ nhất: Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>D4:D13</code>.", "Ô thứ hai: Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Xuất xứ, cộng ở cột Thành tiền <code>I4:I13</code>."], "o": "F17, F18", "k": "=COUNTIF(…, \"Asean\")\n=SUMIF(…, \"Asean\", …)", "kq": "F17 = <b>6</b> · F18 = <b>26,811,486,000</b>"}
+ ]},
+{"n": 25,
+ "ten": "Hàng nhập 06/2008, loại hàng",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["IF", "LEFT", "VLOOKUP", "OR", "Sort", "Advanced Filter", "COUNTIF", "SUMIF"],
+ "pv": [[{"ten": "Bài 25", "g": [["BẢNG KÊ HÀNG NHẬP THÁNG 06/2008"], ["Tỉ giá USD/VNĐ", "", "17550"], ["Stt", "Mã hàng", "Ngày nhập", "Loại hàng", "Tên hàng", "Đơn vị tính", "Số lượng", "Đơn Giá", "Thành tiền VNĐ"], ["1", "TP001", "02/06/2008", "", "", "", "10"], ["2", "NS001", "07/06/2008", "", "", "", "150"], ["3", "VT002", "08/06/2008", "", "", "", "10"], ["4", "VT003", "12/06/2008", "", "", "", "100"], ["5", "TP002", "15/06/2008", "", "", "", "150"], ["6", "TP002", "16/06/2008", "", "", "", "50"], ["7", "NS002", "17/06/2008", "", "", "", "150"], ["8", "VT001", "23/06/2008", "", "", "", "15"], ["9", "NS001", "25/06/2008", "", "", "", "20"], ["10", "TP001", "27/06/2008", "", "", "", "55"], [], [], ["Bảng 1", "", "", "", "Bảng 2 - Bảng thống kê"], ["Mã hàng", "Tên hàng", "Đơn Giá", "", "Số lượt hàng thực phẩm"], ["TP001", "Sữa bột", "450", "", "Tổng thành tiền của mặt hàng thực phẩm"], ["TP002", "Trà túi lọc", "270"], ["NS001", "Thức ăn heo thịt", "260"], ["NS002", "Thức ăn heo sữa", "280"], ["VT001", "Phân bón", "220"], ["VT002", "Hạt nhựa", "220"], ["VT003", "Hạt tổng hợp", "300"]]}]],
+ "tasks": [
+  {"t": "<b>Loại hàng</b>: Nếu 2 kí tự đầu là TP thì loại hàng \"Thực phẩm\", là NS thì loại hàng là \"Nông sản\" còn VT thì loại hàng là \"Vật tư\".", "g": ["Dùng hàm <b>LEFT</b>(chuỗi, 2) để lấy 2 kí tự đầu của mã hàng.", "Có 3 trường hợp nên lồng 2 hàm <b>IF</b>: xét TP trước, sai thì xét tiếp NS, còn lại là Vật tư.", "Chữ trong công thức phải đặt trong dấu nháy kép, ví dụ \"TP\".", "Nhập công thức cho ô <code>D4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."], "o": "D4:D13", "k": "=IF(LEFT(…,2)=\"TP\", \"…\", IF(LEFT(…,2)=\"NS\", \"…\", \"…\"))", "kq": "D4 = <b>Thực phẩm</b> · D5 = <b>Nông sản</b> · D6 = <b>Vật tư</b>"},
+  {"t": "<b>Tên hàng</b>: Dựa vào mã hàng và dò trong bảng 1", "g": ["Giá trị cần dò là cả mã hàng ở ô <code>B4</code>, không phải cắt chuỗi.", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:C24</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>E4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."], "o": "E4:E13", "k": "=VLOOKUP(B4, …, …, 0)", "kq": "E4 = <b>Sữa bột</b> · E5 = <b>Thức ăn heo thịt</b> · E6 = <b>Hạt nhựa</b>"},
+  {"t": "<b>Đơn vị tính</b>: Nếu mã hàng bắt đầu bằng TP hay NS thì đơn vị tính ghi \"thùng\" còn lại ghi \"tấn\"", "g": ["Lấy 2 kí tự đầu của mã hàng bằng <b>LEFT</b>(…, 2).", "TP <b>hay</b> NS đều ghi \"thùng\" nên gộp 2 điều kiện bằng hàm <b>OR</b>(điều kiện 1, điều kiện 2), đặt trong <b>IF</b>.", "Nhập công thức cho ô <code>F4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F13</code>."], "o": "F4:F13", "k": "=IF(OR(LEFT(…,2)=\"TP\", LEFT(…,2)=\"NS\"), \"…\", \"…\")", "kq": "F4 = <b>thùng</b> · F6 = <b>tấn</b>"},
+  {"t": "Đơn giá dựa vào mã hàng và tra trong bảng 1", "g": ["Làm giống yêu cầu Tên hàng, cũng dò mã hàng trong Bảng 1.", "Chỉ khác số thứ tự cột lấy ra: đếm xem Đơn giá là cột thứ mấy trong Bảng 1.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>H4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H13</code>."], "o": "H4:H13", "k": "=VLOOKUP(B4, $A$18:$C$24, …, 0)", "kq": "H4 = <b>450</b> · H5 = <b>260</b> · H6 = <b>220</b>"},
+  {"t": "<b>Thành tiền VNĐ</b>: Số lượng * Đơn giá * Tỉ giá USD/VNĐ", "g": ["Nhân 3 ô: số lượng, đơn giá và tỉ giá.", "Tỉ giá chỉ nằm ở một ô <code>C2</code>. Bấm vào ô đó rồi nhấn <kbd>F4</kbd> để thành địa chỉ tuyệt đối trước khi kéo công thức.", "Nếu ô hiện ##### thì cột đang hẹp, hãy kéo rộng cột.", "Nhập công thức cho ô <code>I4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."], "o": "I4:I13", "k": "=G4 * … * $C$2", "kq": "I4 = <b>78,975,000</b> · I5 = <b>684,450,000</b> · I6 = <b>38,610,000</b>"},
+  {"t": "Sắp xếp danh sách theo số lượng từ nhỏ đến lớn, nếu trùng sắp theo mã hàng.", "g": ["Chọn vùng <code>A3:I13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>Số lượng</b>, Order: <b>Smallest to Largest</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Mã hàng</b>, Order: <b>A to Z</b>. Bấm OK."], "o": "A3:I13", "kq": "cột số thứ tự từ trên xuống: <b>1, 3, 8, 9, 6, 10, 4, 2, 7, 5</b>"},
+  {"t": "Trích danh sách các mặt hàng là \"Nông sản\" hay \"Thực phẩm\"", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>K3:K5</code>, như mẫu dưới đây.", "Chỉ cần thỏa <b>một trong hai</b> (hay/hoặc) nên ghi trên <b>hai dòng khác nhau</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A3:I13</code> · <i>Criteria range</i>: <code>K3:K5</code> · <i>Copy to</i>: <code>A38</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A38", "b": [["Loại hàng"], ["Nông sản"], ["Thực phẩm"]], "b0": "K3:K5", "kq": "trích được <b>7</b> dòng, có STT: <b>1, 9, 6, 10, 2, 7, 5</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Ô thứ nhất: Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>D4:D13</code>.", "Ô thứ hai: Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Loại hàng, cộng ở cột Thành tiền <code>I4:I13</code>."], "o": "F17, F18", "k": "=COUNTIF(…, \"Thực phẩm\")\n=SUMIF(…, \"Thực phẩm\", …)", "kq": "F17 = <b>4</b> · F18 = <b>1,461,037,500</b>"}
+ ]},
+{"n": 26,
+ "ten": "Sách thư viện, thể loại",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["VLOOKUP", "VALUE", "RIGHT", "MID", "IF", "OR", "Sort", "Advanced Filter", "SUMIF"],
+ "pv": [[{"ten": "Bài 26", "g": [["DANH SÁCH SÁCH TẠI THƯ VIỆN"], ["STT", "MÃ SÁCH", "NXB", "Năm XB", "TÊN SÁCH", "SỐ LƯỢNG", "Thể loại"], ["1", "BT19990011", "", "", "Bài tập Hóa 10", "4"], ["2", "BT19980091", "", "", "Bài tập Lý 11", "5"], ["3", "BT20020121", "", "", "Bài tập Toán 12", "5"], ["4", "TK19970014", "", "", "Vật lý vui", "64"], ["5", "TK20050324", "", "", "Hóa học vui", "9"], ["6", "TK20031004", "", "", "Thí nghiệm Vật Lý", "7"], ["7", "TN19960075", "", "", "Thế giới động vật", "96"], ["8", "TN20070902", "", "", "Bách khoa cây cỏ", "78"], ["9", "XH20010002", "", "", "Điển hay tích lạ", "65"], ["10", "XH20000022", "", "", "Chuyện lạ VN", "4"], ["11", "XH20050093", "", "", "Từ điển Hán - Việt", "4"], ["12", "XH20040533", "", "", "Chuyện cổ tích VN", "5"], [], [], ["BẢNG 1- mã nhà xuất bản", "", "", "", "Bảng thống kê"], ["1", "Giáo Dục", "", "", "Nhà XB", "Số lượng"], ["2", "Khoa học Kỹ thuật", "", "", "Giáo Dục"], ["3", "Văn Học", "", "", "Khoa học Kỹ thuật"], ["4", "Kỹ Thuật"], ["5", "Văn Hoá"]]}]],
+ "tasks": [
+  {"t": "<b>NXB</b>: dựa vào kí tự cuối của mã sách và tra bảng 1 để điền vào.", "g": ["Lấy kí tự cuối của mã sách bằng <b>RIGHT</b>(<code>B3</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:B22</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Cột mã trong Bảng 1 là <b>số</b>, còn RIGHT trả về <b>chữ</b>. Bọc thêm hàm <b>VALUE</b>( ) để đổi sang số, nếu quên sẽ báo #N/A.", "Nhập công thức cho ô <code>C3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C14</code>."], "o": "C3:C14", "k": "=VLOOKUP(VALUE(RIGHT(…,1)), …, 2, 0)", "kq": "C3 = <b>Giáo Dục</b> · C6 = <b>Kỹ Thuật</b> · C9 = <b>Văn Hoá</b>"},
+  {"t": "<b>Năm XB</b>: là 4 kí tự 3, 4, 5 và 6 của mã sách.", "g": ["Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự). Năm bắt đầu từ kí tự thứ 3 và dài 4 kí tự.", "MID trả về chữ. Bọc thêm <b>VALUE</b>( ) để thành số, nhờ vậy các yêu cầu sau mới so sánh và sắp xếp năm đúng.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D14</code>."], "o": "D3:D14", "k": "=VALUE(MID(…, …, …))", "kq": "D3 = <b>1999</b> · D4 = <b>1998</b> · D5 = <b>2002</b>"},
+  {"t": "<b>Thể loại</b>: nếu là nhà xuất bản Giáo dục hay Khoa học Kỹ thuật thì ghi \"Học tập\", còn lại \"Khác\".", "g": ["Nhà xuất bản này <b>hay</b> nhà xuất bản kia: gộp 2 điều kiện bằng hàm <b>OR</b>, đặt trong <b>IF</b>.", "So sánh ô <code>C3</code> với tên nhà xuất bản, ghi đúng như trong Bảng 1.", "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G14</code>."], "o": "G3:G14", "k": "=IF(OR(C3=\"…\", C3=\"…\"), \"…\", \"…\")", "kq": "G3 = <b>Học tập</b> · G6 = <b>Khác</b>"},
+  {"t": "Sắp xếp theo nhà XB, nếu trùng thì sắp theo năm XB giảm dần.", "g": ["Chọn vùng <code>A2:G14</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>NXB</b>, Order: <b>A to Z</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Năm XB</b>, Order: <b>Largest to Smallest</b>. Bấm OK."], "o": "A2:G14", "kq": "cột số thứ tự từ trên xuống: <b>3, 1, 2, 8, 9, 10, 5, 6, 4, 7, 11, 12</b>"},
+  {"t": "Trích ra danh sách các sách của nhà xuất bản Giáo dục hay Khoa học Kỹ thuật.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>I2:I4</code>, như mẫu dưới đây.", "Chỉ cần thỏa <b>một trong hai</b> (hay/hoặc) nên ghi trên <b>hai dòng khác nhau</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A2:G14</code> · <i>Criteria range</i>: <code>I2:I4</code> · <i>Copy to</i>: <code>A34</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A34", "b": [["NXB"], ["Giáo Dục"], ["Khoa học Kỹ thuật"]], "b0": "I2:I4", "kq": "trích được <b>6</b> dòng, có STT: <b>3, 1, 2, 8, 9, 10</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột NXB <code>C3:C14</code>, cộng ở cột Số lượng <code>F3:F14</code>.", "Cố định 2 vùng bằng <kbd>F4</kbd> để kéo công thức xuống dòng dưới."], "o": "F19, F20", "k": "=SUMIF(…, E19, …)", "kq": "F19 = <b>14</b> · F20 = <b>147</b>"}
+ ]},
+{"n": 27,
+ "ten": "Sách thư viện, mua thêm",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["VLOOKUP", "VALUE", "RIGHT", "MID", "IF", "AND", "Sort", "SUMIF", "Advanced Filter"],
+ "pv": [[{"ten": "Bài 27", "g": [["DANH SÁCH SÁCH TẠI THƯ VIỆN"], ["STT", "MÃ SÁCH", "Nhà XB", "Năm XB", "TÊN SÁCH", "SỐ LƯỢNG", "Đề nghị"], ["1", "TN20070902", "", "", "Bách khoa cây cỏ", "78"], ["2", "BT19990011", "", "", "Bài tập Hóa 10", "4"], ["3", "BT19980091", "", "", "Bài tập Lý 11", "5"], ["4", "BT20020121", "", "", "Bài tập Toán 12", "5"], ["5", "XH20070533", "", "", "Chuyện cổ tích VN", "5"], ["6", "XH20000022", "", "", "Chuyện lạ VN", "4"], ["7", "XH20010002", "", "", "Điển hay tích lạ", "65"], ["8", "TK20050324", "", "", "Hóa học vui", "9"], ["9", "TN19960075", "", "", "Thế giới động vật", "96"], ["10", "TK20031004", "", "", "Thí nghiệm Vật Lý", "7"], ["11", "XH20050093", "", "", "Từ điển Hán - Việt", "4"], ["12", "TK19970014", "", "", "Vật lý vui", "64"], [], ["BẢNG 1- Mã nhà xuất bản", "", "", "", "Bảng thống kê"], ["1", "Giáo Dục", "", "", "Năm", "Số lượng"], ["2", "Khoa học Kỹ thuật", "", "", "2007"], ["3", "Văn Học"], ["4", "Kỹ Thuật"], ["5", "Văn Hoá"]]}]],
+ "tasks": [
+  {"t": "<b>Nhà XB</b>: Dựa vào kí tự cuối của mã sách và tra bảng 1 để điền vào.", "g": ["Lấy kí tự cuối của mã sách bằng <b>RIGHT</b>(<code>B3</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A17:B21</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Cột mã trong Bảng 1 là <b>số</b>, còn RIGHT trả về <b>chữ</b>. Bọc thêm hàm <b>VALUE</b>( ) để đổi sang số, nếu quên sẽ báo #N/A.", "Nhập công thức cho ô <code>C3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C14</code>."], "o": "C3:C14", "k": "=VLOOKUP(VALUE(RIGHT(…,1)), …, 2, 0)", "kq": "C3 = <b>Khoa học Kỹ thuật</b> · C4 = <b>Giáo Dục</b> · C7 = <b>Văn Học</b>"},
+  {"t": "<b>Năm XB</b>: là 4 kí tự 3, 4, 5 và 6 của mã sách để ghi ra và chuyển sang kiểu số.", "g": ["Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự). Năm bắt đầu từ kí tự thứ 3 và dài 4 kí tự.", "MID trả về chữ. Bọc thêm <b>VALUE</b>( ) để thành số, nhờ vậy các yêu cầu sau mới so sánh và sắp xếp năm đúng.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D14</code>."], "o": "D3:D14", "k": "=VALUE(MID(…, …, …))", "kq": "D3 = <b>2007</b> · D4 = <b>1999</b> · D5 = <b>1998</b>"},
+  {"t": "<b>Đề nghị</b>: nếu năm XB từ 2005 trở về sau và số lượng nhỏ hơn 10 thì đề nghị ghi \"mua thêm\", còn lại bỏ trống.", "g": ["Hai điều kiện phải đúng <b>cùng lúc</b> nên gộp bằng hàm <b>AND</b>(điều kiện 1, điều kiện 2), đặt trong <b>IF</b>.", "Bỏ trống thì ghi hai dấu nháy kép liền nhau: \"\".", "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G14</code>."], "o": "G3:G14", "k": "=IF(AND(D3 >= …, F3 < …), \"…\", \"\")", "kq": "G3 = <b>(trống)</b> · G7 = <b>mua thêm</b>"},
+  {"t": "Sắp xếp theo nhà XB, nếu trùng thì sắp theo số lượng giảm dần.", "g": ["Chọn vùng <code>A2:G14</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>Nhà XB</b>, Order: <b>A to Z</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>SỐ LƯỢNG</b>, Order: <b>Largest to Smallest</b>. Bấm OK."], "o": "A2:G14", "kq": "cột số thứ tự từ trên xuống: <b>3, 4, 2, 1, 7, 6, 12, 8, 10, 9, 5, 11</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Năm XB <code>D3:D14</code>, cộng ở cột Số lượng <code>F3:F14</code>.", "Điều kiện là năm ghi sẵn ở ô <code>E18</code>.", "Nếu ra 0: cột Năm XB đang là chữ, kiểm tra lại hàm VALUE ở yêu cầu 2."], "o": "F18", "k": "=SUMIF(…, E18, …)", "kq": "F18 = <b>83</b>"},
+  {"t": "Trích ra danh sách các sách thuộc nhà XB Giáo dục hoặc Văn học.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>I2:I4</code>, như mẫu dưới đây.", "Chỉ cần thỏa <b>một trong hai</b> (hay/hoặc) nên ghi trên <b>hai dòng khác nhau</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A2:G14</code> · <i>Criteria range</i>: <code>I2:I4</code> · <i>Copy to</i>: <code>A35</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A35", "b": [["Nhà XB"], ["Giáo Dục"], ["Văn Học"]], "b0": "I2:I4", "kq": "trích được <b>5</b> dòng, có STT: <b>3, 4, 2, 5, 11</b>"}
+ ]},
+{"n": 28,
+ "ten": "Sách thư viện, sắp hết sách",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["VLOOKUP", "VALUE", "RIGHT", "MID", "IF", "AND", "Sort", "Advanced Filter", "SUMIF"],
+ "pv": [[{"ten": "Bài 28", "g": [["DANH SÁCH SÁCH TẠI THƯ VIỆN"], ["STT", "MÃ SÁCH", "NXB", "Năm XB", "TÊN SÁCH", "SỐ LƯỢNG", "Đề nghị"], ["1", "BT19990011", "", "", "Bài tập Hóa 10", "4"], ["2", "BT19980091", "", "", "Bài tập Lý 11", "5"], ["3", "BT20020121", "", "", "Bài tập Toán 12", "5"], ["4", "TK19970014", "", "", "Vật lý vui", "64"], ["5", "TK20050324", "", "", "Hóa học vui", "9"], ["6", "TK20031004", "", "", "Thí nghiệm Vật Lý", "7"], ["7", "TN19960075", "", "", "Thế giới động vật", "96"], ["8", "TN20070902", "", "", "Bách khoa cây cỏ", "78"], ["9", "XH20010002", "", "", "Điển hay tích lạ", "65"], ["10", "XH20000022", "", "", "Chuyện lạ VN", "4"], ["11", "XH20050093", "", "", "Từ điển Hán - Việt", "4"], ["12", "XH20040533", "", "", "Chuyện cổ tích VN", "5"], [], ["BẢNG 1- Mã nhà xuất bản", "", "", "", "Bảng thống kê"], ["1", "Giáo Dục", "", "", "Nhà XB", "Số lượng"], ["2", "Khoa học Kỹ thuật", "", "", "Giáo Dục"], ["3", "Văn Học", "", "", "Khoa học Kỹ thuật"], ["4", "Kỹ Thuật"], ["5", "Văn Hoá"]]}]],
+ "tasks": [
+  {"t": "<b>NXB</b>: dựa vào kí tự cuối của mã sách và tra bảng 1 để điền vào.", "g": ["Lấy kí tự cuối của mã sách bằng <b>RIGHT</b>(<code>B3</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A17:B21</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Cột mã trong Bảng 1 là <b>số</b>, còn RIGHT trả về <b>chữ</b>. Bọc thêm hàm <b>VALUE</b>( ) để đổi sang số, nếu quên sẽ báo #N/A.", "Nhập công thức cho ô <code>C3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C14</code>."], "o": "C3:C14", "k": "=VLOOKUP(VALUE(RIGHT(…,1)), …, 2, 0)", "kq": "C3 = <b>Giáo Dục</b> · C6 = <b>Kỹ Thuật</b> · C9 = <b>Văn Hoá</b>"},
+  {"t": "<b>Năm XB</b>: là 4 kí tự 3, 4, 5 và 6 của mã sách.", "g": ["Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự). Năm bắt đầu từ kí tự thứ 3 và dài 4 kí tự.", "MID trả về chữ. Bọc thêm <b>VALUE</b>( ) để thành số, nhờ vậy các yêu cầu sau mới so sánh và sắp xếp năm đúng.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D14</code>."], "o": "D3:D14", "k": "=VALUE(MID(…, …, …))", "kq": "D3 = <b>1999</b> · D4 = <b>1998</b> · D5 = <b>2002</b>"},
+  {"t": "<b>Đề nghị</b>: nếu Năm XB từ 2005 trở về sau và số lượng nhỏ hơn hay bằng 5 thì đề nghị ghi \"mua thêm\", còn lại bỏ trống.", "g": ["Hai điều kiện phải đúng <b>cùng lúc</b> nên gộp bằng hàm <b>AND</b>, đặt trong <b>IF</b>.", "\"Nhỏ hơn hay bằng\" gõ là &lt;=. Bỏ trống thì ghi \"\".", "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G14</code>."], "o": "G3:G14", "k": "=IF(AND(D3 >= …, F3 <= …), \"…\", \"\")", "kq": "G3 = <b>(trống)</b> · G13 = <b>mua thêm</b>"},
+  {"t": "Sắp xếp theo NXB, nếu trùng thì sắp theo Năm XB giảm dần.", "g": ["Chọn vùng <code>A2:G14</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>NXB</b>, Order: <b>A to Z</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Năm XB</b>, Order: <b>Largest to Smallest</b>. Bấm OK."], "o": "A2:G14", "kq": "cột số thứ tự từ trên xuống: <b>3, 1, 2, 8, 9, 10, 5, 6, 4, 7, 11, 12</b>"},
+  {"t": "Trích ra danh sách các sách của nhà xuất bản Giáo dục hay Văn học.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>I2:I4</code>, như mẫu dưới đây.", "Chỉ cần thỏa <b>một trong hai</b> (hay/hoặc) nên ghi trên <b>hai dòng khác nhau</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A2:G14</code> · <i>Criteria range</i>: <code>I2:I4</code> · <i>Copy to</i>: <code>A34</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A34", "b": [["NXB"], ["Giáo Dục"], ["Văn Học"]], "b0": "I2:I4", "kq": "trích được <b>5</b> dòng, có STT: <b>3, 1, 2, 11, 12</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột NXB <code>C3:C14</code>, cộng ở cột Số lượng <code>F3:F14</code>.", "Cố định 2 vùng bằng <kbd>F4</kbd> để kéo công thức xuống dòng dưới."], "o": "F18, F19", "k": "=SUMIF(…, E18, …)", "kq": "F18 = <b>14</b> · F19 = <b>147</b>"}
+ ]},
+{"n": 29,
+ "ten": "Sách thư viện, loại sách",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["VLOOKUP", "VALUE", "RIGHT", "MID", "IF", "LEFT", "Sort", "Advanced Filter", "SUMIF"],
+ "pv": [[{"ten": "Bài 29", "g": [["DANH SÁCH SÁCH TẠI THƯ VIỆN"], ["STT", "MÃ SÁCH", "Nhà Xuất bản", "Năm XB", "TÊN SÁCH", "SỐ LƯỢNG", "Đề nghị", "Loại sách"], ["1", "TN20070902", "", "", "Bách khoa cây cỏ", "78"], ["2", "BT19990011", "", "", "Bài tập Hóa 10", "4"], ["3", "BT19980091", "", "", "Bài tập Lý 11", "5"], ["4", "BT20020121", "", "", "Bài tập Toán 12", "5"], ["5", "XH20040533", "", "", "Chuyện cổ tích VN", "5"], ["6", "XH20000022", "", "", "Chuyện lạ VN", "4"], ["7", "XH20010002", "", "", "Điển hay tích lạ", "65"], ["8", "TK20050324", "", "", "Hóa học vui", "9"], ["9", "TN19960075", "", "", "Thế giới động vật", "96"], ["10", "TK20031004", "", "", "Thí nghiệm Vật Lý", "7"], ["11", "XH20050093", "", "", "Từ điển Hán - Việt", "4"], ["12", "TK19970014", "", "", "Vật lý vui", "64"], [], ["BẢNG 1- Mã nhà xuất bản", "", "", "", "Bảng thống kê"], ["1", "Giáo Dục", "", "", "Loại", "Số lượng"], ["2", "Khoa học Kỹ thuật", "", "", "Bài tập"], ["3", "Văn Học", "", "", "Tham khảo"], ["4", "Kỹ Thuật"], ["5", "Văn Hoá"]]}]],
+ "tasks": [
+  {"t": "<b>Nhà xuất bản</b>: dựa vào kí tự cuối của mã sách và tra bảng 1 để điền vào.", "g": ["Lấy kí tự cuối của mã sách bằng <b>RIGHT</b>(<code>B3</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A17:B21</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Cột mã trong Bảng 1 là <b>số</b>, còn RIGHT trả về <b>chữ</b>. Bọc thêm hàm <b>VALUE</b>( ) để đổi sang số, nếu quên sẽ báo #N/A.", "Nhập công thức cho ô <code>C3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C14</code>."], "o": "C3:C14", "k": "=VLOOKUP(VALUE(RIGHT(…,1)), …, 2, 0)", "kq": "C3 = <b>Khoa học Kỹ thuật</b> · C4 = <b>Giáo Dục</b> · C7 = <b>Văn Học</b>"},
+  {"t": "<b>Năm XB</b>: là 4 kí tự 3, 4, 5 và 6 của mã sách.", "g": ["Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự). Năm bắt đầu từ kí tự thứ 3 và dài 4 kí tự.", "MID trả về chữ. Bọc thêm <b>VALUE</b>( ) để thành số, nhờ vậy các yêu cầu sau mới so sánh và sắp xếp năm đúng.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D14</code>."], "o": "D3:D14", "k": "=VALUE(MID(…, …, …))", "kq": "D3 = <b>2007</b> · D4 = <b>1999</b> · D5 = <b>1998</b>"},
+  {"t": "<b>Đề nghị</b>: nếu năm XB từ 2005 trở về sau thì đề nghị ghi \"mua thêm\", còn lại bỏ trống.", "g": ["Chỉ có một điều kiện về năm: dùng một hàm <b>IF</b>. \"Từ 2005 trở về sau\" là >= 2005.", "Bỏ trống thì ghi hai dấu nháy kép liền nhau: \"\".", "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G14</code>."], "o": "G3:G14", "k": "=IF(D3 >= …, \"…\", \"\")", "kq": "G3 = <b>mua thêm</b> · G4 = <b>(trống)</b>"},
+  {"t": "<b>Loại sách</b>: dựa vào 2 kí tự đầu của mã sách, nếu là BT thì loại là \"Bài tập\"; là TK là \"Tham khảo\" còn lại ghi \"Loại khác\".", "g": ["Lấy 2 kí tự đầu của mã sách bằng <b>LEFT</b>(…, 2).", "Có 3 trường hợp nên lồng 2 hàm <b>IF</b>: xét BT, rồi TK, còn lại là Loại khác.", "Nhập công thức cho ô <code>H3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H14</code>."], "o": "H3:H14", "k": "=IF(LEFT(…,2)=\"BT\", \"…\", IF(LEFT(…,2)=\"TK\", \"…\", \"…\"))", "kq": "H3 = <b>Loại khác</b> · H4 = <b>Bài tập</b> · H10 = <b>Tham khảo</b>"},
+  {"t": "Sắp xếp theo nhà XB, nếu trùng thì sắp theo năm XB giảm dần.", "g": ["Chọn vùng <code>A2:H14</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>Nhà Xuất bản</b>, Order: <b>A to Z</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Năm XB</b>, Order: <b>Largest to Smallest</b>. Bấm OK."], "o": "A2:H14", "kq": "cột số thứ tự từ trên xuống: <b>4, 2, 3, 1, 7, 6, 8, 10, 12, 9, 11, 5</b>"},
+  {"t": "Trích ra danh sách các sách loại Bài tập và số lượng &gt;=5.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>J2:K3</code>, như mẫu dưới đây.", "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A2:H14</code> · <i>Criteria range</i>: <code>J2:K3</code> · <i>Copy to</i>: <code>A36</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A36", "b": [["Loại sách", "SỐ LƯỢNG"], ["Bài tập", "&gt;=5"]], "b0": "J2:K3", "kq": "trích được <b>2</b> dòng, có STT: <b>4, 3</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). Xét điều kiện ở cột Loại sách <code>H3:H14</code>, cộng ở cột Số lượng <code>F3:F14</code>.", "Cố định 2 vùng bằng <kbd>F4</kbd> để kéo công thức xuống dòng dưới."], "o": "F18, F19", "k": "=SUMIF(…, E18, …)", "kq": "F18 = <b>14</b> · F19 = <b>80</b>"}
+ ]},
+{"n": 30,
+ "ten": "Tuyển sinh 2007, khu vực",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["MID", "VLOOKUP", "RIGHT", "SUM", "IF", "COUNTIF", "Sort", "Advanced Filter"],
+ "pv": [[{"ten": "Bài 30", "g": [["KẾT QUẢ TUYỂN SINH 2007"], ["STT", "Họ và tên", "SBD", "Khu vực", "Ngành thi", "D1", "D2", "D3", "Tổng điểm", "Kết quả"], ["1", "Nguyễn Thanh An", "QST-0105L", "", "", "7", "5", "8"], ["2", "Trần Văn Anh Bình", "QST-0208H", "", "", "8", "6", "6"], ["3", "TháiNhư Châu", "QST-0304T", "", "", "5", "8", "5"], ["4", "Lâm Minh Tú Đức", "QST-0110L", "", "", "6", "9", "4"], ["5", "Lý Minh Dương", "QST-0215T", "", "", "8", "7", "8"], ["6", "Tăng Minh Kiều", "QST-0311L", "", "", "5", "8", "9"], ["7", "Lê Hòa Nam", "QST-0207T", "", "", "6", "9", "5"], ["8", "Nguyễn Trâm Ngọc", "QST-0306H", "", "", "8", "5", "5"], ["9", "Võ Phương Tư Nhật", "QST-0222T", "", "", "9", "9", "5"], ["10", "Hoàng Ngọc Phong", "QST-0323L", "", "", "10", "9", "8"], ["11", "Nguyễn Tấn Lộc Quyên", "QST-0134H", "", "", "8", "5", "5"], [], [], [], ["BẢNG 1", "", "", "BẢNG 2", "", "", "Bảng thống kê"], ["mã ngành", "ngành thi", "", "Khu vực", "Điểm ưu tiên", "", "Số Thí sinh khu vực 01"], ["T", "Toán", "", "01", "0.5"], ["L", "Vật lý", "", "02", "1"], ["H", "hoá học", "", "03", "1.5"]]}]],
+ "tasks": [
+  {"t": "<b>Khu vực</b>: Dựa vào kí tự thứ 5 và 6 của SBD cho biết khu vực.", "g": ["Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự) để lấy 2 kí tự từ vị trí thứ 5 của SBD.", "Giữ nguyên kết quả dạng chữ (01, 02, 03), <b>không</b> dùng VALUE, vì mã khu vực trong Bảng 2 cũng là chữ.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."], "o": "D3:D13", "k": "=MID(…, 5, …)", "kq": "D3 = <b>01</b> · D4 = <b>02</b> · D5 = <b>03</b>"},
+  {"t": "<b>Ngành thi</b>: Dựa vào kí tự cuối của SBD và tra trong bảng 1.", "g": ["Lấy kí tự cuối của SBD bằng <b>RIGHT</b>(<code>C3</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A19:B21</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."], "o": "E3:E13", "k": "=VLOOKUP(RIGHT(…, 1), …, 2, 0)", "kq": "E3 = <b>Vật lý</b> · E4 = <b>hoá học</b> · E5 = <b>Toán</b>"},
+  {"t": "<b>Tổng điểm</b>: Điểm thi 3 môn + Điểm khu vực tra trong bảng 2.", "g": ["Công thức gồm 2 phần cộng lại: tổng 3 môn bằng <b>SUM</b>, và điểm ưu tiên lấy bằng <b>VLOOKUP</b>.", "Với VLOOKUP: dò ô <code>D3</code> (khu vực vừa làm ở yêu cầu 1) trong Bảng 2 <code>D19:E21</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."], "o": "I3:I13", "k": "=SUM(…) + VLOOKUP(D3, …, 2, 0)", "kq": "I3 = <b>20.5</b> · I4 = <b>21</b> · I5 = <b>19.5</b>"},
+  {"t": "<b>Kết quả</b>: Nếu Tổng điểm &gt;= 20 thì ghi ĐẬU, ngược lại RỚT.", "g": ["Có 2 trường hợp nên dùng một hàm <b>IF</b>(điều kiện, giá trị khi đúng, giá trị khi sai).", "Điều kiện so sánh ô <code>I3</code> với 20. Chữ kết quả phải đặt trong dấu nháy kép.", "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J13</code>."], "o": "J3:J13", "k": "=IF(I3 >= …, \"…\", \"…\")", "kq": "J3 = <b>ĐẬU</b> · J5 = <b>RỚT</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>D3:D13</code>.", "Điều kiện là mã khu vực \"01\", đặt trong dấu nháy kép."], "o": "H18", "k": "=COUNTIF(…, \"…\")", "kq": "H18 = <b>3</b>"},
+  {"t": "Sắp xếp theo khu vực, trùng khu vực thì sắp theo tổng điểm giảm dần", "g": ["Chọn vùng <code>A2:J13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>Khu vực</b>, Order: <b>A to Z</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Tổng điểm</b>, Order: <b>Largest to Smallest</b>. Bấm OK."], "o": "A2:J13", "kq": "cột số thứ tự từ trên xuống: <b>1, 4, 11, 5, 9, 2, 7, 10, 6, 3, 8</b>"},
+  {"t": "Trích danh sách sinh viên ngành Toán có kết quả đậu.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>L2:M3</code>, như mẫu dưới đây.", "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A2:J13</code> · <i>Criteria range</i>: <code>L2:M3</code> · <i>Copy to</i>: <code>A35</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A35", "b": [["Ngành thi", "Kết quả"], ["Toán", "ĐẬU"]], "b0": "L2:M3", "kq": "trích được <b>3</b> dòng, có STT: <b>5, 9, 7</b>"}
+ ]},
+{"n": 31,
+ "ten": "Tuyển sinh 2007, điểm trung bình",
+ "muc": 3,
+ "ghichu": "Đối tượng trong Bảng 2 chính là Khu vực",
+ "tags": ["MID", "VLOOKUP", "RIGHT", "SUM", "IF", "ROUND", "COUNTIF", "Sort", "Advanced Filter"],
+ "pv": [[{"ten": "Bài 31", "g": [["KẾT QUẢ TUYỂN SINH 2007"], ["STT", "Họ và tên", "SBD", "Khu vực", "Ngành thi", "D1", "D2", "D3", "Tổng điểm", "Kết quả"], ["1", "NguyễnThanh An", "QST-0105L", "", "", "7", "5", "8"], ["2", "Trần Văn Anh Bình", "QST-0208H", "", "", "4", "4", "4"], ["3", "Thái Như Châu", "QST-0304T", "", "", "5", "8", "5"], ["4", "Lâm Minh Tú Đức", "QST-0110L", "", "", "6", "9", "4"], ["5", "Lý Minh Dương", "QST-0215T", "", "", "8", "7", "8"], ["6", "Tăng Minh Kiều", "QST-0311L", "", "", "5", "8", "9"], ["7", "Lê Hòa Nam", "QST-0207T", "", "", "6", "9", "5"], ["8", "Nguyễn Trâm Ngọc", "QST-0306H", "", "", "8", "5", "5"], ["9", "Võ Phương Tư Nhật", "QST-0222T", "", "", "9", "9", "5"], ["10", "Hoàng Ngọc Phong", "QST-0323L", "", "", "10", "9", "8"], ["11", "Nguyễn Tấn Lộc Quyên", "QST-0134H", "", "", "8", "5", "5"], [], [], ["BẢNG 1", "", "", "BẢNG 2"], ["mã ngành", "ngành thi", "", "đối tượng", "Điểm ưu tiên"], ["T", "Toán", "", "01", "0.5"], ["L", "Vật lý", "", "02", "1"], ["H", "hoá học", "", "03", "1.5"], [], ["", "Bảng thống kê:"], ["", "Tổng số SV đậu"], ["", "Tổng số SV rớt"]]}]],
+ "tasks": [
+  {"t": "<b>Khu vực</b>: Dựa vào kí tự thứ 5 và 6 của SBD cho biết khu vực.", "g": ["Dùng hàm <b>MID</b>(chuỗi, vị trí bắt đầu, số kí tự) để lấy 2 kí tự từ vị trí thứ 5 của SBD.", "Giữ nguyên kết quả dạng chữ (01, 02, 03), <b>không</b> dùng VALUE, vì mã khu vực trong Bảng 2 cũng là chữ.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."], "o": "D3:D13", "k": "=MID(…, 5, …)", "kq": "D3 = <b>01</b> · D4 = <b>02</b> · D5 = <b>03</b>"},
+  {"t": "<b>Ngành thi</b>: Dựa vào kí tự cuối của SBD và tra trong bảng 1.", "g": ["Lấy kí tự cuối của SBD bằng <b>RIGHT</b>(<code>C3</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:B20</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."], "o": "E3:E13", "k": "=VLOOKUP(RIGHT(…, 1), …, 2, 0)", "kq": "E3 = <b>Vật lý</b> · E4 = <b>hoá học</b> · E5 = <b>Toán</b>"},
+  {"t": "<b>Tổng điểm</b>: Điểm thi 3 môn + Điểm ưu tiên tra trong bảng 2.", "g": ["Công thức gồm 2 phần cộng lại: tổng 3 môn bằng <b>SUM</b>, và điểm ưu tiên lấy bằng <b>VLOOKUP</b>.", "Với VLOOKUP: dò ô <code>D3</code> (khu vực vừa làm ở yêu cầu 1) trong Bảng 2 <code>D18:E20</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."], "o": "I3:I13", "k": "=SUM(…) + VLOOKUP(D3, …, 2, 0)", "kq": "I3 = <b>20.5</b> · I4 = <b>13</b> · I5 = <b>19.5</b>"},
+  {"t": "<b>Kết quả</b>: Nếu Tổng điểm chia 3 làm tròn 1 số lẻ &gt;=5 thì ghi ĐẬU, ngược lại RỚT.", "g": ["Làm từ trong ra ngoài: lấy tổng điểm chia 3, rồi làm tròn 1 số lẻ bằng <b>ROUND</b>(số, 1).", "Đem kết quả đã làm tròn so sánh với 5 trong hàm <b>IF</b>.", "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J13</code>."], "o": "J3:J13", "k": "=IF(ROUND(…/3, 1) >= …, \"…\", \"…\")", "kq": "J3 = <b>ĐẬU</b> · J4 = <b>RỚT</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>J3:J13</code>.", "Hai ô chỉ khác nhau ở điều kiện: một ô đếm \"ĐẬU\", một ô đếm \"RỚT\"."], "o": "C23, C24", "k": "=COUNTIF(…, \"ĐẬU\")", "kq": "C23 = <b>10</b> · C24 = <b>1</b>"},
+  {"t": "Sắp xếp theo khu vực, trùng khu vực thì sắp theo tổng điểm giảm dần", "g": ["Chọn vùng <code>A2:J13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>Khu vực</b>, Order: <b>A to Z</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Tổng điểm</b>, Order: <b>Largest to Smallest</b>. Bấm OK."], "o": "A2:J13", "kq": "cột số thứ tự từ trên xuống: <b>1, 4, 11, 5, 9, 7, 2, 10, 6, 3, 8</b>"},
+  {"t": "Trích danh sách sinh viên ngành Toán có kết quả đậu.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>L2:M3</code>, như mẫu dưới đây.", "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A2:J13</code> · <i>Criteria range</i>: <code>L2:M3</code> · <i>Copy to</i>: <code>A37</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A37", "b": [["Ngành thi", "Kết quả"], ["Toán", "ĐẬU"]], "b0": "L2:M3", "kq": "trích được <b>4</b> dòng, có STT: <b>5, 9, 7, 3</b>"}
+ ]},
+{"n": 32,
+ "ten": "Tuyển sinh 2007, theo nhóm",
+ "muc": 3,
+ "ghichu": "",
+ "tags": ["IF", "MID", "VLOOKUP", "RIGHT", "SUM", "ROUND", "COUNTIF", "Sort", "Advanced Filter"],
+ "pv": [[{"ten": "Bài 32", "g": [["KẾT QUẢ TUYỂN SINH 2007"], ["STT", "Họ và tên", "SBD", "Nhóm", "Ngành thi", "D1", "D2", "D3", "Tổng điểm", "Kết quả"], ["1", "NguyễnThanh An", "QST-0105L", "", "", "7", "5", "8"], ["2", "Trần Văn Anh Bình", "QST-0208H", "", "", "8", "6", "6"], ["3", "TháiNhư Châu", "QST-0304T", "", "", "5", "8", "5"], ["4", "Lâm Minh Tú Đức", "QST-0110L", "", "", "6", "9", "4"], ["5", "Lý Minh Dương", "QST-0215T", "", "", "8", "7", "8"], ["6", "Tăng Minh Kiều", "QST-0311L", "", "", "5", "8", "9"], ["7", "Lê Hòa Nam", "QST-0207T", "", "", "6", "9", "5"], ["8", "Nguyễn Trâm Ngọc", "QST-0306H", "", "", "8", "5", "5"], ["9", "Võ Phương Tư Nhật", "QST-0222T", "", "", "4", "4", "4"], ["10", "Hoàng Ngọc Phong", "QST-0323L", "", "", "10", "9", "8"], ["11", "Nguyễn Tấn Lộc Quyên", "QST-0134H", "", "", "8", "5", "5"], [], [], ["BẢNG 1", "", "", "BẢNG 2"], ["mã ngành", "ngành thi", "", "Nhóm", "Điểm ưu tiên"], ["T", "Toán", "", "A", "0"], ["L", "Vật lý", "", "B", "1"], ["H", "hoá học"], [], ["", "Bảng thống kê:"], ["", "Tổng số SV đậu"], ["", "Tổng số SV rớt"]]}]],
+ "tasks": [
+  {"t": "<b>Nhóm</b>: Dựa vào kí tự thứ 5 và 6 của SBD cho biết nhóm, nếu là 01 thì nhóm A còn lại nhóm B.", "g": ["Lấy kí tự thứ 5 và 6 của SBD bằng <b>MID</b>(…, 5, 2).", "So sánh với \"01\" trong hàm <b>IF</b>. MID trả về chữ nên \"01\" phải có dấu nháy kép.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D13</code>."], "o": "D3:D13", "k": "=IF(MID(…, 5, 2)=\"…\", \"…\", \"…\")", "kq": "D3 = <b>A</b> · D4 = <b>B</b>"},
+  {"t": "<b>Ngành thi</b>: Dựa vào kí tự cuối của SBD và tra trong bảng 1.", "g": ["Lấy kí tự cuối của SBD bằng <b>RIGHT</b>(<code>C3</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>A18:B20</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>E3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>E13</code>."], "o": "E3:E13", "k": "=VLOOKUP(RIGHT(…, 1), …, 2, 0)", "kq": "E3 = <b>Vật lý</b> · E4 = <b>hoá học</b> · E5 = <b>Toán</b>"},
+  {"t": "<b>Tổng điểm</b>: Điểm thi 3 môn + Điểm ưu tiên nhóm tra trong bảng 2.", "g": ["Công thức gồm 2 phần cộng lại: tổng 3 môn bằng <b>SUM</b>, và điểm ưu tiên lấy bằng <b>VLOOKUP</b>.", "Với VLOOKUP: dò ô <code>D3</code> (nhóm vừa làm ở yêu cầu 1) trong Bảng 2 <code>D18:E19</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I13</code>."], "o": "I3:I13", "k": "=SUM(…) + VLOOKUP(D3, …, 2, 0)", "kq": "I3 = <b>20</b> · I4 = <b>21</b> · I5 = <b>19</b>"},
+  {"t": "<b>Kết quả</b>: Nếu Tổng điểm chia 3 làm tròn 1 số lẻ &gt;=5 thì ghi ĐẬU, ngược lại RỚT.", "g": ["Làm từ trong ra ngoài: lấy tổng điểm chia 3, rồi làm tròn 1 số lẻ bằng <b>ROUND</b>(số, 1).", "Đem kết quả đã làm tròn so sánh với 5 trong hàm <b>IF</b>.", "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J13</code>."], "o": "J3:J13", "k": "=IF(ROUND(…/3, 1) >= …, \"…\", \"…\")", "kq": "J3 = <b>ĐẬU</b> · J11 = <b>RỚT</b>"},
+  {"t": "Lập bảng Thống kê như mẫu.", "g": ["Gõ công thức vào ô bên phải dòng chữ của bảng thống kê.", "Đếm số ô thỏa điều kiện: dùng hàm <b>COUNTIF</b>(vùng cần đếm, điều kiện). Vùng cần đếm là <code>J3:J13</code>.", "Hai ô chỉ khác nhau ở điều kiện: một ô đếm \"ĐẬU\", một ô đếm \"RỚT\"."], "o": "C23, C24", "k": "=COUNTIF(…, \"ĐẬU\")", "kq": "C23 = <b>10</b> · C24 = <b>1</b>"},
+  {"t": "Sắp xếp theo nhóm, trùng nhóm thì sắp theo tổng điểm giảm dần", "g": ["Chọn vùng <code>A2:J13</code>: gồm dòng tiêu đề cột và toàn bộ dữ liệu, <b>không</b> chọn các bảng phụ hay dòng tổng.", "Vào <b>Data → Sort</b>, tích <b>My data has headers</b>.", "Dòng <i>Sort by</i>: chọn <b>Nhóm</b>, Order: <b>A to Z</b>.", "Bấm <b>Add Level</b>. Dòng <i>Then by</i>: chọn <b>Tổng điểm</b>, Order: <b>Largest to Smallest</b>. Bấm OK."], "o": "A2:J13", "kq": "cột số thứ tự từ trên xuống: <b>1, 4, 11, 10, 5, 6, 2, 7, 3, 8, 9</b>"},
+  {"t": "Trích danh sách sinh viên ngành Toán có kết quả đậu.", "g": ["Dùng <b>Advanced Filter</b>. Trước hết lập vùng điều kiện ở chỗ trống bên phải bảng, tại <code>L2:M3</code>, như mẫu dưới đây.", "Hai điều kiện phải thỏa <b>cùng lúc</b> nên ghi trên <b>cùng một dòng</b>. Tên cột phải giống hệt tiêu đề trong bảng, tốt nhất là sao chép.", "Bấm vào một ô trong bảng dữ liệu, vào <b>Data → Advanced</b> (nhóm Sort &amp; Filter), chọn <b>Copy to another location</b>.", "<i>List range</i>: <code>A2:J13</code> · <i>Criteria range</i>: <code>L2:M3</code> · <i>Copy to</i>: <code>A37</code> (ngay dưới dòng tiêu đề danh sách cần trích)."], "o": "A37", "b": [["Ngành thi", "Kết quả"], ["Toán", "ĐẬU"]], "b0": "L2:M3", "kq": "trích được <b>3</b> dòng, có STT: <b>5, 7, 3</b>"}
+ ]},
+{"n": 33,
+ "ten": "Dịch vụ du lịch",
+ "muc": 4,
+ "ghichu": "",
+ "tags": ["HLOOKUP", "LEFT", "RIGHT", "VLOOKUP", "SUM"],
+ "pv": [[{"ten": "Bài 33", "g": [[["DỊCH VỤ DU LỊCH THÁNG 8/2017", 10], 0, 0, 0, 0, 0, 0, 0, 0, 0], ["MÃ CHUYẾN", "MÃ XE", "NƠI XUẤT PHÁT", "NƠI ĐẾN", "NGÀY KHỞI HÀNH", "SỐ NGÀY ĐI", "NGÀY VỀ", "SỐ KHÁCH", "ĐƠN GIÁ 1 KHÁCH", "THÀNH TIỀN"], ["SG-NT", "01-NVL", "", "", "02/08/2017", "5"], ["SG-DL", "02-TVT", "", "", "20/08/2017", "4"], ["SG-HN", "01-LVV", "", "", "22/08/2017", "10"], ["NT-SG", "03-TVT", "", "", "15/08/2017", "4"], ["HN-SG", "04-NVL", "", "", "21/08/2017", "12"], ["HN-HL", "03-LVN", "", "", "17/08/2017", "3"], ["SG-VT", "05-TVV", "", "", "16/08/2017", "3"], [["TỔNG", 5], 0, 0, 0, 0], ["ĐỊA ĐIỂM"], ["MÃ ĐỊA ĐIỂM", "SG", "HN", "NT", "HL", "DL", "VT", "", "LOẠI XE"], ["TÊN ĐỊA ĐIỂM", "SÀI GÒN", "HÀ NỘI", "NHA TRANG", "HẠ LONG", "ĐÀ LẠT", "VŨNG TÀU", "", "MÃ XE", "SỐ KHÁCH"], ["", "", "", "", "", "", "", "", "01", "12"], ["", "", "", "", "", "", "", "", "02", "16"], ["ĐƠN GIÁ VẬN CHUYỂN", "", "", "", "", "", "", "", "03", "24"], ["MÃ CHUYẾN", "SG-NT", "SG-DL", "SG-HN", "NT-SG", "HN-SG", "HN-HL", "SG-VT", "04", "30"], ["ĐƠN GIÁ 1 KHÁCH", "450,000", "240,000", "1,200,000", "750,000", "1,200,000", "320,000", "120,000", "05", "50"]]}]],
+ "tasks": [
+  {"t": "<b>NƠI XUẤT PHÁT</b>: dựa vào 2 kí tự đầu của Mã chuyến và tra trong bảng ĐỊA ĐIỂM.", "g": ["Lấy 2 kí tự đầu bằng <b>LEFT</b>(…, 2).", "Bảng tra xếp <b>ngang</b> (mã nằm trên một dòng) nên dùng <b>HLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự dòng lấy ra, 0). Bảng tra là <code>B12:G13</code>, lấy dòng thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>C3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C9</code>."], "o": "C3:C9", "k": "=HLOOKUP(LEFT(A3, …), …, 2, 0)", "kq": "C3 = <b>SÀI GÒN</b> · C6 = <b>NHA TRANG</b> · C7 = <b>HÀ NỘI</b>"},
+  {"t": "<b>NƠI ĐẾN</b>: dựa vào 2 kí tự cuối của Mã chuyến và tra trong bảng ĐỊA ĐIỂM.", "g": ["Làm giống Nơi xuất phát, thay LEFT bằng <b>RIGHT</b>.", "Nhập công thức cho ô <code>D3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D9</code>."], "o": "D3:D9", "k": "=HLOOKUP(RIGHT(…, …), …, …, 0)", "kq": "D3 = <b>NHA TRANG</b> · D4 = <b>ĐÀ LẠT</b> · D5 = <b>HÀ NỘI</b>"},
+  {"t": "<b>NGÀY VỀ</b>: căn cứ vào Ngày khởi hành và Số ngày đi.", "g": ["Excel lưu ngày dưới dạng số nên cộng ngày với số được ngay.", "Nếu kết quả hiện một số như 42954, đổi định dạng ô sang <b>Short Date</b>.", "Nhập công thức cho ô <code>G3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G9</code>."], "o": "G3:G9", "k": "=E3 + …", "kq": "G3 = <b>07/08/2017</b> · G4 = <b>24/08/2017</b> · G5 = <b>01/09/2017</b>"},
+  {"t": "<b>SỐ KHÁCH</b>: dựa vào 2 kí tự đầu của Mã xe và tra trong bảng LOẠI XE.", "g": ["Bảng LOẠI XE xếp <b>dọc</b> nên dùng <b>VLOOKUP</b>, khác với hai câu trên.", "Lấy 2 kí tự đầu của Mã xe, dò trong <code>I14:J18</code>, lấy cột 2.", "Mã xe trong bảng là chữ (\"01\") nên không cần hàm VALUE.", "Nhập công thức cho ô <code>H3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H9</code>."], "o": "H3:H9", "k": "=VLOOKUP(LEFT(B3, …), …, 2, 0)", "kq": "H3 = <b>12</b> · H4 = <b>16</b> · H6 = <b>24</b>"},
+  {"t": "<b>ĐƠN GIÁ 1 KHÁCH</b>: dựa vào Mã chuyến và tra trong bảng ĐƠN GIÁ VẬN CHUYỂN.", "g": ["Dò cả Mã chuyến, không cần cắt chuỗi.", "Bảng tra xếp <b>ngang</b> (mã nằm trên một dòng) nên dùng <b>HLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự dòng lấy ra, 0). Bảng tra là <code>B17:H18</code>, lấy dòng thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>I3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I9</code>."], "o": "I3:I9", "k": "=HLOOKUP(A3, …, …, 0)", "kq": "I3 = <b>450,000</b> · I4 = <b>240,000</b> · I5 = <b>1,200,000</b>"},
+  {"t": "<b>THÀNH TIỀN</b> = Số khách * Đơn giá 1 khách.", "g": ["Nhân hai cột vừa tra được.", "Nhập công thức cho ô <code>J3</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J9</code>."], "o": "J3:J9", "k": "=H3 * …", "kq": "J3 = <b>5,400,000</b> · J4 = <b>3,840,000</b> · J5 = <b>14,400,000</b>"},
+  {"t": "Dòng <b>TỔNG</b>: tính tổng Số ngày đi, Số khách và Thành tiền.", "g": ["Dùng hàm <b>SUM</b>. Cột Đơn giá không cần tính tổng."], "o": "F10, H10, J10", "k": "=SUM(F3:…)", "kq": "F10 = <b>41</b> · H10 = <b>168</b> · J10 = <b>91,320,000</b>"}
+ ]},
+{"n": 34,
+ "ten": "Thống kê huy chương",
+ "muc": 4,
+ "ghichu": "",
+ "tags": ["SUMIFS", "SUM", "Conditional Formatting", "Biểu đồ"],
+ "pv": [[{"ten": "Bài 34", "g": [["TT", "QUỐC GIA", "NỘI DUNG", "HUY CHƯƠNG", "SỐ LƯỢNG"], ["1", "Hoa kỳ", "Điền kinh", "Vàng", "3"], ["2", "Anh", "Bắn súng", "Bạc", "2"], ["3", "Pháp", "Bơi lội", "Vàng", "3"], ["4", "Hoa kỳ", "Judo", "Vàng", "2"], ["5", "Pháp", "Taekwondo", "Bạc", "4"], ["6", "Anh", "Đấu kiếm", "Đồng", "3"], ["7", "Pháp", "Điền kinh", "Đồng", "2"], ["8", "Hoa kỳ", "Điền kinh", "Bạc", "3"], ["9", "Hoa kỳ", "Bơi lội", "Đồng", "2"], ["10", "Anh", "Bơi lội", "Vàng", "3"], ["11", "Pháp", "Điền kinh", "Bạc", "2"], [], ["TT", ["THỐNG KÊ SỐ HUY CHƯƠNG", 4], 0, 0, 0, "TỔNG"], ["", "Quốc gia", "VÀNG", "BẠC", "ĐỒNG"], ["1", "Hoa kỳ"], ["2", "Anh"], ["3", "Pháp"]]}]],
+ "tasks": [
+  {"t": "Thống kê <b>số huy chương</b> Vàng, Bạc, Đồng của từng quốc gia.", "g": ["Cộng theo <b>2 điều kiện</b> cùng lúc (quốc gia và loại huy chương): dùng <b>SUMIFS</b>(vùng cộng, vùng điều kiện 1, điều kiện 1, vùng điều kiện 2, điều kiện 2).", "Khác với SUMIF, ở SUMIFS vùng cần cộng đứng <b>đầu tiên</b>.", "Điều kiện viết <code>$B16</code> (khóa cột) và <code>C$15</code> (khóa dòng), rồi kéo công thức sang phải và xuống dưới."], "o": "C16:E18", "k": "=SUMIFS($E$2:$E$12, $B$2:$B$12, $B16, …, C$15)", "kq": "C16 = <b>5</b> · D16 = <b>3</b> · E16 = <b>2</b> · C17 = <b>3</b> · D17 = <b>2</b> · E17 = <b>3</b> · C18 = <b>3</b> · D18 = <b>6</b> · E18 = <b>2</b>"},
+  {"t": "<b>TỔNG</b>: số huy chương mỗi quốc gia đạt được.", "g": ["Dùng hàm <b>SUM</b> theo hàng ngang.", "Nhập công thức cho ô <code>F16</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F18</code>."], "o": "F16:F18", "k": "=SUM(…:…)", "kq": "F16 = <b>10</b> · F17 = <b>8</b> · F18 = <b>11</b>"},
+  {"t": "Định dạng có điều kiện cho vùng C16:E18: <b>Data Bars, Gradient Fill, Orange</b>.", "g": ["Chọn <code>C16:E18</code>, vào <b>Home → Conditional Formatting → Data Bars</b>.", "Ở nhóm Gradient Fill, chọn <b>Orange Data Bar</b>."], "o": "C16:E18", "kq": "ô có số lớn nhất (6) có thanh màu dài nhất"},
+  {"t": "Chèn <b>biểu đồ cột Clustered Column</b> cho vùng B15:E18, chú thích là VÀNG, BẠC, ĐỒNG, đặt dưới bảng.", "g": ["Chọn <code>B15:E18</code>, vào <b>Insert → Insert Column Chart → Clustered Column</b>.", "Nếu chú thích hiện tên nước, vào <b>Chart Tools → Design → Switch Row/Column</b>.", "Kéo biểu đồ xuống dưới bảng thống kê."], "o": "B15:E18", "kq": "trục ngang là tên 3 nước, mỗi nước có 3 cột"},
+  {"t": "Biểu đồ: chọn <b>Style 7</b>, <b>Layout 9</b>, ẩn tiêu đề hai trục, đặt tiêu đề <b>BIỂU ĐỒ HUY CHƯƠNG CÁC QUỐC GIA</b>.", "g": ["Trên <b>Chart Tools → Design</b>: chọn <b>Style 7</b> ở Chart Styles, rồi <b>Quick Layout → Layout 9</b>.", "Bấm dấu <b>+</b> bên phải biểu đồ, bỏ tích <b>Axis Titles</b>.", "Bấm vào tiêu đề và gõ nội dung mới."], "o": "biểu đồ", "kq": "chú thích nằm bên phải, không còn chữ Axis Title"},
+  {"t": "Biểu đồ: nhãn dữ liệu <b>Inside End</b>, trục dọc từ <b>0 đến 10</b>.", "g": ["Dấu <b>+</b> → <b>Data Labels → Inside End</b>.", "Nhấp phải vào trục dọc, chọn <b>Format Axis</b>, đặt Bounds: Minimum 0, Maximum 10."], "o": "biểu đồ", "kq": "số liệu nằm trong đầu mỗi cột, trục dọc cao nhất là 10"},
+  {"t": "Biểu đồ: tô màu Vàng là <b>Gold, Accent 4</b>; Bạc là <b>Gray-25%, Background 2</b>; Đồng là <b>Orange, Accent 2</b>. Kích thước cao 3\", rộng 4\".", "g": ["Bấm một cột để chọn cả nhóm cùng loại, nhấp phải → <b>Fill</b>, rê chuột lên màu để xem tên.", "Chọn biểu đồ, vào <b>Chart Tools → Format</b>, nhóm Size: Height 3\", Width 4\" (7.62 cm và 10.16 cm)."], "o": "biểu đồ", "kq": "mỗi loại huy chương có một màu riêng"}
+ ]},
+{"n": 35,
+ "ten": "Bảng tính tiền hàng",
+ "muc": 4,
+ "ghichu": "MÃ HÀNG, ví dụ C41: C là mã loại, 4 là mã thuế, 1 là loại hàng",
+ "tags": ["Table", "Sort", "VLOOKUP", "LEFT", "VALUE", "RIGHT", "IF", "MID", "Total Row"],
+ "pv": [[{"ten": "Bài 35", "g": [["TT", "MÃ HÀNG", "TÊN HÀNG", "LOẠI HÀNG", "SỐ LƯỢNG", "THÀNH TIỀN", "THUẾ", "T.TIỀN SAU THUẾ"], ["1", "H31", "", "", "30"], ["2", "H11", "", "", "90"], ["3", "G32", "", "", "70"], ["4", "G12", "", "", "40"], ["5", "D22", "", "", "60"], ["6", "C42", "", "", "50"], ["7", "C41", "", "", "80"], [], ["", ["BẢNG ĐƠN GIÁ", 5], 0, 0, 0, 0, "", ["BẢNG TỶ LỆ THUẾ", 2], 0], ["", "MÃ LOẠI", "TÊN HÀNG", "ĐG1", "ĐG2", "MIỄN THUẾ", "", "MÃ THUẾ", "TỶ LỆ"], ["", "H", "Hột điều", "25,000", "23,000", "", "", "1", "10%"], ["", "G", "Gạo", "6,000", "5,000", "x", "", "2", "8%"], ["", "C", "Cà phê", "50,000", "40,000", "", "", "3", "5%"], ["", "D", "Đường", "20,000", "18,000", "x", "", "4", "2%"]]}]],
+ "tasks": [
+  {"t": "Chuyển vùng A1:H8 thành bảng (kiểu tùy chọn), <b>sắp xếp Mã hàng từ A đến Z</b> và đánh lại cột TT.", "g": ["Chọn <code>A1:H8</code>, vào <b>Home → Format as Table</b>, tích <b>My table has headers</b>.", "Bấm mũi tên ở tiêu đề MÃ HÀNG, chọn <b>Sort A to Z</b>.", "Gõ 1 vào <code>A2</code>, 2 vào <code>A3</code>, chọn cả hai rồi kéo xuống dòng 8."], "o": "A1:H8", "kq": "Mã hàng từ trên xuống: <b>C41, C42, D22, G12, G32, H11, H31</b>"},
+  {"t": "<b>TÊN HÀNG</b>: dựa vào kí tự đầu của Mã hàng và dò trong BẢNG ĐƠN GIÁ.", "g": ["Lấy kí tự đầu bằng <b>LEFT</b>(<code>B2</code>, 1).", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>B12:F15</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>C2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>C8</code>."], "o": "C2:C8", "k": "=VLOOKUP(LEFT(…, 1), …, 2, 0)", "kq": "C2 = <b>Cà phê</b> · C4 = <b>Đường</b> · C5 = <b>Gạo</b>"},
+  {"t": "<b>LOẠI HÀNG</b>: là kí tự cuối của Mã hàng, đổi sang số.", "g": ["Lấy kí tự cuối bằng <b>RIGHT</b>, bọc thêm <b>VALUE</b> để thành số, câu sau mới so sánh được với 1.", "Nhập công thức cho ô <code>D2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>D8</code>."], "o": "D2:D8", "k": "=VALUE(RIGHT(…, …))", "kq": "D2 = <b>1</b> · D3 = <b>2</b>"},
+  {"t": "<b>THÀNH TIỀN</b> = Số lượng * Đơn giá. Loại hàng 1 lấy ĐG1, loại hàng 2 lấy ĐG2 trong BẢNG ĐƠN GIÁ.", "g": ["Đếm trong BẢNG ĐƠN GIÁ: ĐG1 là cột thứ 3, ĐG2 là cột thứ 4.", "Dùng <b>IF</b> xét loại hàng, mỗi nhánh là một hàm <b>VLOOKUP</b> lấy cột khác nhau.", "Cách gọn: số thứ tự cột chính là Loại hàng + 2.", "Nhập công thức cho ô <code>F2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F8</code>."], "o": "F2:F8", "k": "=E2 * IF(D2=1, VLOOKUP(LEFT(B2,1), …, 3, 0), VLOOKUP(…, …, …, 0))", "kq": "F2 = <b>4,000,000</b> · F3 = <b>2,000,000</b> · F4 = <b>1,080,000</b>"},
+  {"t": "<b>THUẾ</b> = Thành tiền * Tỷ lệ thuế, chỉ tính cho hàng <b>không</b> miễn thuế. Tỷ lệ thuế dò theo kí tự giữa của Mã hàng trong BẢNG TỶ LỆ THUẾ.", "g": ["Kiểm tra miễn thuế: dò mã loại, lấy cột 5 của BẢNG ĐƠN GIÁ. Nếu là \"x\" thì thuế bằng 0.", "Tỷ lệ thuế: lấy kí tự thứ 2 bằng <b>MID</b>, đổi sang số bằng <b>VALUE</b> rồi dò trong <code>H12:I15</code>.", "Làm thử từng phần ở ô trống trước, đúng rồi mới ghép lại.", "Nhập công thức cho ô <code>G2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G8</code>."], "o": "G2:G8", "k": "=IF(VLOOKUP(LEFT(B2,1), …, 5, 0)=\"x\", 0, F2*VLOOKUP(VALUE(MID(…, 2, 1)), …, 2, 0))", "kq": "G2 = <b>80,000</b> · G3 = <b>40,000</b> · G4 = <b>0</b>"},
+  {"t": "<b>T.TIỀN SAU THUẾ</b> = Thành tiền + Thuế.", "g": ["Cộng hai cột vừa tính.", "Nhập công thức cho ô <code>H2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H8</code>."], "o": "H2:H8", "k": "=F2 + …", "kq": "H2 = <b>4,080,000</b> · H3 = <b>2,040,000</b> · H4 = <b>1,080,000</b>"},
+  {"t": "Bật <b>Total Row</b>, tính tổng Số lượng và các cột tiền.", "g": ["Bấm vào một ô trong bảng, vào <b>Table Tools → Design</b>, tích <b>Total Row</b>.", "Ở dòng Total vừa hiện, bấm từng ô của cột SỐ LƯỢNG, THÀNH TIỀN, THUẾ, T.TIỀN SAU THUẾ, bấm mũi tên ▼ rồi chọn <b>Sum</b>.", "Cột nào không cần tính thì chọn <b>None</b>."], "o": "E9:H9", "kq": "E9 = <b>420</b> · F9 = <b>10,630,000</b> · G9 = <b>382,500</b> · H9 = <b>11,012,500</b>"}
+ ]},
+{"n": 36,
+ "ten": "Bảng lương, thưởng và thuế",
+ "muc": 4,
+ "ghichu": "",
+ "tags": ["Table", "IF", "IFERROR", "VLOOKUP", "LEFT", "Total Row", "Sort"],
+ "pv": [[{"ten": "Bài 36", "g": [["TT", "MÃ NV", "TÊN NV", "LCB", "NGÀY\nCÔNG", "XẾP LOẠI", "LƯƠNG", "THƯỞNG", "PHỤ CẤP", "THU NHẬP", "THUẾ", "THỰC LÃNH"], ["", "A001", "An", "450", "25"], ["", "A002", "Châu", "320", "15"], ["", "B002", "Tín", "370", "24"], ["", "B003", "Thương", "450", "28"], ["", "C001", "Lan", "360", "26"], ["", "C003", "Chiến", "450", "27"], ["", "C004", "Đông", "370", "18"], ["", "D002", "Huệ", "360", "26"], [], ["", "", "BẢNG T. THƯỞNG", "", "", "", "BẢNG PHỤ CẤP", "", "", "BẢNG THUẾ THU NHẬP"], ["", "", "XẾP LOẠI", "THƯỞNG", "", "", "MÃ DÒ", "PCCV", "", "THU NHẬP", "THUẾ"], ["", "", "A", "15%", "", "", "A", "150", "", "9,000", "2%"], ["", "", "B", "10%", "", "", "B", "120", "", "10,000", "4%"], ["", "", "C", "5%", "", "", "C", "110", "", "11,000", "6%"], ["", "", "D", "0%", "", "", "D", "90", "", "12,000", "8%"]]}]],
+ "tasks": [
+  {"t": "Chuyển vùng A1:L9 thành bảng kiểu <b>Medium 3</b>; 3 bảng phụ thành bảng kiểu <b>Medium 10</b>.", "g": ["Chọn vùng <code>A1:L9</code>, vào <b>Home → Format as Table</b>.", "Rê chuột lên từng mẫu để hiện tên, chọn <b>Table Style Medium 3</b>.", "Trong hộp thoại, tích <b>My table has headers</b> rồi bấm OK.", "Làm tương tự với <code>C12:D16</code>, <code>G12:H16</code>, <code>J12:K16</code>, chọn kiểu <b>Medium 10</b>. Không chọn dòng tên bảng ở dòng 11."], "o": "A1:L9", "kq": "có 4 bảng riêng biệt, mỗi bảng có nút lọc"},
+  {"t": "<b>XẾP LOẠI</b> theo Ngày công: A nếu &gt;= 27; B nếu &gt;= 25; C nếu &gt;= 23; còn lại D.", "g": ["Có 4 loại nên lồng 3 hàm <b>IF</b>, xét từ cao xuống thấp.", "Nhập công thức cho ô <code>F2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>F9</code>."], "o": "F2:F9", "k": "=IF(E2>=27, \"A\", IF(E2>=…, \"…\", IF(E2>=…, \"…\", \"…\")))", "kq": "F2 = <b>B</b> · F3 = <b>D</b> · F4 = <b>C</b>"},
+  {"t": "<b>LƯƠNG</b> = LCB * Ngày công. Ngày công quy định là 25, mỗi ngày dư được tính gấp đôi.", "g": ["LCB * Ngày công đã tính mỗi ngày dư <b>một lần</b>, chỉ cần cộng thêm một lần nữa cho số ngày dư.", "Số ngày dư là Ngày công - 25, dùng <b>IF</b> để chỉ cộng khi lớn hơn 25.", "Nhập công thức cho ô <code>G2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G9</code>."], "o": "G2:G9", "k": "=D2*E2 + IF(E2 > …, (E2-…)*D2, 0)", "kq": "G2 = <b>11,250</b> · G3 = <b>4,800</b> · G4 = <b>8,880</b>"},
+  {"t": "<b>THƯỞNG</b>: dựa vào Xếp loại, tra BẢNG T. THƯỞNG để lấy phần trăm rồi nhân với Lương. Không có trong bảng thì thưởng bằng 0.", "g": ["Dò Xếp loại trong <code>C13:D16</code>, lấy cột 2, nhân với Lương.", "Không tìm thấy thì VLOOKUP báo #N/A. Bọc bằng <b>IFERROR</b>(công thức, 0) để thay lỗi bằng 0.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>H2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>H9</code>."], "o": "H2:H9", "k": "=IFERROR(G2 * VLOOKUP(F2, …, 2, 0), …)", "kq": "H2 = <b>1,125</b> · H3 = <b>0</b> · H4 = <b>444</b>"},
+  {"t": "<b>PHỤ CẤP</b>: dựa vào kí tự đầu của Mã NV và tra trong BẢNG PHỤ CẤP.", "g": ["Lấy kí tự đầu của Mã NV bằng <b>LEFT</b>(<code>B2</code>, 1). Đừng nhầm với cột Xếp loại.", "Dùng hàm <b>VLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự cột lấy ra, 0). Bảng tra là <code>G13:H16</code>, lấy cột thứ 2.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A.", "Nhập công thức cho ô <code>I2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>I9</code>."], "o": "I2:I9", "k": "=VLOOKUP(LEFT(…, 1), …, 2, 0)", "kq": "I2 = <b>150</b> · I4 = <b>120</b> · I6 = <b>110</b>"},
+  {"t": "<b>THU NHẬP</b> = Lương + Thưởng + Phụ cấp.", "g": ["Ba cột liền nhau, có thể dùng <b>SUM</b>.", "Nhập công thức cho ô <code>J2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>J9</code>."], "o": "J2:J9", "k": "=G2 + … + …", "kq": "J2 = <b>12,525</b> · J3 = <b>4,950</b> · J4 = <b>9,444</b>"},
+  {"t": "<b>THUẾ</b>: dựa vào Thu nhập, tra BẢNG THUẾ THU NHẬP để lấy tỷ lệ rồi nhân với Thu nhập.", "g": ["Thu nhập nằm trong <b>khoảng</b> (từ 9,000 đến dưới 10,000…) nên dùng VLOOKUP <b>dò gần đúng</b>: tham số cuối là 1.", "Dò gần đúng chỉ đúng khi cột đầu của bảng tra xếp tăng dần.", "Thu nhập dưới 9,000 không có trong bảng, dùng <b>IFERROR</b> để thuế bằng 0.", "Nhập công thức cho ô <code>K2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>K9</code>."], "o": "K2:K9", "k": "=IFERROR(J2 * VLOOKUP(J2, …, 2, 1), …)", "kq": "K2 = <b>1,002</b> · K3 = <b>0</b> · K4 = <b>188.88</b>"},
+  {"t": "<b>THỰC LÃNH</b> = Thu nhập - Thuế.", "g": ["Trừ hai cột vừa tính.", "Nhập công thức cho ô <code>L2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>L9</code>."], "o": "L2:L9", "k": "=J2 - …", "kq": "L2 = <b>11,523</b> · L3 = <b>4,950</b> · L4 = <b>9,255.12</b>"},
+  {"t": "Bật <b>Total Row</b>, tính tổng các cột tiền (trừ LCB).", "g": ["Bấm vào một ô trong bảng, vào <b>Table Tools → Design</b>, tích <b>Total Row</b>.", "Ở dòng Total vừa hiện, bấm từng ô của cột LƯƠNG đến THỰC LÃNH, bấm mũi tên ▼ rồi chọn <b>Sum</b>.", "Cột nào không cần tính thì chọn <b>None</b>."], "o": "G10:L10", "kq": "G10 = <b>78,030</b> · H10 = <b>7,563</b> · I10 = <b>960</b> · J10 = <b>86,553</b> · K10 = <b>4,557</b> · L10 = <b>81,996</b>"},
+  {"t": "Sắp xếp <b>giảm dần theo LCB</b>, nếu trùng thì <b>tăng dần theo Ngày công</b>; sau đó đánh số thứ tự cột TT.", "g": ["Bấm vào một ô trong bảng, vào <b>Data → Sort</b>.", "Sort by <b>LCB</b>, Order: <b>Largest to Smallest</b>. Bấm <b>Add Level</b>, Then by <b>NGÀY CÔNG</b>, Order: <b>Smallest to Largest</b>.", "Đánh TT: gõ 1, 2 vào <code>A2</code>, <code>A3</code> rồi kéo xuống dòng 9."], "o": "A1:L9", "kq": "Tên NV từ trên xuống: <b>An, Chiến, Thương, Đông, Tín, Lan, Huệ, Châu</b>"}
+ ]},
+{"n": 37,
+ "ten": "Tính tiền thuê phòng",
+ "muc": 4,
+ "ghichu": "MÃ PHÒNG: kí tự thứ 3 là loại phòng",
+ "tags": ["Table", "IF", "INT", "MOD", "HLOOKUP", "MID", "AND", "WEEKDAY", "Conditional Formatting", "SUMIF", "SUM", "Biểu đồ"],
+ "pv": [[{"ten": "Thuê phòng", "g": [["TT", "HỌ VÀ LÓT", "TÊN", "MÃ PHÒNG", "NGÀY ĐẾN", "NGÀY ĐI", "NGÀY THUÊ", "SỐ TUẦN", "ĐG TUẦN", "NGÀY LẺ", "ĐG NGÀY", "THÀNH TIỀN", "TIỀN GIẢM", "PHẢI TRẢ"], ["1", "Nguyễn Minh", "Đăng", "T1D", "29/10/2006", "15/11/2006"], ["2", "Nguyễn Minh", "Đạo", "T2B", "15/10/2006", "05/11/2006"], ["", "Ngô Minh", "Đạt", "T2C", "24/10/2006", "02/11/2006"], ["", "Lê", "Duy", "T2C", "10/10/2006", "23/10/2006"], ["", "Nguyễn Thanh", "Dương", "T3A", "02/10/2006", "02/10/2006"], ["", "Nguyễn Thanh", "Duy", "T3B", "23/10/2006", "30/10/2006"], ["", "Trương Thị Thùy", "Dương", "T4A", "13/10/2006", "15/10/2006"], ["", "Trần Thị Ngọc", "Duyên", "T4A", "15/10/2006", "02/11/2006"], ["", "Nguyễn Tấn", "Đạt", "T4B", "26/10/2006", "26/10/2006"], ["", "Lý Thị", "Đào", "T4C", "24/10/2006", "06/11/2006"], [], ["", ["BIỂU GIÁ PHÒNG (VNĐ)", 2], 0], ["", "LOẠI PHÒNG", "A", "B", "C", "D"], ["", "TUẦN", "650000", "520000", "450000", "320000"], ["", "NGÀY", "100000", "80000", "70000", "50000"]]}, {"ten": "Thống kê", "g": [[["THỐNG KÊ", 2], 0], [["DOANH THU THEO PHÒNG (VNĐ)", 2], 0], ["LOẠI PHÒNG", "DOANH THU"], ["A"], ["B"], ["C"], ["D"], ["TỔNG TIỀN"]]}]],
+ "tasks": [
+  {"t": "Đánh số cột <b>TT</b> từ 1 đến 10. Chuyển vùng A1:N11 thành bảng kiểu <b>Medium 10</b>, vùng B14:F16 thành bảng kiểu <b>Medium 17</b> và bật <b>First Column</b>.", "g": ["Chọn <code>A2:A3</code> (đã có 1 và 2) rồi kéo nút điền xuống dòng 11.", "Chọn vùng <code>A1:N11</code>, vào <b>Home → Format as Table</b>.", "Rê chuột lên từng mẫu để hiện tên, chọn <b>Table Style Medium 10</b>.", "Trong hộp thoại, tích <b>My table has headers</b> rồi bấm OK.", "Làm tương tự với <code>B14:F16</code>, chọn kiểu <b>Medium 17</b>, rồi tích <b>First Column</b> ở <b>Table Tools → Design</b>."], "o": "A1:N11, B14:F16", "kq": "A11 = <b>10</b>, cột LOẠI PHÒNG của biểu giá được in đậm"},
+  {"t": "<b>NGÀY THUÊ</b> = Ngày đi - Ngày đến; đến và đi cùng ngày thì tính 1 ngày.", "g": ["Lấy ngày đi trừ ngày đến sẽ được số ngày.", "Dùng <b>IF</b> cho trường hợp hai ngày bằng nhau.", "Nếu kết quả hiện dạng ngày tháng, đổi định dạng về <b>General</b>.", "Nhập công thức cho ô <code>G2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>G11</code>."], "o": "G2:G11", "k": "=IF(F2=E2, …, …)", "kq": "G2 = <b>17</b> · G3 = <b>21</b> · G4 = <b>9</b>"},
+  {"t": "<b>SỐ TUẦN</b> là số tuần trọn vẹn, <b>NGÀY LẺ</b> là số ngày còn dư.", "g": ["Một tuần có 7 ngày. Số tuần là phần nguyên của phép chia: <b>INT</b>.", "Ngày lẻ là phần dư: <b>MOD</b>(số ngày, 7)."], "o": "H2:H11, J2:J11", "k": "=INT(G2/…)\n=MOD(G2, …)", "kq": "H2 = <b>2</b> · J2 = <b>3</b>"},
+  {"t": "<b>ĐG TUẦN</b> và <b>ĐG NGÀY</b>: dựa vào loại phòng và tra trong BIỂU GIÁ PHÒNG.", "g": ["Lấy kí tự thứ 3 của Mã phòng bằng <b>MID</b>(…, 3, 1).", "Bảng tra xếp <b>ngang</b> (mã nằm trên một dòng) nên dùng <b>HLOOKUP</b>(giá trị cần dò, bảng tra, số thứ tự dòng lấy ra, 0). Bảng tra là <code>C14:F16</code>, lấy dòng thứ 2 cho giá tuần, dòng thứ 3 cho giá ngày.", "Chọn vùng bảng tra rồi nhấn <kbd>F4</kbd> để cố định (có dấu $), nếu không khi kéo công thức vùng sẽ bị lệch và báo #N/A."], "o": "I2:I11, K2:K11", "k": "=HLOOKUP(MID(D2, 3, 1), …, 2, 0)\n=HLOOKUP(MID(D2, 3, 1), …, …, 0)", "kq": "I2 = <b>320,000</b> · K2 = <b>50,000</b>"},
+  {"t": "<b>THÀNH TIỀN</b> = Số tuần * ĐG tuần + Ngày lẻ * ĐG ngày.", "g": ["Tính tiền tuần và tiền ngày lẻ rồi cộng lại.", "Nhập công thức cho ô <code>L2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>L11</code>."], "o": "L2:L11", "k": "=H2*I2 + …", "kq": "L2 = <b>790,000</b> · L3 = <b>1,560,000</b> · L4 = <b>590,000</b>"},
+  {"t": "<b>TIỀN GIẢM</b>: nếu Ngày đến là Chủ nhật và Ngày thuê &gt;= 20 thì giảm 10% Thành tiền; nếu Ngày thuê &gt;= 10 thì giảm 5%; còn lại không giảm.", "g": ["<b>WEEKDAY</b>(ngày) cho biết thứ: 1 là Chủ nhật, 2 là thứ Hai, …, 7 là thứ Bảy.", "Mức 10% có 2 điều kiện cùng lúc: dùng <b>AND</b>.", "Xét mức 10% trước, vì thuê từ 20 ngày cũng thỏa điều kiện từ 10 ngày.", "Nhập công thức cho ô <code>M2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>M11</code>."], "o": "M2:M11", "k": "=IF(AND(WEEKDAY(E2)=…, G2>=…), 10%*L2, IF(G2>=…, …, 0))", "kq": "M2 = <b>39,500</b> · M3 = <b>156,000</b> · M4 = <b>0</b>"},
+  {"t": "<b>PHẢI TRẢ</b> = Thành tiền - Tiền giảm.", "g": ["Trừ hai cột vừa tính.", "Nhập công thức cho ô <code>N2</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>N11</code>."], "o": "N2:N11", "k": "=L2 - …", "kq": "N2 = <b>750,500</b> · N3 = <b>1,404,000</b> · N4 = <b>590,000</b>"},
+  {"t": "Tô nổi bật <b>5 khách phải trả nhiều nhất</b> ở cột PHẢI TRẢ.", "g": ["Chọn <code>N2:N11</code>, vào <b>Home → Conditional Formatting → Top/Bottom Rules → Top 10 Items</b>.", "Đổi 10 thành <b>5</b>, chọn <b>Light Red Fill with Dark Red Text</b>."], "o": "N2:N11", "kq": "ô nhỏ nhất được tô là <b>750,500</b>"},
+  {"t": "Cột THÀNH TIỀN: thêm biểu tượng <b>3 Arrows</b>: xanh nếu từ 1,000,000; vàng nếu từ 500,000; còn lại đỏ.", "g": ["Chọn <code>L2:L11</code>, vào <b>Conditional Formatting → Icon Sets → More Rules</b>.", "Icon Style: <b>3 Arrows (Colored)</b>.", "Đổi <b>Type</b> của cả hai dòng thành <b>Number</b> trước, rồi mới gõ 1000000 và 500000."], "o": "L2:L11", "kq": "có <b>2</b> mũi tên xanh, <b>3</b> mũi tên đỏ"},
+  {"t": "Sheet <b>Thống kê</b>: tính <b>doanh thu</b> (theo cột PHẢI TRẢ) của từng loại phòng.", "g": ["Cộng có điều kiện: dùng hàm <b>SUMIF</b>(vùng xét điều kiện, điều kiện, vùng cần cộng). ", "Loại phòng là kí tự cuối của Mã phòng, nên điều kiện là \"kết thúc bằng A\": ghép dấu * với ô loại phòng, viết <code>\"*\"&amp;A4</code>.", "Khi chọn vùng, bấm sang thẻ <b>Thuê phòng</b> rồi quét, nhớ nhấn <kbd>F4</kbd>.", "Nhập công thức cho ô <code>B4</code>, nhấn Enter, rồi kéo nút điền (góc dưới bên phải ô) xuống đến ô <code>B7</code>."], "sh": 2, "o": "B4:B7", "k": "=SUMIF('Thuê phòng'!$D$2:$D$11, \"*\"&A4, …)", "kq": "B4 = <b>1,915,000</b> · B5 = <b>2,004,000</b> · B6 = <b>2,243,000</b> · B7 = <b>750,500</b>"},
+  {"t": "Sheet Thống kê: tính <b>TỔNG TIỀN</b>.", "g": ["Dùng hàm <b>SUM</b>. Kết quả phải bằng tổng cột PHẢI TRẢ ở sheet Thuê phòng."], "sh": 2, "o": "B8", "k": "=SUM(…)", "kq": "B8 = <b>6,912,500</b>"},
+  {"t": "Sheet Thống kê: chèn <b>biểu đồ 3-D Pie</b> cho doanh thu theo loại phòng, đặt dưới bảng, kiểu <b>Style 9</b>.", "g": ["Chọn <code>A3:B7</code>, <b>không</b> chọn dòng TỔNG TIỀN.", "Vào <b>Insert → Insert Pie Chart → 3-D Pie</b>, kéo biểu đồ xuống dưới bảng.", "Vào <b>Chart Tools → Design → Chart Styles</b>, chọn <b>Style 9</b>."], "sh": 2, "o": "A3:B7", "kq": "biểu đồ có 4 phần, phần lớn nhất là loại C"},
+  {"t": "Biểu đồ: tiêu đề <b>DOANH THU THEO LOẠI PHÒNG</b>, tên biểu đồ <b>DoanhThuPhong</b>, chú thích bên phải, nhãn dữ liệu Inside End.", "g": ["Bấm vào tiêu đề và gõ nội dung mới.", "Chọn biểu đồ, bấm vào <b>Name Box</b> (bên trái thanh công thức), gõ DoanhThuPhong rồi Enter.", "Dấu <b>+</b> → <b>Legend → Right</b>, <b>Data Labels → Inside End</b>."], "sh": 2, "o": "biểu đồ", "kq": "bấm vào biểu đồ, Name Box hiện <b>DoanhThuPhong</b>"}
+ ]}
 ];

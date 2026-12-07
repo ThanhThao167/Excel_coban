@@ -3,145 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bài tập Excel cơ bản</title>
+<title>Bài tập Excel 2019</title>
 <style>
-  :root{--bg:#f5f7f6;--card:#fff;--ink:#1d2433;--muted:#5b6475;--line:#dfe5e1;--brand:#1e7145;--brand-dark:#165a37;--soft:#e7f3ec;--hint:#fff6e0;--hint-line:#f0dca8}
+  :root{--bg:#fff;--ink:#1b2a22;--muted:#5a6b62;--line:#d9e2dd;--grid:#dde3e0;--head:#f1f4f2;--brand:#107c41;--deep:#0b5c30;--soft:#e9f5ee;--hint:#fffaf0;--hintline:#ecd9a8}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
   a{color:var(--brand)}
-  header{background:var(--brand);color:#fff;padding:20px}
-  .wrap{max-width:1120px;margin:0 auto}
-  header h1{margin:0;font-size:1.5rem}
-  header a{color:inherit;text-decoration:none}
-  .progress{margin-top:10px;display:flex;align-items:center;gap:12px;font-size:.95rem}
-  .bar{flex:1;max-width:380px;height:9px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden}
-  .bar i{display:block;height:100%;background:#a7f0c4;width:0;transition:width .3s}
-  .layout{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;padding:20px 20px 50px}
-  nav{position:sticky;top:12px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;max-height:calc(100vh - 24px);overflow:auto}
-  nav a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.92rem}
-  nav a:hover{background:var(--bg)}
-  nav a.active{background:var(--soft);color:var(--brand);font-weight:600}
-  nav small{flex:none;color:var(--muted);font-variant-numeric:tabular-nums}
-  nav a.done small{color:var(--brand);font-weight:700}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px}
-  h2{margin:0 0 6px;font-size:1.35rem}
-  .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-  .muted{color:var(--muted);font-size:.93rem}
-  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;font:inherit;cursor:pointer;text-decoration:none}
-  .btn:hover{border-color:#9fb0a6}
-  .btn:disabled{opacity:.4;cursor:default}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+  header .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+  .site{font-weight:700;font-size:1.08rem;color:var(--ink);text-decoration:none;margin-right:auto}
+  select{font:inherit;font-size:.95rem;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:290px;min-width:0}
+  .count{margin-bottom:6px;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
+  main.wrap{padding-top:34px;padding-bottom:70px}
+  h1{font-size:2.5rem;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+  h2{font-size:1.4rem;margin:0}
+  .muted{color:var(--muted);font-size:.94rem}
+  .how{margin:0;padding-left:22px;max-width:70ch}
+  .how li{margin:4px 0}
+  .intro{margin-bottom:38px}
+  .intro p{margin:14px 0 0;max-width:75ch}
+
+  .level{margin-top:40px}
+  .level-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-bottom:10px;border-bottom:2px solid var(--brand)}
+  .row-ex{display:grid;grid-template-columns:78px minmax(0,1fr) 140px;gap:4px 18px;align-items:center;padding:13px 8px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+  .row-ex:hover{background:var(--soft)}
+  .row-ex .no{font-weight:700;color:var(--brand);white-space:nowrap}
+  .row-ex .ten{font-weight:600}
+  .row-ex .tags{display:block;font-size:.88rem;color:var(--muted)}
+  .row-ex .st{font-size:.9rem;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .row-ex .st.on{color:var(--brand);font-weight:600}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:24px}
+  .top>div{flex:1 1 420px;min-width:0}
+  .top h1{font-size:2rem;margin:0 0 4px}
+  .top h1 span{color:var(--brand)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b9c8c0;background:#fff;color:var(--ink);padding:10px 18px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--brand);color:var(--brand)}
+  .btn:disabled{opacity:.4;cursor:default;border-color:#b9c8c0;color:var(--ink)}
   .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-  .btn.primary:hover{background:var(--brand-dark)}
-  .btn.hintbtn{background:var(--hint);border-color:var(--hint-line);font-weight:600}
-  :focus-visible{outline:3px solid #7cc79b;outline-offset:2px}
-  .steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-  .steps button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
-  .steps button.done{background:var(--soft);border-color:var(--brand);color:var(--brand)}
-  .steps button.cur{background:var(--brand);border-color:var(--brand);color:#fff}
-  .q{font-size:1.2rem;margin:4px 0 8px}
-  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  .row .push{margin-left:auto}
-  .hint{margin-top:16px;background:var(--hint);border:1px solid var(--hint-line);border-radius:10px;padding:14px 16px}
-  .hint[hidden]{display:none}
-  .hint ol{margin:0;padding-left:22px}
-  .hint li{margin:5px 0}
-  pre{margin:4px 0 0;background:#fff;border:1px solid var(--hint-line);border-radius:8px;padding:10px 12px;font:1rem Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-  code{font-family:Consolas,"Cascadia Mono",monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px}
+  .btn.primary:hover{background:var(--deep)}
+  .btn.hintbtn{background:#fff3d1;border-color:#e2c67a}
+  .btn.hintbtn:hover{background:#ffeab3;color:var(--ink);border-color:#c9a545}
+  :focus-visible{outline:3px solid #6cc093;outline-offset:2px}
+
+  .steps{display:flex;gap:4px;margin-bottom:22px}
+  .steps button{flex:1 1 0;min-width:0;max-width:90px;height:40px;border:0;border-bottom:4px solid var(--line);background:none;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;padding:0}
+  .steps button:hover{background:var(--soft)}
+  .steps .done{border-color:#7cc49b;color:var(--brand)}
+  .steps .cur{border-color:var(--brand);background:var(--soft);color:var(--deep)}
+  .q{font-size:1.32rem;line-height:1.45;margin:2px 0 10px;max-width:48em}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acts .push{margin-left:auto}
+  .hint{margin-top:16px;background:var(--hint);border:1px solid var(--hintline);border-radius:8px;padding:16px 20px}
+  .hint ol{margin:0;padding-left:22px;max-width:78ch}
+  .hint li{margin:6px 0}
+  .sub{margin-top:14px;overflow-x:auto}
+  pre{margin:6px 0 0;background:#fff;border:1px solid var(--hintline);border-radius:6px;padding:11px 14px;font:1.02rem/1.6 Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+  code{font-family:Consolas,"Cascadia Mono",monospace;background:rgba(16,124,65,.1);padding:1px 5px;border-radius:4px}
   kbd{font:inherit;font-size:.85em;border:1px solid #b9c0cc;border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff}
-  .sub{margin-top:12px}
-  table{border-collapse:collapse;background:#fff;margin-top:4px}
-  td,th{border:1px solid #b9c4be;padding:5px 14px;text-align:left}
-  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-  .list a{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fff}
-  .list a:hover{border-color:var(--brand);background:var(--soft)}
-  .list b{color:var(--brand)}
-  @media (max-width:820px){
-    .layout{grid-template-columns:minmax(0,1fr);padding:14px 14px 40px}
-    nav{display:none}
-    .card{padding:16px}
-    .row .push{margin-left:0}
+  .dk{border-collapse:collapse;background:#fff;margin-top:6px}
+  .dk td,.dk th{border:1px solid #b9c4be;padding:5px 14px;text-align:left}
+
+  .sheet{margin-top:30px}
+  .sheet-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:8px}
+  .scroll{overflow:auto;max-height:560px;border:1px solid #c3cec8;border-radius:6px;position:relative}
+  .grid{border-collapse:separate;border-spacing:0;font-size:13.5px;line-height:1.35}
+  .grid th,.grid td{border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:4px 8px;white-space:nowrap;height:27px}
+  .grid td{min-width:54px;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+  .grid td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .grid th{background:var(--head);font-weight:500;color:var(--muted);text-align:center}
+  .grid thead th{position:sticky;top:0;z-index:2}
+  .grid tbody th{position:sticky;left:0;z-index:1;min-width:38px}
+  .grid thead th:first-child{left:0;z-index:3}
+  .grid th.on{background:#cfe9da;color:var(--deep);font-weight:700}
+  .grid td.hit{background:#d8f0e2;box-shadow:inset 0 0 0 1px var(--brand)}
+  .grid .gap td{text-align:center;color:var(--muted);background:var(--head)}
+
+  @media (max-width:720px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    header .wrap{gap:10px;min-height:54px}
+    select{max-width:46vw}
+    main.wrap{padding-top:22px;padding-bottom:50px}
+    h1{font-size:1.9rem}.top h1{font-size:1.5rem}
+    .top .btn{width:100%}
+    .row-ex{grid-template-columns:60px minmax(0,1fr) auto;gap:4px 10px;padding:12px 2px}
+    .q{font-size:1.15rem}
+    .acts .push{margin-left:0;flex:1 1 100%}
+    .steps{flex-wrap:wrap}.steps button{flex:0 0 40px}
   }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1><a href="#">Bài tập Excel cơ bản</a></h1>
-  <div class="progress"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
+  <a class="site" href="#">Bài tập Excel 2019</a>
+  <select id="pick" aria-label="Chọn bài"></select>
 </div></header>
-<div class="layout"><nav id="nav" aria-label="Danh sách bài"></nav><main id="main"></main></div>
+<main class="wrap" id="main"></main>
 
 <script src="data.js"></script>
 <script>
-// Địa chỉ: #3 = bài 3, #3-2 = bài 3 yêu cầu 2
-const KEY = "excel_coban_done";
+// Địa chỉ: #3 = Bài 03, #3-2 = Bài 03 yêu cầu 2
+const KEY = "bt_excel_2019";
 let done = {};
 try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
 const $ = id => document.getElementById(id);
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pad = n => String(n).padStart(2, "0");
-const total = BAI.reduce((s, b) => s + b.tasks.length, 0);
 const count = b => b.tasks.filter((_, i) => done[b.n + "-" + (i + 1)]).length;
 
-function side(cur) {
-  const d = BAI.reduce((s, b) => s + count(b), 0);
-  $("pbar").style.width = 100 * d / total + "%";
-  $("ptext").textContent = `Đã làm ${d}/${total} yêu cầu`;
-  $("nav").innerHTML = BAI.map(b => {
-    const k = count(b), all = k === b.tasks.length;
-    return `<a href="#${b.n}" class="${b.n === cur ? "active" : ""} ${all ? "done" : ""}"><span>${b.n}. ${b.ten}</span><small>${all ? "✓" : k + "/" + b.tasks.length}</small></a>`;
-  }).join("");
-}
+$("pick").innerHTML = `<option value="">Danh sách bài</option>` + Object.keys(MUC).map(m =>
+  `<optgroup label="Mức ${m}: ${MUC[m].ten}">${BAI.filter(b => b.muc == m).map(b => `<option value="${b.n}">Bài ${pad(b.n)}. ${b.ten}</option>`).join("")}</optgroup>`).join("");
+$("pick").onchange = e => location.hash = e.target.value;
 
 function home() {
   $("main").innerHTML = `
-  <div class="card"><h2>Cách làm</h2>
-    <ol style="margin:0;padding-left:22px">
-      <li>Chọn một bài, bấm <b>Tải bài</b> rồi mở tệp bằng Excel trên máy. Nếu có thanh vàng, bấm <b>Enable Editing</b>.</li>
-      <li>Làm lần lượt <b>từng yêu cầu</b>. Yêu cầu sau thường dùng kết quả của yêu cầu trước.</li>
-      <li>Tự làm trước. Bí thì bấm <b>💡 Gợi ý</b>, dựa vào đó để hoàn thành công thức.</li>
-      <li>Xong thì bấm <b>Đã làm xong</b> để sang yêu cầu kế tiếp. Nhớ lưu tệp (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
+  <section class="intro"><h1>Bài tập Excel 2019</h1>
+    <ol class="how">
+      <li>Chọn bài, bấm <b>Tải Bài …</b> rồi mở tệp bằng Excel. Nếu có thanh vàng, bấm <b>Enable Editing</b>.</li>
+      <li>Làm lần lượt từng yêu cầu. Yêu cầu sau thường dùng kết quả của yêu cầu trước.</li>
+      <li>Tự làm trước, bí thì bấm <b>Gợi ý</b> và dựa vào đó để hoàn thành.</li>
     </ol>
-    <p class="muted" style="margin-bottom:0">Gợi ý dùng dấu phẩy giữa các tham số. Nếu Excel trên máy em báo lỗi, hãy thay bằng dấu chấm phẩy. Tiến độ chỉ lưu trên trình duyệt đang dùng.</p>
-  </div>
-  <div class="list">${BAI.map(b => `<a href="#${b.n}"><b>Bài ${b.n}</b><br>${b.ten}<br><span class="muted">${count(b)}/${b.tasks.length} yêu cầu</span></a>`).join("")}</div>`;
+    <p class="muted">Công thức trong gợi ý dùng dấu phẩy. Nếu Excel trên máy em báo lỗi, hãy thay bằng dấu chấm phẩy. Tiến độ chỉ lưu trên trình duyệt đang dùng.</p>
+  </section>
+  ${Object.keys(MUC).map(m => `<section class="level">
+    <div class="level-h"><h2>Mức ${m}: ${MUC[m].ten}</h2><span class="muted">${MUC[m].mo}</span></div>
+    ${BAI.filter(b => b.muc == m).map(b => {
+      const k = count(b), n = b.tasks.length;
+      return `<a class="row-ex" href="#${b.n}"><span class="no">Bài ${pad(b.n)}</span>
+        <span><span class="ten">${b.ten}</span><span class="tags">${b.tags.slice(0, 6).join(", ")}${b.tags.length > 6 ? "…" : ""}</span></span>
+        <span class="st ${k ? "on" : ""}">${k ? `${k === n ? "✓ " : ""}Đã làm ${pad(k)}/${n}` : `${n} yêu cầu`}</span></a>`;
+    }).join("")}</section>`).join("")}`;
+}
+
+// ---- bảng xem trước, tô các ô cần làm
+const colNo = s => [...s].reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0);
+const colName = n => n > 26 ? colName(Math.floor((n - 1) / 26)) + colName((n - 1) % 26 + 1) : String.fromCharCode(64 + n);
+const ranges = o => [...o.matchAll(/\b([A-Z]{1,2})(\d+)(?::([A-Z]{1,2})(\d+))?/g)].map(m => [colNo(m[1]), +m[2], colNo(m[3] || m[1]), +(m[4] || m[2])]);
+function sheet(b, t) {
+  const p = b.pv[t.pv || 0][(t.sh || 1) - 1], rs = ranges(t.o);
+  const hit = (c, r, w = 1) => rs.some(q => c + w > q[0] && c <= q[2] && r >= q[1] && r <= q[3]);
+  const C = Math.max(...p.g.map(r => r.length), ...rs.map(q => q[2]));
+  const rows = p.g.map((_, i) => i + 1), end = rows.length;
+  const extra = [...new Set(rs.flatMap(q => Array.from({length: q[3] - q[1] + 1}, (_, i) => q[1] + i)))].filter(r => r > end).sort((a, b) => a - b);
+  const line = r => {
+    const g = p.g[r - 1] || [], one = g.filter(Boolean).length === 1; let h = "";
+    for (let c = 1; c <= C; c++) {
+      const v = g[c - 1]; if (v === 0) continue;
+      const s = (Array.isArray(v) ? v[0] : v) || "";
+      let w = Array.isArray(v) ? v[1] : 1;
+      // dòng chỉ có một ô chữ dài (tiêu đề): cho tràn sang ô trống như Excel
+      const spill = one && typeof v === "string" && s.length > 8 && !hit(c, r, Math.min(5, C - c + 1)) ? Math.min(5, C - c + 1) : 0;
+      if (spill) w = spill;
+      h += `<td${w > 1 ? ` colspan="${w}"` : ""} class="${/^-?[\d.,]+%?$/.test(s) ? "num" : ""} ${hit(c, r, w) ? "hit" : ""}" title="${esc(s)}">${esc(s)}</td>`;
+      if (spill) c += spill - 1;
+    }
+    return `<tr><th class="${rs.some(q => r >= q[1] && r <= q[3]) ? "on" : ""}">${r}</th>${h}</tr>`;
+  };
+  return `<section class="sheet"><div class="sheet-h"><b>Sheet ${esc(p.ten)}</b><span class="muted">${rs.length ? "Ô màu xanh là chỗ cần làm. " : ""}Hình minh họa dữ liệu gốc, em làm trong tệp đã tải.</span></div>
+  <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Bảng dữ liệu của bài"><table class="grid"><thead><tr><th></th>${Array.from({length: C}, (_, i) =>
+    `<th class="${rs.some(q => i + 1 >= q[0] && i + 1 <= q[2]) ? "on" : ""}">${colName(i + 1)}</th>`).join("")}</tr></thead>
+  <tbody>${rows.map(line).join("")}${extra.length && extra[0] > end + 1 ? `<tr class="gap"><th>⋮</th><td colspan="${C}"></td></tr>` : ""}${extra.map(line).join("")}</tbody></table></div></section>`;
 }
 
 function exercise(b, i) {
   const t = b.tasks[i - 1], n = b.tasks.length, id = b.n + "-" + i, last = i === n;
   const next = !last ? `#${b.n}-${i + 1}` : b.n < BAI.length ? `#${b.n + 1}` : "#";
-  const crit = t.b ? `<div class="sub"><b>Vùng điều kiện tại ${t.b0}:</b><table>${t.b.map((r, k) =>
+  const crit = t.b ? `<div class="sub"><b>Vùng điều kiện tại ${t.b0}:</b><table class="dk">${t.b.map((r, k) =>
     `<tr>${r.map(v => k ? `<td>${v}</td>` : `<th>${v}</th>`).join("")}</tr>`).join("")}</table></div>` : "";
-  const khung = t.k ? `<div class="sub"><b>Khung công thức</b> (em điền vào chỗ …):<pre>${esc(t.k)}</pre></div>` : "";
+  const khung = t.k ? `<div class="sub"><b>Khung công thức</b>, em điền vào chỗ …<pre>${esc(t.k)}</pre></div>` : "";
   $("main").innerHTML = `
-  <div class="card head">
-    <div><h2>Bài ${b.n}. ${b.ten}</h2><div class="muted">${n} yêu cầu${b.luuy ? " · " + b.luuy : ""}</div></div>
-    <a class="btn primary" href="de/Bai${pad(b.n)}.xlsx" download>⬇ Tải bài ${b.n}</a>
+  <div class="top">
+    <div><h1><span>Bài ${pad(b.n)}.</span> ${b.ten}</h1><div class="muted">Mức ${b.muc}: ${MUC[b.muc].ten}${b.ghichu ? ". " + b.ghichu : ""}</div></div>
+    <a class="btn primary" href="de/Bai${pad(b.n)}.xlsx" download>Tải Bài ${pad(b.n)} (.xlsx)</a>
   </div>
-  <div class="card">
-    <div class="steps">${b.tasks.map((_, k) =>
-      `<button data-i="${k + 1}" aria-label="Yêu cầu ${k + 1}" ${k + 1 === i ? 'aria-current="step"' : ""} class="${done[b.n + "-" + (k + 1)] ? "done" : ""} ${k + 1 === i ? "cur" : ""}">${k + 1}</button>`).join("")}</div>
-    <div class="muted">Yêu cầu ${i}/${n}${done[id] ? " · ✓ đã làm" : ""}</div>
-    <p class="q">${t.t}</p>
-    <div class="muted">Làm tại: <b>${t.o}</b></div>
-    <div class="row">
-      <button class="btn hintbtn" id="hb" aria-expanded="false" aria-controls="hint">💡 Gợi ý</button>
-    </div>
-    <div class="hint" id="hint" hidden>
-      <ol>${t.g.map(x => `<li>${x}</li>`).join("")}</ol>
-      ${crit}${khung}
-      <div class="sub">✅ <b>Làm đúng thì:</b> ${t.kq}</div>
-    </div>
-    <div class="row">
-      <button class="btn" id="prev" ${i === 1 ? "disabled" : ""}>← Yêu cầu trước</button>
-      ${done[id] ? `<button class="btn" id="undo">Bỏ đánh dấu</button>` : ""}
-      <button class="btn primary push" id="ok">${done[id] ? "" : "Đã làm xong, "}${last ? (b.n < BAI.length ? "sang bài " + (b.n + 1) : "về danh sách") : "sang yêu cầu " + (i + 1)} →</button>
-    </div>
-  </div>`;
+  <div class="count">Đã làm ${pad(count(b))}/${n} yêu cầu của Bài ${pad(b.n)}</div>
+  <div class="steps">${b.tasks.map((_, k) => {
+    const d = done[b.n + "-" + (k + 1)];
+    return `<button data-i="${k + 1}" aria-label="Yêu cầu ${k + 1}${d ? ", đã làm" : ""}" ${k + 1 === i ? 'aria-current="step"' : ""} class="${d ? "done" : ""} ${k + 1 === i ? "cur" : ""}">${k + 1}</button>`;
+  }).join("")}</div>
+  <div class="muted">Yêu cầu ${i}${done[id] ? ", đã làm" : ""}</div>
+  <p class="q">${t.t}</p>
+  <div>Làm tại: <b>${t.o}</b></div>
+  <div class="acts">
+    <button class="btn hintbtn" id="hb" aria-expanded="false" aria-controls="hint">Gợi ý</button>
+    <button class="btn" id="prev" ${i === 1 ? "disabled" : ""}>Yêu cầu trước</button>
+    ${done[id] ? `<button class="btn" id="undo">Bỏ đánh dấu</button>` : ""}
+    <button class="btn primary push" id="ok">${done[id] ? "Sang " : "Đã làm xong, sang "}${last ? (b.n < BAI.length ? "Bài " + pad(b.n + 1) : "danh sách bài") : "yêu cầu " + (i + 1)}</button>
+  </div>
+  <div class="hint" id="hint" hidden>
+    <ol>${t.g.map(x => `<li>${x}</li>`).join("")}</ol>
+    ${crit}${khung}
+    <div class="sub"><b>Làm đúng thì:</b> ${t.kq}</div>
+  </div>
+  ${sheet(b, t)}`;
+  // cuộn bảng tới ô cần làm
+  const h = document.querySelector(".grid td.hit"), s = $("scroll");
+  if (h) {
+    if (h.offsetLeft + h.offsetWidth > s.clientWidth) s.scrollLeft = h.offsetLeft - s.clientWidth / 2;
+    if (h.offsetTop + h.offsetHeight > s.clientHeight) s.scrollTop = h.offsetTop - s.clientHeight / 2;
+  }
   $("hb").onclick = () => {
-    const h = $("hint"); h.hidden = !h.hidden;
-    $("hb").textContent = h.hidden ? "💡 Gợi ý" : "💡 Ẩn gợi ý";
-    $("hb").setAttribute("aria-expanded", !h.hidden);
+    const x = $("hint"); x.hidden = !x.hidden;
+    $("hb").textContent = x.hidden ? "Gợi ý" : "Ẩn gợi ý";
+    $("hb").setAttribute("aria-expanded", !x.hidden);
   };
   $("prev").onclick = () => location.hash = `#${b.n}-${i - 1}`;
   $("ok").onclick = () => { done[id] = 1; save(); location.hash = next; };
@@ -152,7 +219,8 @@ function exercise(b, i) {
 function route() {
   const m = location.hash.match(/^#(\d+)(?:-(\d+))?$/);
   const b = m && BAI.find(x => x.n === +m[1]);
-  side(b ? b.n : 0);
+  $("pick").value = b ? b.n : "";
+  document.title = (b ? `Bài ${pad(b.n)} - ` : "") + "Bài tập Excel 2019";
   if (!b) home();
   else {
     // không chỉ rõ yêu cầu thì mở yêu cầu đầu tiên chưa làm
